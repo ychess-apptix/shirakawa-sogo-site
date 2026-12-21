@@ -1,6 +1,6 @@
 # 白川総合企画 corporate site
 
-Status on 2026-12-21. Target launch: **Wednesday 2026-12-30**.
+Status on 2026-12-21. Target launch: **Tuesday 2026-12-29**.
 
 ## How to see the site
 
@@ -29,7 +29,7 @@ To look at it offline: **Code → Download ZIP**, unzip, and open `site/index.ht
 - 9 stand-in photos (staff at work, office, team, recruiting), each labelled 写真はイメージ. No faces are shown. They are to be replaced by real photos when available.
 - Image list, reuse map and shoot list: `site-src/images.md`.
 
-## What is needed for the 12/30 launch
+## What is needed for the 12/29 launch
 
 ### From the client: corporate data (needed by Wed 12/23)
 
@@ -56,7 +56,7 @@ To look at it offline: **Code → Download ZIP**, unzip, and open `site/index.ht
 ### Decisions for launch (by Thu 12/24)
 
 - Domain name, and hosting with WordPress admin access.
-- Whether 12/30 launches the WordPress version, or the finished static site first with WordPress in January (see the plan).
+- Whether 12/29 launches the WordPress version, or the finished static site first with WordPress in January (see the plan).
 
 ## Plan
 
@@ -66,11 +66,10 @@ To look at it offline: **Code → Download ZIP**, unzip, and open `site/index.ht
 | Wed 12/23 | Review comments in and corporate data received | Ando, Chikuma, client |
 | Thu 12/24 | Domain, hosting and WordPress access decided | Ando |
 | 12/24 – 12/28 | WordPress theme built on staging with the real data | Chess |
-| Mon 12/28 | Final review on staging | Ando, Chikuma |
-| Tue 12/29 | Fixes, form test, search-engine setup | Chess |
-| **Wed 12/30** | **Launch** | |
+| Mon 12/28 | Final review on staging; fixes, form test, search-engine setup | Ando, Chikuma, Chess |
+| **Tue 12/29** | **Launch** | |
 
-If the corporate data arrives after 12/23, WordPress cannot be finished by 12/30. The fallback is to launch this static site on 12/30 with the data filled in (it runs on any host) and move to WordPress in January.
+If the corporate data arrives after 12/23, WordPress cannot be finished by 12/29. The fallback is to launch this static site on 12/29 with the data filled in (it runs on any host) and move to WordPress in January.
 
 ## Repository layout
 
