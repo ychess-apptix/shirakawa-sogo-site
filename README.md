@@ -4,11 +4,12 @@ Status on 2026-12-21. Target launch: **Wednesday 2026-12-30**.
 
 ## How to see the site
 
-1. On this GitHub page, click **Code → Download ZIP**, then unzip it.
-2. Open `site/index.html` in Chrome. Every page links to the others, so you can click through the whole site.
+**Live review copy: https://ychess-apptix.github.io/shirakawa-sogo-site/**
 
-The pages work offline, apart from the front page's 3D model and the web fonts, which need an internet connection.
+It updates automatically a minute or two after each change is pushed. It is hidden from search engines until launch.
 Grey boxes and dotted 「確認中」 labels mark content we are still waiting for (listed below).
+
+To look at it offline: **Code → Download ZIP**, unzip, and open `site/index.html` in Chrome.
 
 ## What has been done
 
