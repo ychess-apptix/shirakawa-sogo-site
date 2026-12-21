@@ -6,7 +6,7 @@ Status on 2026-12-21. Target launch: **Wednesday 2026-12-30**.
 
 **Live review copy: https://ychess-apptix.github.io/shirakawa-sogo-site/**
 
-It updates automatically a minute or two after each change is pushed. It is hidden from search engines until launch.
+It is hidden from search engines until launch. To update it after a change: `python site-src/build.py`, then `sh site-src/publish-review.sh`.
 Grey boxes and dotted 「確認中」 labels mark content we are still waiting for (listed below).
 
 To look at it offline: **Code → Download ZIP**, unzip, and open `site/index.html` in Chrome.
