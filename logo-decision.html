@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白川総合企画 ロゴ決定</title>
+<meta name="claude:search" content="A logo decision page showing the final twenty marks of a logo exploration, in traditional Japanese colours, as a numbered grid with each mark's name and one-line design idea. Three named reviewers each choose one mark and leave a comment; their choices show on the tiles and in a summary that says when they agree. Links back to the site analysis and plan and to the full exploration board. Like a ballot or final selection sheet.">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f2,#0f1830);--ink:light-dark(#1d2433,#ecebe6);--mute:light-dark(#595857,#a9b0bf);--line:light-dark(#dcdad3,#26324d);--card:light-dark(#fffffc,#16213d);--kon:#223a70;--ai:#165e83;--a:#165e83;--c:#8f2e14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--kon);color:#fffffc;padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header a{color:#c9d3e6;font-size:14px}
+.back{display:flex;flex-wrap:wrap;gap:6px 24px}
+.back a{display:inline-flex;align-items:center;min-height:44px}
+h1{font:700 clamp(28px,4vw,44px)/1.12 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:14px 0 8px}
+header p{margin:0;color:#dfe5f1;max-width:70ch}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.pk{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.pk .row{display:flex;gap:14px;align-items:center}
+.pk label{font-size:13px;color:#c9d3e6;font-weight:700}
+.pk textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:#1d2433;background:#fffffc;border:0;border-radius:8px;padding:8px 10px;resize:vertical;min-height:64px}
+.pk textarea:focus-visible{outline:2px solid #f0c27a;outline-offset:1px}
+.pk .nt{font-size:12px;color:#c9d3e6;min-height:1em}
+.pk .tl{flex:none;width:64px;height:64px;background:#fffffc;border-radius:8px;display:grid;place-items:center}
+.pk .tl svg{width:84%;height:auto}
+.pk small{display:block;color:#c9d3e6;font-size:13px}
+.pk b{font-size:17px}
+#verdict{margin:14px 0 0;font-weight:700;font-size:17px}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}
+.who span{font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{all:unset;cursor:pointer;min-height:44px;padding:0 20px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--kon);color:#fffffc}
+.seg button:focus-visible,.t:focus-visible,.clr:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.clr{all:unset;cursor:pointer;min-height:44px;padding:0 14px;color:var(--mute);text-decoration:underline;font-size:14px}
+#status{margin:0;color:var(--mute);font-size:14px;flex-basis:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.t{all:unset;cursor:pointer;background:var(--card);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:10px;display:flex;flex-direction:column;gap:8px;position:relative}
+.t:hover{box-shadow:inset 0 0 0 2px var(--mute)}
+.t[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--kon)}
+.t .tl{background:#fffffc;border-radius:8px;aspect-ratio:1;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #e4e2da}
+.t .tl svg{width:78%;height:auto}
+.t .nm{display:flex;gap:8px;align-items:baseline;font-size:14.5px;line-height:1.35}
+.t .no{font-weight:700;color:var(--mute);flex:none}
+.t .nm span:last-child{font-weight:700}
+.t .rs{font-size:13px;line-height:1.55;color:var(--mute)}
+.bd{position:absolute;top:16px;left:16px;display:flex;gap:4px;flex-wrap:wrap}
+.bd i{font-style:normal;font-size:12px;font-weight:700;color:#fffffc;padding:2px 8px;border-radius:99px}
+.bd .ando{background:#165e83}.bd .chikuma{background:#8f2e14}.bd .chess{background:#007b43}
+.note{margin-top:24px;font-size:13.5px;color:var(--mute);max-width:80ch}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav class="back"><a href="https://claude.ai/artifact/CsVz8V7BAnV25um51KQXjn">← サイト分析・計画に戻る</a><a href="https://claude.ai/artifact/7rYC2hPvHWmgJ8v65VnWtp">← ロゴ探索ボード(全パス)に戻る</a></nav>
+    <h1>ロゴ決定:最終20案から1案を選ぶ</h1>
+    <p>株式会社白川総合企画のロゴ案、最終パス(パス10)の20案です。Ando さん、Chikuma さん、Chess さんがそれぞれ1案を選び、コメントを残してください。三人の選択が一致すると決定案になります。</p>
+    <div class="picks" id="picks"></div>
+    <p id="verdict" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="who">
+      <span id="whoLbl">選ぶ人</span>
+      <div class="seg" id="seg" role="group" aria-labelledby="whoLbl"></div>
+      <button class="clr" id="clr" type="button">選択を取り消す</button>
+      <p id="status" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">コンセプト段階のスケッチです。決定後、形状の精度調整、ワードマークとの組み合わせ、単色・反転版、ファビコン、使用ガイドを作成します。採用前に専門家による商標調査をおすすめします。</p>
+  </div>
+</main>
+<script>
+{
+  const S = [
+    ['白抜きの川','<defs><clipPath id="k1"><rect x="40" y="40" width="176" height="176" rx="20"/></clipPath></defs><rect x="40" y="40" width="176" height="176" rx="20" fill="#165e83"/><g clip-path="url(#k1)"><path d="M30 136Q84 96 128 136T226 136" fill="none" stroke="#fffffc" stroke-width="22"/></g>'],
+    ['常磐の上の白川','<rect x="40" y="40" width="176" height="88" fill="#007b43"/><rect x="40" y="128" width="176" height="88" fill="#165e83"/><path d="M104 40C104 84 152 92 152 128S104 172 104 216H136C136 172 184 164 184 128S136 84 136 40Z" fill="#fffffc"/>'],
+    ['白の軸組','<g fill="#223a70"><rect x="72" y="80" width="20" height="136"/><rect x="164" y="80" width="20" height="136"/><rect x="72" y="80" width="112" height="20"/><rect x="52" y="139" width="152" height="18"/><rect x="72" y="196" width="112" height="20"/><path d="M120 80L134 40H154L140 80Z"/></g>'],
+    ['円の白川','<path d="M40 128A88 88 0 0 1 216 128Z" fill="#007b43"/><path d="M40 128A88 88 0 0 0 216 128Z" fill="#165e83"/><path d="M44 122C76 106 100 138 128 122S180 106 212 122V138C180 122 156 122 128 138C100 154 76 122 44 138Z" fill="#fffffc"/>'],
+    ['曲尺のS','<path d="M64 52H192V76H88V132H64Z" fill="#165e83"/><path d="M192 204H64V180H168V124H192Z" fill="#8f2e14"/>'],
+    ['川の角印','<rect x="40" y="40" width="176" height="176" rx="8" fill="#165e83"/><path d="M40 152C98 132 158 172 216 152V174C158 194 98 154 40 174Z" fill="#fffffc"/><rect x="76" y="62" width="18" height="68" rx="3" fill="#fffffc"/><rect x="119" y="72" width="18" height="54" rx="3" fill="#fffffc"/><rect x="162" y="62" width="18" height="76" rx="3" fill="#fffffc"/>'],
+    ['斜め三筋の常磐','<polygon points="40,40 110,40 40,110" fill="#007b43" opacity="0.5"/><polygon points="126,40 174,40 40,174 40,126" fill="#007b43" opacity="0.75"/><polygon points="190,40 216,40 216,62 62,216 40,216 40,190" fill="#007b43"/><polygon points="216,78 216,216 78,216" fill="#165e83"/>'],
+    ['三つの弧','<g fill="none" stroke-width="26"><path d="M134.97 48.3A80 80 0 0 1 200.5 161.81" stroke="#165e83"/><path d="M193.53 173.89A80 80 0 0 1 62.47 173.89" stroke="#007b43"/><path d="M55.5 161.81A80 80 0 0 1 121.03 48.3" stroke="#8f2e14"/></g><circle cx="128" cy="128" r="18" fill="#223a70"/>'],
+    ['石垣','<g fill="#223a70"><polygon points="72,56 124,56 120,100 63,100"/><polygon points="132,56 184,56 193,100 128,100"/><polygon points="61,108 100,108 96,152 52,152"/><polygon points="108,108 150,108 154,152 104,152"/><polygon points="158,108 195,108 204,152 162,152"/></g><g fill="#8f2e14"><polygon points="50,160 132,160 128,208 40,208"/><polygon points="140,160 206,160 216,208 136,208"/></g>'],
+    ['白川・流線','<rect x="36" y="36" width="184" height="184" rx="20" fill="#165e83"/><path d="M36 146C84 146 88 110 128 110S172 146 220 146" fill="none" stroke="#fffffc" stroke-width="22"/>'],
+    ['その先へ','<rect x="72" y="72" width="112" height="112" fill="none" stroke="#165e83" stroke-width="22"/><rect x="32" y="118" width="192" height="20" fill="#8f2e14"/>'],
+    ['白川・二枚','<rect x="40" y="40" width="176" height="176" fill="#165e83"/><path d="M40 40H112C112 100 144 156 144 216H40Z" fill="#223a70"/><path d="M112 40C112 100 144 156 144 216" fill="none" stroke="#fffffc" stroke-width="14"/>'],
+    ['白川・二枚三筋','<rect x="40" y="40" width="176" height="88" fill="#223a70"/><rect x="40" y="128" width="176" height="88" fill="#165e83"/><g fill="none" stroke="#fffffc" stroke-width="16"><path d="M72 40C72 128 104 128 104 216"/><path d="M112 40C112 128 144 128 144 216"/><path d="M152 40C152 128 184 128 184 216"/></g>'],
+    ['三筋渡し','<rect x="40" y="40" width="88" height="176" fill="#223a70"/><rect x="128" y="40" width="88" height="176" fill="#165e83"/><g fill="none" stroke="#fffffc" stroke-width="16"><path d="M40 88C84 68 172 108 216 88"/><path d="M40 128C84 108 172 148 216 128"/><path d="M40 168C84 148 172 188 216 168"/></g>'],
+    ['麻の葉','<path d="M128 40L204.2 84L204.2 172L128 216L51.8 172L51.8 84ZM128 128L128 40M128 128L204.2 84M128 128L204.2 172M128 128L128 216M128 128L51.8 172M128 128L51.8 84M128 40L153.4 84L204.2 84M128 128L153.4 84M204.2 84L178.8 128L204.2 172M128 128L178.8 128M204.2 172L153.4 172L128 216M128 128L153.4 172M128 216L102.6 172L51.8 172M128 128L102.6 172M51.8 172L77.2 128L51.8 84M128 128L77.2 128M51.8 84L102.6 84L128 40M128 128L102.6 84" fill="none" stroke="#165e83" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>'],
+    ['四畳半','<g fill="#165e83"><rect x="48" y="48" width="104" height="48"/><rect x="160" y="48" width="48" height="104"/><rect x="104" y="160" width="104" height="48"/><rect x="48" y="104" width="48" height="104"/></g><rect x="104" y="104" width="48" height="48" fill="#c39143"/>'],
+    ['枡','<path fill-rule="evenodd" fill="#917347" d="M48 48H208V208H48ZM72 72H184V184H72Z"/><path d="M72 48V72M184 72H208M184 184V208M48 184H72" stroke="#fffffc" stroke-width="5"/>'],
+    ['三畳一枚半畳','<rect x="43" y="43" width="52" height="111" rx="2" fill="#165e83"/><rect x="102" y="43" width="52" height="111" rx="2" fill="#165e83"/><rect x="161" y="43" width="52" height="111" rx="2" fill="#165e83"/><rect x="43" y="161" width="111" height="52" rx="2" fill="#223a70"/><rect x="161" y="161" width="52" height="52" rx="2" fill="#8f2e14"/>'],
+    ['藍三段','<rect x="40" y="40" width="48" height="176" fill="#165e83" opacity=".5"/><rect x="104" y="40" width="48" height="176" fill="#165e83"/><rect x="168" y="40" width="48" height="176" fill="#223a70"/><path d="M36 124C96 104 160 144 220 124V148C160 168 96 128 36 148Z" fill="#fffffc"/>'],
+    ['太鼓橋','<path d="M52 176A76 76 0 0 1 204 176" fill="none" stroke="#223a70" stroke-width="22"/><path d="M40 206Q84 190 128 206T216 206" fill="none" stroke="#165e83" stroke-width="12"/>']
+  ];
+  const R = [
+    '藍染めの布に白い川。社名「白川」をそのまま、印半纏や暖簾にも映える一枚に。',
+    '藍の布の上半分を常磐に替え、育つ庭と建てる家の間を白川が一本で流れる。',
+    '漢字「白」を柱と梁で組む。外へ伸びる貫が、建てる会社であることを示す。',
+    '上は常磐の緑、下は藍の建物、その境を白川が横切る。ひとつの円で住まいの一生を表す。',
+    '二本の曲尺がShirakawaの「S」をつくる。建てる正確さと、支える力。',
+    '藍の角に白い三本の筋で「川」を描き、その下を白川が流れる。社名そのものを一つの印にまとめた。',
+    '三筋の白が、三段に深まる常磐の庭と藍の建物を区切りながらつなぎ、庭が年々育つ住まいの一生を一社で見守ることを示す。',
+    '建てる(藍)・彩る(常磐)・支える(弁柄)の弧が、一つの住まいを囲む。',
+    '石垣は積んだ後も手入れされて何百年も城を支える。引き渡し後も支え続ける会社の姿。',
+    '藍の布に一本の白い川を均一な太さで通し、社名「白川」を作業着や看板で遠くからも読める現代の印にした。',
+    '一本の線が住まいを通り抜け、その先へ続く。引き渡しの後も同じ会社。',
+    '紺と藍の二面を白い川が分けながらつなぐ。信頼と施工を一社の流れで結ぶ。',
+    '紺の信頼と藍の建築の二枚を、三本の白い川が上から下まで貫き、建てる・彩る・支えるの情報が一社の中で途切れず流れる。',
+    '左の紺と右の藍の二枚を三本の白い川が横に渡り、一つの窓口から各工事へ、引き渡しの後まで責任をつなぐ。',
+    '麻布台の「麻」。麻の葉文様は、すこやかに育ち守られる願いの柄。',
+    '四畳半の敷き方のように、四つの仕事が一つの中心、一つの窓口を囲んで巡る。',
+    '木の枡は正しく量る道具。価格と資格を先に見せる会社の姿勢。',
+    '縦に並ぶ三枚の畳は建てる・彩る・支える各分野、それを一枚の横畳が受け止め、右下の半畳が引き渡し後も残る一つの窓口として部屋を完成させる。',
+    '淡い藍・藍・紺の三本柱で「川」を描き、白川が全てを横切る。三つの事業を一つの責任で貫く。',
+    '川に架かる橋。測量から保険まで、職種の間に情報を渡す。'
+  ];
+  const P = {ando: 'Ando', chikuma: 'Chikuma', chess: 'Chess'}, K = Object.keys(P);
+  const two = n => String(n).padStart(2, '0');
+  const svg = (i, cls) => `<svg viewBox="0 0 256 256" role="img" aria-label="${two(i + 1)} ${S[i][0]}"${cls ? ` class="${cls}"` : ''}>${S[i][1].replace(/(id="|url\(#)(k\w+)/g, (m, a, b) => a + b + (cls || 'g'))}</svg>`;
+  const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+  let votes = {}, notes = {}, db = null, me = 'ando';
+  try { const s = localStorage.getItem('sk-dec-me'); if (P[s]) me = s; } catch (e) {}
+  const grid = document.getElementById('grid'), picks = document.getElementById('picks'), verdict = document.getElementById('verdict'), status = document.getElementById('status'), seg = document.getElementById('seg');
+  const valid = v => Number.isInteger(v?.no) && v.no >= 1 && v.no <= 20;
+
+  seg.innerHTML = K.map(k => `<button type="button" data-k="${k}" aria-pressed="false">${P[k]}</button>`).join('');
+  grid.innerHTML = S.map((s, i) => `<button type="button" class="t" data-no="${i + 1}" aria-pressed="false"><span class="tl">${svg(i)}</span><span class="nm"><span class="no">${two(i + 1)}</span><span>${s[0]}</span></span><span class="rs">${R[i]}</span><span class="bd"></span></button>`).join('');
+  picks.innerHTML = K.map(k => `<div class="pk" data-k="${k}"><div class="row"><span class="tl"></span><span><small class="lb"></small><b></b></span></div><label for="n-${k}">${P[k]} のコメント</label><textarea id="n-${k}" rows="2" maxlength="1000" placeholder="選んだ理由、気になる点など"></textarea><small class="nt"></small></div>`).join('');
+
+  const render = () => {
+    for (const b of seg.children) b.setAttribute('aria-pressed', b.dataset.k === me);
+    for (const b of grid.children) {
+      const no = +b.dataset.no, who = K.filter(k => valid(votes[k]) && votes[k].no === no);
+      b.setAttribute('aria-pressed', who.includes(me));
+      b.querySelector('.bd').innerHTML = who.map(k => `<i class="${k}">${P[k]}</i>`).join('');
+    }
+    for (const el of picks.children) {
+      const k = el.dataset.k, v = votes[k], n = notes[k] || {}, ta = el.querySelector('textarea');
+      el.querySelector('.tl').innerHTML = valid(v) ? svg(v.no - 1, 'p' + k) : '';
+      el.querySelector('.lb').textContent = `${P[k]} の選択${valid(v) && v.at ? ' · ' + v.at : ''}`;
+      el.querySelector('b').textContent = valid(v) ? `${two(v.no)} ${S[v.no - 1][0]}` : 'まだ選んでいません';
+      if (document.activeElement !== ta) ta.value = typeof n.text === 'string' ? n.text : '';
+      el.querySelector('.nt').textContent = n.at ? `コメント更新 ${n.at}` : '';
+    }
+    const got = K.filter(k => valid(votes[k]));
+    if (got.length < K.length) verdict.textContent = `${got.length} / ${K.length} 人が選択済みです。全員が選ぶと結果が表示されます。`;
+    else {
+      const by = {};
+      for (const k of K) (by[votes[k].no] = by[votes[k].no] || []).push(P[k]);
+      const top = Object.entries(by).sort((x, y) => y[1].length - x[1].length)[0], no = +top[0];
+      verdict.textContent = top[1].length === K.length ? `決定:${two(no)} ${S[no - 1][0]}(三人の選択が一致しました)` : top[1].length === 2 ? `${top[1].join('・')} が ${two(no)} ${S[no - 1][0]} を選んでいます。残る一人と話し合って決めてください。` : '三人の選択が分かれています。コメントを見ながら話し合ってください。';
+    }
+    status.textContent = `${P[me]} として選んでいます。案をクリックすると選択、もう一度クリックで取り消し。`;
+  };
+
+  const put = (col, k, v) => {
+    if (!db) { try { localStorage.setItem('sk-dec-' + col, JSON.stringify(col === 'votes' ? votes : notes)); } catch (e) {} status.textContent = 'この表示では、選択とコメントはこのブラウザにのみ保存されます。'; return; }
+    (v ? db.doc(col + '/' + k).set(v) : db.doc(col + '/' + k).delete()).catch(() => { status.textContent = '保存できませんでした。もう一度お試しください。'; });
+  };
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.t'); if (!b) return;
+    const no = +b.dataset.no;
+    if (valid(votes[me]) && votes[me].no === no) delete votes[me]; else votes[me] = {no, at: stamp()};
+    render(); put('votes', me, votes[me]);
+  });
+  document.getElementById('clr').addEventListener('click', () => { delete votes[me]; render(); put('votes', me, null); });
+  seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; me = b.dataset.k; try { localStorage.setItem('sk-dec-me', me); } catch (e) {} render(); });
+  const timers = {};
+  picks.addEventListener('input', e => {
+    if (e.target.tagName !== 'TEXTAREA') return;
+    const k = e.target.closest('[data-k]').dataset.k;
+    notes[k] = {text: e.target.value.slice(0, 1000), at: stamp()};
+    clearTimeout(timers[k]); timers[k] = setTimeout(() => { put('notes', k, notes[k]); render(); }, 700);
+  });
+
+  render();
+  const local = () => { try { votes = JSON.parse(localStorage.getItem('sk-dec-votes') || '{}') || {}; notes = JSON.parse(localStorage.getItem('sk-dec-notes') || '{}') || {}; } catch (e) {} render(); };
+  const boot = () => {
+    if (!window.claude?.use) { local(); return; }
+    claude.use('db').then(d => {
+      db = d;
+      if (!db) { local(); return; }
+      db.collection('votes').onSnapshot(snap => {
+        const next = {};
+        for (const x of snap.docs) if (P[x.id]) next[x.id] = x.data();
+        votes = next; render();
+      }, () => {});
+      db.collection('notes').onSnapshot(snap => {
+        const next = {};
+        for (const x of snap.docs) if (P[x.id]) next[x.id] = x.data();
+        for (const k in timers) if (document.activeElement?.id === 'n-' + k) next[k] = notes[k];
+        notes = next; render();
+      }, () => {});
+    }, () => local());
+  };
+  if (window.claude?.use) boot(); else window.addEventListener('load', boot, {once: true});
+}
+</script>
+</body>
+</html>

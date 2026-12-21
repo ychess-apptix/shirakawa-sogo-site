@@ -1,0 +1,6 @@
+# local tool settings
+.claude/
+# every unchosen photo candidate from both tools (88 MB); the chosen ones are in site-src/images/raw/
+site-src/images/raw-photo/
+__pycache__/
+*.pyc

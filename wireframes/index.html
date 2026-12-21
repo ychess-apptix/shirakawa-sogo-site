@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白川総合企画 トップページ ワイヤーフレーム決定</title>
+<meta name="claude:search" content="A decision page for three top-page wireframes of a Japanese building company's website, in Japanese with an English switch. Each option shows a live scaled preview, its idea and a link to open it. Three named reviewers each pick one option and leave a comment; their picks show on the options and in a summary that says when they agree. Like a ballot or design sign-off sheet.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffffc,#0f1830);--ink:light-dark(#16202b,#ecebe6);--mute:light-dark(#56616d,#a9b3c4);--line:light-dark(#d5dce3,#283554);--card:light-dark(#fff,#16213d);--soft:light-dark(#f4f6f8,#131d36);--kon:#223a70;--ai:#165e83;--ai-l:#8aafc1;--sel:light-dark(#223a70,#8aafc1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+:lang(ja) :is(h1,h2,p){word-break:auto-phrase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ai-l);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+header{background:var(--kon);color:#fffffc;padding:24px 0 40px;position:relative;overflow:hidden}
+header .bars{position:absolute;inset:0 0 0 auto;width:min(38%,460px);display:grid;grid-template-columns:repeat(3,1fr);gap:0;opacity:.9}
+header .bars i{background:var(--ai)}header .bars i:first-child{background:#8aafc1;opacity:.55}header .bars i:last-child{background:#2c4a86}
+header .river{position:absolute;right:0;top:50%;width:min(38%,460px);height:70px;transform:translateY(-50%)}
+header .w{position:relative}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:48px;height:48px;background:#fffffc;border-radius:2px;flex:none}
+.brand b{display:block;font:700 19px/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em}
+.brand small{display:block;font:700 10px/1.3 "Noto Sans JP",sans-serif;letter-spacing:.16em;color:#c9d6ea}
+.lang{display:inline-flex}
+.lang button{min-height:44px;min-width:56px;padding:0 14px;border:1px solid #8aafc1;background:#223a70;color:#fffffc;font:500 14px/1 "Noto Sans JP",sans-serif;cursor:pointer}
+.lang button+button{border-left:0}
+.lang button[aria-pressed=true]{background:#fffffc;color:#223a70}
+h1{font:900 clamp(30px,4.4vw,50px)/1.12 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:0 0 14px;max-width:18em}
+header p{margin:0;max-width:44em;color:#dbe3f1}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px;font-size:14px}
+.links a{color:#c9d6ea;display:inline-flex;align-items:center;min-height:44px}
+.sum{background:var(--soft);border-bottom:1px solid var(--line);padding:28px 0}
+.sum h2{font:700 20px/1.3 "Zen Kaku Gothic New",sans-serif;margin:0 0 4px}
+#verdict{margin:0 0 18px;font-weight:700;color:var(--mute)}
+#verdict.done{color:var(--ink)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pk{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);padding:16px;display:grid;gap:8px;align-content:start}
+.pk .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pk .who{font-weight:700;font-size:17px}
+.pk .ch{margin-left:auto;font-weight:700;font-size:14px;padding:2px 10px;border-radius:2px;background:var(--soft);color:var(--mute)}
+.pk .ch.on{background:var(--c);color:#fff}
+.pk label{font-size:13px;color:var(--mute);font-weight:700}
+.pk textarea{width:100%;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:8px 10px;resize:vertical;min-height:84px}
+.pk textarea:focus-visible{outline:3px solid var(--ai);outline-offset:0}
+.pk .nt{font-size:12.5px;color:var(--mute);min-height:1.2em}
+.ando{--c:#165e83}.chikuma{--c:#a35f32}.chess{--c:#2f7a55}
+main{padding:36px 0 72px}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:24px}
+.me>span{font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--card)}
+.seg button{all:unset;cursor:pointer;min-height:44px;padding:0 20px;font-weight:700}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--kon);color:#fffffc}
+.seg button:focus-visible,.clr:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.clr{all:unset;cursor:pointer;min-height:44px;padding:0 8px;color:var(--mute);text-decoration:underline;font-size:14px}
+#status{flex-basis:100%;margin:0;color:var(--mute);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0}
+.opt{background:var(--card);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;position:relative}
+.opt.on{box-shadow:0 0 0 3px var(--sel);border-color:var(--sel)}
+.shot{display:block;aspect-ratio:16/11;overflow:hidden;position:relative;background:#e3e7ec;border-bottom:1px solid var(--line)}
+.shot iframe{position:absolute;top:0;left:0;width:1440px;height:990px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.bd{position:absolute;top:10px;left:10px;display:flex;gap:4px;flex-wrap:wrap;z-index:1}
+.bd i{font-style:normal;font-size:12.5px;font-weight:700;color:#fff;padding:3px 10px;border-radius:2px;background:var(--c)}
+.body{padding:20px;display:grid;gap:12px;align-content:start}
+.opt h2{margin:0;font:700 22px/1.3 "Zen Kaku Gothic New",sans-serif}
+.opt h2 small{display:block;font:500 14px/1.4 "Noto Sans JP",sans-serif;color:var(--mute)}
+.opt p{margin:0;font-size:15px}
+.opt dl{display:grid;grid-template-columns:minmax(0,5.5em) minmax(0,1fr);gap:6px 12px;margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.opt dt{color:var(--mute)}.opt dd{margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.go,.pick{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:2px;font:700 15px/1.2 "Noto Sans JP",sans-serif;text-decoration:none;cursor:pointer}
+.go{background:var(--kon);color:#fffffc;border:1.5px solid var(--kon)}
+.pick{background:var(--card);color:var(--ink);border:1.5px solid var(--sel)}
+.pick[aria-pressed=true]{background:var(--sel);color:var(--bg)}
+.note{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;max-width:80ch}
+@media(max-width:1000px){.opts,.picks{grid-template-columns:minmax(0,1fr)}header .bars,header .river{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 256 256"><rect x="40" y="40" width="48" height="176" fill="#165e83" opacity=".5"/><rect x="104" y="40" width="48" height="176" fill="#165e83"/><rect x="168" y="40" width="48" height="176" fill="#223a70"/><path d="M36 124C96 104 160 144 220 124V148C160 168 96 128 36 148Z" fill="#fffffc"/></symbol></defs></svg>
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="river" viewBox="0 0 460 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C115 6 230 50 345 26S460 20 460 20V46C345 52 230 70 115 52C70 45 30 46 0 50Z" fill="#fffffc"/></svg>
+  <div class="w">
+    <div class="bar">
+      <div class="brand"><svg role="img" aria-label="白川総合企画 ロゴ"><use href="#logo"/></svg><span><b>白川総合企画</b><small>SHIRAKAWA SOGO KIKAKU</small></span></div>
+      <div class="lang" role="group" aria-label="言語" data-en-aria="Language"><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="en" lang="en">EN</button></div>
+    </div>
+    <h1 data-en="Top page: choose one of three wireframes">トップページ:ワイヤーフレーム3案から1案を選ぶ</h1>
+    <p data-en="All three use the site plan's top-page structure (main visual, Who We Are, five services, company, recruit, contact) and the CI: logo 19 「藍三段」, its pale indigo, indigo and navy, the wordmark, and the verb colours from DESIGN.md. Ando, Chikuma and Chess each choose one and leave a comment. When all three agree, that option is decided.">3案とも、サイト計画のトップページ構成(メインビジュアル・Who We Are・5事業・企業情報・採用・お問合せ)と、CI(ロゴ19「藍三段」、淡藍・藍・紺の3色、ワードマーク、DESIGN.mdの動詞の色)を使っています。Ando さん、Chikuma さん、Chess さんがそれぞれ1案を選び、コメントを残してください。三人の選択が一致すると決定案になります。</p>
+    <nav class="links" aria-label="関連ページ" data-en-aria="Related pages"><a href="https://claude.ai/artifact/CsVz8V7BAnV25um51KQXjn" data-en="← Site analysis and plan">← サイト分析・計画</a><a href="https://claude.ai/artifact/WbqgiDFWL6uB8ad6djx14H" data-en="← Logo decision">← ロゴ決定</a><a href="https://claude.ai/artifact/1m3gGBpZEsUpFzyFY9upnP" data-en="← Style preview">← スタイルプレビュー</a></nav>
+  </div>
+</header>
+
+<section class="sum" aria-labelledby="sumh">
+  <div class="w">
+    <h2 id="sumh" data-en="Choices and comments">選択とコメント</h2>
+    <p id="verdict" aria-live="polite"></p>
+    <div class="picks" id="picks"></div>
+  </div>
+</section>
+
+<main>
+  <div class="w">
+    <div class="me">
+      <span id="meL" data-en="Choosing as">選ぶ人</span>
+      <div class="seg" id="seg" role="group" aria-labelledby="meL"></div>
+      <button class="clr" id="clr" type="button" data-en="Clear my choice">選択を取り消す</button>
+      <p id="status" aria-live="polite"></p>
+    </div>
+    <ol class="opts" id="opts"></ol>
+    <p class="note" data-en="Wireframes for review: grey boxes are photo slots to be filled with real photographs, the phone number and licence numbers are marked blanks, and case studies are labelled illustrative. Copy is from the v2 manuscript and BRAND.md. Choices and comments are shared with everyone who opens this page.">確認用のワイヤーフレームです。グレーの枠は実際の写真に差し替える写真枠、電話番号と許認可番号は未確定の表示、事例は「事例イメージ」表記です。文章はv2原稿とBRAND.mdから。選択とコメントは、このページを開く全員に共有されます。</p>
+  </div>
+</main>
+
+<script src="lang.js"></script>
+<script>
+{
+  const O = {
+    a: {ja: ['A案', '図面セット', '白い紙面に藍の罫線。見出しの横に図面の表題欄と方位記号を置き、5事業を図面の目次のように並べます。'], en: ['Option A', 'Drawing set', 'A white sheet with indigo rules. A drawing title block and north arrow sit beside the headline, and the five services are listed like the sheets of one set.'], dl: [['堅実・正確', 'Steady, exact'], ['建てる、彩る、支える', 'Build. Enrich. Support.'], ['写真6枠', '6 photo slots']]},
+    b: {ja: ['B案', '藍の三本柱', 'ロゴの三本柱をそのまま画面いっぱいの帯にし、白い川が横切ります。縦書きのキャッチ。5事業を3つの動詞の色で分けます。'], en: ['Option B', 'Three indigo pillars', 'The logo\'s three pillars become full-height bands crossed by the white river, with the tagline set vertically. Services are grouped by the three verb colours.'], dl: [['印象的・和', 'Bold, Japanese'], ['建てる、彩る、支える(縦書き)', 'Build. Enrich. Support. (vertical)'], ['写真8枠', '8 photo slots']]},
+    c: {ja: ['C案', '住まいの一生', '知る→建てる→彩る→選ぶ→支えるの5段階をクリックで切り替え。どの段階でも窓口カードが変わらず、「一つの窓口」を体験できます。'], en: ['Option C', 'The life of a home', 'Click through five stages, know, build, finish, supply, protect, while the contact card stays the same: visitors experience the one-contact promise.'], dl: [['親しみ・わかりやすさ', 'Approachable, clear'], ['建てる、彩る、支える+住まいの一生を、一社で。', 'Build. Enrich. Support. + One company for the whole life of a home.'], ['写真6枠+事例3', '6 photo slots + 3 cases']]}
+  };
+  const OK = Object.keys(O);
+  const P = {ando: 'Ando', chikuma: 'Chikuma', chess: 'Chess'}, K = Object.keys(P);
+  const T = (ja, en) => window.skT ? window.skT(ja, en) : ja;
+  const L = k => T(O[k].ja[0], O[k].en[0]);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const valid = v => v && OK.includes(v.opt);
+  const $ = id => document.getElementById(id);
+
+  let votes = {}, notes = {}, db = null, me = 'ando';
+  try { const s = localStorage.getItem('sk-wf-me'); if (P[s]) me = s; } catch (e) {}
+
+  /* static scaffolding (text filled by paint) */
+  $('seg').innerHTML = K.map(k => `<button type="button" data-k="${k}" aria-pressed="false">${P[k]}</button>`).join('');
+  $('opts').innerHTML = OK.map(k => `<li class="opt" data-o="${k}"><a class="shot" href="${k}/index.html" tabindex="-1" aria-hidden="true"><iframe src="${k}/index.html" title="" loading="lazy" scrolling="no" tabindex="-1"></iframe><span class="bd"></span></a><div class="body"><h2><small></small><span class="t"></span></h2><p class="d"></p><dl></dl><div class="acts"><a class="go" href="${k}/index.html"></a><button type="button" class="pick" aria-pressed="false"></button></div></div></li>`).join('');
+  $('picks').innerHTML = K.map(k => `<div class="pk ${k}" data-k="${k}"><div class="hd"><span class="who">${P[k]}</span><span class="ch"></span></div><label for="n-${k}"></label><textarea id="n-${k}" rows="3" maxlength="1000"></textarea><small class="nt"></small></div>`).join('');
+
+  const fit = () => { for (const s of document.querySelectorAll('.shot')) s.querySelector('iframe').style.transform = `scale(${s.clientWidth / 1440})`; };
+  const ro = new ResizeObserver(fit); for (const s of document.querySelectorAll('.shot')) ro.observe(s);
+
+  const paint = () => {
+    for (const b of $('seg').children) b.setAttribute('aria-pressed', String(b.dataset.k === me));
+    for (const li of $('opts').children) {
+      const k = li.dataset.o, o = O[k], en = window.skLang?.() === 'en', x = en ? o.en : o.ja, who = K.filter(p => valid(votes[p]) && votes[p].opt === k), mine = who.includes(me);
+      li.querySelector('small').textContent = x[0];
+      li.querySelector('.t').textContent = x[1];
+      li.querySelector('.d').textContent = x[2];
+      li.querySelector('dl').innerHTML = [T('印象', 'Mood'), T('見出し', 'Headline'), T('写真', 'Photos')].map((h, i) => `<dt>${h}</dt><dd>${esc(o.dl[i][en ? 1 : 0])}</dd>`).join('');
+      li.querySelector('.go').textContent = T(`${x[0]}を開く`, `Open ${x[0]}`);
+      const pk = li.querySelector('.pick');
+      pk.textContent = mine ? T(`${P[me]} はこの案を選択中`, `${P[me]} chose this`) : T(`${P[me]} としてこの案を選ぶ`, `Choose as ${P[me]}`);
+      pk.setAttribute('aria-pressed', String(mine));
+      li.classList.toggle('on', mine);
+      li.querySelector('.shot iframe').title = T(`${x[0]} のプレビュー`, `${x[0]} preview`);
+      li.querySelector('.bd').innerHTML = who.map(p => `<i class="${p}">${P[p]}</i>`).join('');
+    }
+    for (const el of $('picks').children) {
+      const k = el.dataset.k, v = votes[k], n = notes[k] || {}, ta = el.querySelector('textarea'), ch = el.querySelector('.ch');
+      ch.textContent = valid(v) ? `${L(v.opt)} · ${O[v.opt][window.skLang?.() === 'en' ? 'en' : 'ja'][1]}` : T('未選択', 'Not chosen');
+      ch.classList.toggle('on', valid(v));
+      el.querySelector('label').textContent = T(`${P[k]} のコメント`, `${P[k]}'s comment`);
+      ta.placeholder = T('選んだ理由、気になる点、修正してほしい所など', 'Why this one, concerns, what to change');
+      if (document.activeElement !== ta) ta.value = typeof n.text === 'string' ? n.text : '';
+      const at = [valid(v) && v.at ? T(`選択 ${v.at}`, `Chosen ${v.at}`) : '', n.at ? T(`コメント更新 ${n.at}`, `Comment updated ${n.at}`) : ''].filter(Boolean).join(' · ');
+      el.querySelector('.nt').textContent = typeof at === 'string' ? at : '';
+    }
+    const got = K.filter(k => valid(votes[k])), vd = $('verdict');
+    vd.classList.toggle('done', got.length === K.length);
+    if (got.length < K.length) vd.textContent = T(`${got.length} / 3 人が選択済みです。全員が選ぶと結果が表示されます。`, `${got.length} of 3 have chosen. The result shows once everyone has.`);
+    else {
+      const by = {};
+      for (const k of K) (by[votes[k].opt] = by[votes[k].opt] || []).push(P[k]);
+      const [o, ppl] = Object.entries(by).sort((x, y) => y[1].length - x[1].length)[0];
+      vd.textContent = ppl.length === 3 ? T(`決定:${L(o)}「${O[o].ja[1]}」(三人の選択が一致しました)`, `Decided: ${L(o)}, ${O[o].en[1]} (all three agree)`)
+        : ppl.length === 2 ? T(`${ppl.join('・')} が ${L(o)} を選んでいます。残る一人と話し合って決めてください。`, `${ppl.join(' and ')} chose ${L(o)}. Talk it through with the third reviewer.`)
+        : T('三人の選択が分かれています。コメントを見ながら話し合ってください。', 'All three chose differently. Read the comments and talk it through.');
+    }
+    $('status').textContent = T(`${P[me]} として選んでいます。各案の「この案を選ぶ」で選択、もう一度押すと取り消し。`, `Choosing as ${P[me]}. Press "Choose" on an option; press again to undo.`);
+  };
+
+  const put = (col, k, v) => {
+    if (!db) { try { localStorage.setItem('sk-wf-' + col, JSON.stringify(col === 'votes' ? votes : notes)); } catch (e) {} $('status').textContent = T('この表示では、選択とコメントはこのブラウザにのみ保存されます。', 'In this view, choices and comments are saved in this browser only.'); return; }
+    (v ? db.doc(col + '/' + k).set(v) : db.doc(col + '/' + k).delete()).catch(() => { $('status').textContent = T('保存できませんでした。もう一度お試しください。', 'Could not save. Please try again.'); });
+  };
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('.pick'); if (!b) return;
+    const opt = b.closest('.opt').dataset.o;
+    if (valid(votes[me]) && votes[me].opt === opt) delete votes[me]; else votes[me] = {opt, at: stamp()};
+    paint(); put('votes', me, votes[me]);
+  });
+  $('clr').addEventListener('click', () => { delete votes[me]; paint(); put('votes', me, null); });
+  $('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; me = b.dataset.k; try { localStorage.setItem('sk-wf-me', me); } catch (e) {} paint(); });
+  const timers = {};
+  $('picks').addEventListener('input', e => {
+    if (e.target.tagName !== 'TEXTAREA') return;
+    const k = e.target.closest('[data-k]').dataset.k;
+    notes[k] = {text: e.target.value.slice(0, 1000), at: stamp()};
+    clearTimeout(timers[k]); timers[k] = setTimeout(() => { put('notes', k, notes[k]); paint(); }, 700);
+  });
+  document.addEventListener('langchange', paint);
+  paint(); fit();
+
+  const local = () => { try { votes = JSON.parse(localStorage.getItem('sk-wf-votes') || '{}') || {}; notes = JSON.parse(localStorage.getItem('sk-wf-notes') || '{}') || {}; } catch (e) {} paint(); };
+  const boot = () => {
+    if (!window.claude?.use) { local(); return; }
+    claude.use('db').then(d => {
+      db = d;
+      if (!db) { local(); return; }
+      db.collection('votes').onSnapshot(snap => { const n = {}; for (const x of snap.docs) if (P[x.id]) n[x.id] = x.data(); votes = n; paint(); }, () => {});
+      db.collection('notes').onSnapshot(snap => {
+        const n = {}; for (const x of snap.docs) if (P[x.id]) n[x.id] = x.data();
+        for (const k in timers) if (document.activeElement?.id === 'n-' + k) n[k] = notes[k];
+        notes = n; paint();
+      }, () => {});
+    }, () => local());
+  };
+  if (window.claude?.use) boot(); else window.addEventListener('load', boot, {once: true});
+}
+</script>
+</body>
+</html>

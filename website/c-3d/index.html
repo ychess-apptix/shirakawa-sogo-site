@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白川総合企画|建てる、彩る、支える</title>
+<meta name="claude:search" content="A Japanese corporate website for a Tokyo home-building company, with a scroll-driven 3D scene of a modern two-storey detached house on layered ground. Scrolling moves through five stages of a home's life, from surveying the land to building, garden, materials and insurance, then a network diagram of one contact versus many firms. Light blueprint-grid styling with navy type.">
+<meta name="description" content="株式会社白川総合企画。測量・地質調査から建築・土木、造園・外構、建築資材、保険まで。住まいの一生を、一社で。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Crect x=%2240%22 y=%2240%22 width=%2248%22 height=%22176%22 fill=%22%23165e83%22 opacity=%22.5%22/%3E%3Crect x=%22104%22 y=%2240%22 width=%2248%22 height=%22176%22 fill=%22%23165e83%22/%3E%3Crect x=%22168%22 y=%2240%22 width=%2248%22 height=%22176%22 fill=%22%23223a70%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --kon: #223a70; --ai: #165e83; --blue: #1f4e8c; --green: #2f7a55; --earth: #a35f32;
+  --ink: #16202b; --mute: #56616d; --line: #d5dce3; --paper: #f4f7fb; --ai-c: #e8eff8; --white: #fff;
+  --head: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --v: var(--blue);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 80px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.85 var(--body); overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.3; letter-spacing: .02em; }
+:lang(ja) :is(h1, h2, h3, p) { word-break: auto-phrase; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ai); outline-offset: 2px; }
+.w { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.en { display: block; font: 700 12px/1.4 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin-bottom: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--kon); color: #fff; text-decoration: none; font: 700 15px/1 var(--head); border-radius: 2px; transition: background .25s, transform .25s; }
+.btn:hover { background: var(--ink); transform: translateY(-2px); }
+.btn .ar { transition: transform .25s; }
+.btn:hover .ar { transform: translateX(4px); }
+
+/* 3D layers */
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; background: var(--paper); opacity: 0; transition: opacity 1.2s; }
+#gl.on { opacity: 1; }
+#labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+#labels span { position: absolute; left: 0; top: 0; transform: translate(-50%, -150%); white-space: nowrap; font: 700 13px/1 var(--head); color: var(--ink); background: #fff; border: 1px solid var(--line); padding: 6px 9px; opacity: 0; transition: opacity .4s, background .4s, color .4s; }
+#labels span.hub { background: var(--kon); color: #fff; border-color: var(--kon); font-size: 15px; padding: 9px 12px; }
+#labels span.own { border: 2px solid var(--ink); }
+main, footer, .cta { position: relative; z-index: 2; }
+
+/* header */
+.hd { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .3s, box-shadow .3s; }
+.hd.s { background: rgba(255,255,255,.94); box-shadow: 0 1px 0 var(--line); }
+.hd .w { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 32px); min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.brand svg { width: 40px; height: 40px; flex: none; }
+.brand b { display: block; font: 900 19px/1.1 var(--head); color: var(--kon); letter-spacing: .06em; }
+.brand small { display: block; font: 700 9.5px/1.4 var(--body); letter-spacing: .16em; color: var(--mute); }
+.nav { display: flex; gap: clamp(14px, 2vw, 28px); font: 700 14px/1 var(--head); }
+.nav a { text-decoration: none; padding: 14px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--kon); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.nav a:hover::after { transform: scaleX(1); }
+.tel { text-align: right; line-height: 1.2; }
+.tel b { font: 700 19px/1 var(--body); color: var(--kon); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.tel small { display: block; font-size: 11px; color: var(--mute); margin-top: 3px; }
+@media (max-width: 960px) { .nav, .tel { display: none; } }
+
+/* hero */
+.hero { min-height: 100svh; display: grid; align-items: center; position: relative; padding: 110px 0 140px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 0, rgba(244,247,251,.85) 30%, rgba(244,247,251,0) 58%); pointer-events: none; }
+.hero .w { position: relative; width: 100%; }
+.hero h1 { font-size: clamp(46px, 7.4vw, 104px); font-weight: 900; color: var(--kon); line-height: 1.08; letter-spacing: .04em; margin: 6px 0 22px; }
+.hero h1 .c { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(6deg); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + .25s); }
+.hero h1 .c.p { color: var(--ai); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.hero .sub { font: 700 clamp(19px, 2.2vw, 28px)/1.5 var(--head); color: var(--ink); opacity: 0; animation: fade .9s 1.2s forwards; }
+.hero .lede { max-width: 30em; margin-top: 14px; color: var(--mute); opacity: 0; animation: fade .9s 1.4s forwards; }
+@keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.verbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; list-style: none; padding: 0; opacity: 0; animation: fade .9s 1.6s forwards; }
+.verbs li { font: 700 14px/1 var(--head); padding: 10px 14px; border: 1.5px solid var(--line); background: rgba(255,255,255,.8); color: var(--mute); transition: all .4s; }
+.verbs li.on { border-color: var(--vc); color: #fff; background: var(--vc); }
+.verbs li.ar { border: 0; background: none; padding: 10px 0; }
+.tb { position: absolute; right: clamp(20px, 4vw, 48px); bottom: 36px; display: grid; grid-template-columns: repeat(5, auto); border: 1.5px solid var(--kon); background: #fff; font-size: 12px; line-height: 1.4; z-index: 2; opacity: 0; animation: fade .9s 2s forwards; }
+.tb > * { padding: 8px 12px; border-left: 1px solid var(--kon); display: flex; flex-direction: column; justify-content: center; }
+.tb > :first-child { border-left: 0; padding: 4px 8px; }
+.tb small { color: var(--mute); font-size: 10.5px; }
+.tb b { font: 700 13.5px/1.3 var(--head); color: var(--kon); }
+#north { transition: none; }
+.cue { position: absolute; left: clamp(20px, 4vw, 48px); bottom: 36px; display: flex; align-items: center; gap: 12px; font: 700 11px/1 var(--body); letter-spacing: .2em; color: var(--mute); z-index: 2; }
+.cue i { display: block; width: 1.5px; height: 48px; background: var(--line); position: relative; overflow: hidden; }
+.cue i::after { content: ""; position: absolute; left: 0; right: 0; top: -50%; height: 50%; background: var(--kon); animation: cue 1.8s infinite; }
+@keyframes cue { to { top: 100%; } }
+@media (max-width: 800px) {
+  .hero { align-items: start; padding-top: 104px; }
+  .hero::before { background: linear-gradient(180deg, var(--paper) 0, rgba(244,247,251,.9) 45%, rgba(244,247,251,0) 70%); }
+  .tb { grid-template-columns: auto auto auto; left: 20px; right: 20px; }
+  .tb > :nth-child(n+4) { display: none; }
+  .cue { display: none; }
+}
+
+/* lifeline (sticky 3D stages) */
+.life { height: 520vh; position: relative; }
+.life .st { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-top: 72px; }
+.life .w { width: 100%; }
+.life .mid { display: flex; align-items: center; }
+.card { width: min(440px, 100%); background: #fff; border: 1.5px solid var(--kon); position: relative; overflow: hidden; }
+.card .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding: 10px 18px; font: 700 12px/1 var(--body); letter-spacing: .14em; color: var(--mute); }
+.card .hdr b { color: var(--v); transition: color .4s; }
+.card .bd { padding: 22px 22px 18px; position: relative; }
+.card .wm { position: absolute; right: -6px; top: -26px; font: 900 170px/1 var(--head); color: transparent; -webkit-text-stroke: 1.5px var(--v); opacity: .16; pointer-events: none; transition: color .4s; }
+.card .vt { display: inline-block; font: 700 11.5px/1 var(--body); letter-spacing: .16em; color: #fff; background: var(--v); padding: 6px 9px; transition: background .4s; }
+.card h2 { font-size: clamp(22px, 2.3vw, 28px); color: var(--v); margin: 12px 0 6px; transition: color .4s; }
+.card .ln { font: 700 16px/1.6 var(--head); }
+.card ul { margin: 12px 0 14px; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.75; }
+.card li { padding-left: 18px; position: relative; }
+.card li::before { content: ""; position: absolute; left: 0; top: .78em; width: 9px; height: 1.5px; background: var(--v); }
+.card .lk { color: var(--v); font: 700 14px/1 var(--head); text-decoration: none; }
+.card .sw > * { animation: swap .6s cubic-bezier(.2,.8,.2,1) both; }
+.card .sw > :nth-child(2) { animation-delay: .05s; } .card .sw > :nth-child(3) { animation-delay: .1s; } .card .sw > :nth-child(4) { animation-delay: .15s; } .card .sw > :nth-child(5) { animation-delay: .2s; }
+@keyframes swap { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+.one { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; border-top: 1.5px solid var(--kon); background: var(--ai-c); padding: 14px 22px; }
+.one h3 { font-size: 13px; color: var(--kon); grid-column: 1 / -1; }
+.one b { font: 700 22px/1.1 var(--body); color: var(--kon); font-variant-numeric: tabular-nums; }
+.one small { display: block; font-size: 11.5px; color: var(--mute); }
+.one a { font: 700 13px/1 var(--head); color: var(--kon); }
+.rail { background: rgba(255,255,255,.95); border-top: 4px solid var(--kon); }
+.stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.stops .tr, .stops .fl { position: absolute; left: 10%; right: 10%; top: 38px; height: 3px; background: var(--line); }
+.stops .fl { right: auto; width: 0; background: var(--kon); }
+.stop { all: unset; cursor: pointer; position: relative; display: grid; justify-items: center; gap: 4px; padding: 14px 6px 16px; text-align: center; }
+.stop i { font: 900 20px/44px var(--head); font-style: normal; width: 50px; height: 50px; border-radius: 50%; background: #fff; border: 3px solid var(--vc); color: var(--vc); text-align: center; transition: all .35s; position: relative; z-index: 1; }
+.stop b { font: 700 15px/1.3 var(--head); }
+.stop small { color: var(--mute); font-size: 11.5px; line-height: 1.4; }
+.stop[aria-selected="true"] i { background: var(--vc); color: #fff; transform: scale(1.12); box-shadow: 0 0 0 6px color-mix(in srgb, var(--vc) 18%, transparent); }
+.stop[aria-selected="true"] b { color: var(--vc); }
+.stop:focus-visible { outline: 3px solid var(--ai); outline-offset: -3px; }
+@media (max-width: 800px) {
+  .card .hdr span:last-child { display: none; }
+  .life .mid { align-items: end; padding-bottom: 12px; }
+  .card .wm { font-size: 120px; }
+  .card ul, .card .lk { display: none; }
+  .card .bd { padding: 16px 18px 12px; }
+  .stop small { display: none; }
+  .stop { padding: 10px 2px 12px; }
+  .stop i { width: 40px; height: 40px; line-height: 34px; font-size: 16px; }
+  .stops .tr, .stops .fl { top: 30px; }
+}
+
+/* network (before / after) */
+.net { height: 300vh; position: relative; }
+.net .st { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: 72px; }
+.net .w { width: 100%; }
+.net .card .bd { padding: 26px 24px 22px; }
+.net h2 { color: var(--kon); font-size: clamp(26px, 3vw, 36px); margin-bottom: 12px; }
+.net .lede { font-size: 15px; color: var(--mute); }
+.tog { display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0 14px; border: 1.5px solid var(--kon); position: relative; }
+.tog span { font: 700 14px/1 var(--head); text-align: center; padding: 12px 6px; position: relative; z-index: 1; transition: color .4s; }
+.tog::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--kon); transform: translateX(calc(var(--t, 0) * 100%)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.tog span.on { color: #fff; }
+.net .say { min-height: 5.6em; font-size: 15px; }
+.net .say p { animation: swap .6s both; }
+@media (max-width: 800px) { .net .st { align-items: end; padding-bottom: 20px; } .net .lede { display: none; } }
+
+/* solid sections */
+.sec { background: #fff; padding: clamp(72px, 10vw, 120px) 0; position: relative; }
+.sec.n { background: var(--paper); }
+.sec .h2 { font-size: clamp(28px, 3.4vw, 40px); color: var(--ink); margin-bottom: 16px; }
+.sec .lede { max-width: 40rem; font-size: 17px; color: var(--ink); }
+[data-r] { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d, 0) * 90ms); }
+[data-r].in { opacity: 1; transform: none; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--kon); margin-top: 40px; background: #fff; }
+.facts > div { padding: 22px 22px 20px; border-left: 1px solid var(--line); }
+.facts > div:first-child { border-left: 0; }
+.facts dt { font-size: 12.5px; color: var(--mute); }
+.facts dd { margin: 6px 0 0; font: 700 clamp(22px, 2.4vw, 30px)/1.25 var(--head); color: var(--kon); font-variant-numeric: tabular-nums; }
+.facts dd small { font-size: 14px; color: var(--ink); }
+.facts dd.adr { font-size: 15px; line-height: 1.6; color: var(--ink); }
+.cred { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 20px 0 0; background: var(--paper); border: 1px solid var(--line); }
+.cred > div { padding: 16px 20px; border-left: 1px solid var(--line); }
+.cred > div:first-child { border-left: 0; }
+.cred dt { font: 700 14px/1.4 var(--head); }
+.cred dd { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
+.ch { font-size: 18px; margin: 44px 0 0; }
+@media (max-width: 860px) { .facts, .cred { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .facts > div:nth-child(3), .cred > div:nth-child(3) { border-left: 0; } .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; perspective: 1000px; }
+.case { display: grid; gap: 10px; text-decoration: none; transform-style: preserve-3d; transition: transform .25s ease-out; }
+.case .ph { aspect-ratio: 4 / 3; position: relative; background: var(--ai-c) linear-gradient(#d3e0ef 1px, transparent 1px) 0 0 / 100% 24px; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.case .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #d3e0ef 1px, transparent 1px) 0 0 / 24px 100%; }
+.case .ph svg { width: 62%; position: relative; z-index: 1; transform: translateZ(30px); }
+.case .ph svg path, .case .ph svg rect, .case .ph svg circle { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1); }
+.case.in .ph svg path, .case.in .ph svg rect, .case.in .ph svg circle { stroke-dashoffset: 0; }
+.case .tag { position: absolute; top: 0; left: 0; z-index: 2; background: var(--paper); color: var(--mute); font-size: 12px; padding: 4px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.case .no { font: 700 13px/1 var(--body); letter-spacing: .16em; color: var(--kon); }
+.case h3 { font-size: 18px; }
+.case p { font-size: 13.5px; color: var(--mute); }
+.note { margin-top: 20px; font-size: 13px; color: var(--mute); }
+
+.cs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.cs a { text-decoration: none; border-top: 3px solid var(--kon); padding: 18px 0 8px; display: grid; gap: 6px; position: relative; }
+.cs a::before { content: ""; position: absolute; left: 0; top: -3px; height: 3px; width: 0; background: var(--ai); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.cs a:hover::before { width: 100%; }
+.cs h3 { font-size: 20px; display: flex; justify-content: space-between; }
+.cs h3 span:last-child { transition: transform .3s; }
+.cs a:hover h3 span:last-child { transform: translateX(6px); }
+.cs p { font-size: 14px; color: var(--mute); }
+
+.rec { background: var(--kon); color: #fff; overflow: hidden; }
+.rec .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; position: relative; }
+.rec .en { color: #aebfdc; }
+.rec h2 { font-size: clamp(28px, 3.6vw, 44px); margin-bottom: 16px; }
+.rec p { color: #dbe3f1; margin-bottom: 26px; max-width: 30em; }
+.rec .btn { background: #fff; color: var(--kon); }
+.rec .btn:hover { background: var(--ai-c); }
+.rec svg { width: 100%; height: auto; }
+.rec svg .dr { stroke-dasharray: 1200; stroke-dashoffset: 1200; transition: stroke-dashoffset 3s cubic-bezier(.3,.7,.2,1); }
+.rec.in svg .dr { stroke-dashoffset: 0; }
+
+.cta { background: var(--ink); color: #fff; padding: clamp(64px, 8vw, 96px) 0; }
+.cta .w { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.cta h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 12px; }
+.cta p { color: #c9d2de; }
+.cta .num { font: 700 clamp(34px, 4vw, 48px)/1.1 var(--body); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.cta .num small { display: block; font-size: 13px; font-weight: 400; color: #aab5c3; margin-top: 8px; letter-spacing: 0; }
+.cta .btn { background: #fff; color: var(--kon); margin-top: 20px; }
+.ft { background: #0f1620; color: #c9d2de; padding: 56px 0 32px; font-size: 13.5px; }
+.ft .w { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.ft .brand b { color: #fff; } .ft .brand small { color: #8a96a6; }
+.ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ft a { text-decoration: none; } .ft a:hover { color: #fff; }
+.ft .cp { grid-column: 1 / -1; border-top: 1px solid #263243; padding-top: 20px; font-size: 12px; color: #8a96a6; }
+@media (max-width: 860px) { .cases, .cs, .rec .w, .cta .w, .ft .w { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  [data-r] { opacity: 1; transform: none; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="hd" id="hd">
+  <div class="w">
+    <a class="brand" href="#top" aria-label="白川総合企画 トップへ">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><rect x="40" y="40" width="48" height="176" fill="#165e83" opacity=".5"/><rect x="104" y="40" width="48" height="176" fill="#165e83"/><rect x="168" y="40" width="48" height="176" fill="#223a70"/><path d="M36 124C96 104 160 144 220 124V148C160 168 96 128 36 148Z" fill="#fffffc"/></svg>
+      <span><b>白川総合企画</b><small>SHIRAKAWA SOGO KIKAKU</small></span>
+    </a>
+    <nav class="nav" aria-label="グローバル"><a href="#svc">サービス</a><a href="#about">私たちについて</a><a href="#co">企業概要</a><a href="#rec">採用情報</a></nav>
+    <div class="tel"><b>00-0000-0000</b><small>平日 9:00–18:00(番号は仮)</small></div>
+    <a class="btn" href="#ct">お問合せ</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="w">
+      <span class="en">One company for the whole life of a home</span>
+      <h1 id="h1" aria-label="建てる、彩る、支える"></h1>
+      <p class="sub">住まいの一生を、一社で。</p>
+      <p class="lede">土地を調べ、建て、庭と外まわりを整え、資材や設備を届け、保険で守る。ふつうは何社にも分かれる仕事を、ひとつの窓口で引き受けます。</p>
+      <ol class="verbs" id="verbs" aria-label="住まいの5つの段階"></ol>
+    </div>
+    <div class="cue" aria-hidden="true"><i></i>SCROLL</div>
+    <div class="tb" aria-label="表題欄">
+      <div><svg id="north" width="40" height="40" viewBox="0 0 40 40" aria-label="方位記号"><circle cx="20" cy="20" r="17" fill="none" stroke="#223a70" stroke-width="1.5"/><path d="M20 5L26 27L20 23L14 27Z" fill="#223a70"/></svg></div>
+      <div><small>工事名</small><b>住まいの一生</b></div>
+      <div><small>責任者</small><b>白川総合企画</b></div>
+      <div><small>窓口</small><b>ひとつ</b></div>
+      <div><small>所在地</small><b>東京・麻布台</b></div>
+    </div>
+  </section>
+
+  <section class="life" id="svc" aria-labelledby="svc-h">
+    <div class="st">
+      <div class="mid"><div class="w">
+        <h2 class="sr" id="svc-h">住まいの一生と5つの事業</h2>
+        <article class="card" id="card">
+          <div class="hdr"><span>Service · <b id="stn">02</b> / 05</span><span>土地を知ることから、引き渡しの後まで。</span></div>
+          <div class="bd"><div class="wm" id="wm" aria-hidden="true">建</div><div class="sw" id="sw" role="tabpanel" aria-live="polite"></div></div>
+          <div class="one"><h3>どの段階も、同じ窓口です</h3><div><b>00-0000-0000</b><small>平日 9:00–18:00 · 電話番号は仮</small></div><a href="#ct">フォームで相談 →</a></div>
+        </article>
+      </div></div>
+      <div class="rail"><div class="w"><div class="stops" id="stops" role="tablist" aria-label="住まいの一生"><span class="tr"></span><span class="fl" id="fl"></span></div></div></div>
+    </div>
+  </section>
+
+  <section class="net" id="about" aria-labelledby="about-h">
+    <div class="st"><div class="w">
+      <article class="card">
+        <div class="hdr"><span>Who We Are</span><span>一つの窓口・一つの責任</span></div>
+        <div class="bd">
+          <h2 id="about-h">一つの窓口、一つの責任。</h2>
+          <p class="lede">住まいはふつう5〜6社の手を渡り、施主様だけが各社をつなぐ役になります。私たちはその全部を一社で引き受けます。</p>
+          <div class="tog" id="tog" aria-hidden="true"><span class="on">これまで</span><span>白川総合企画なら</span></div>
+          <div class="say" id="say" aria-live="polite"></div>
+        </div>
+      </article>
+    </div></div>
+  </section>
+
+  <section class="sec" id="co">
+    <div class="w">
+      <span class="en" data-r>Company</span>
+      <h2 class="h2" data-r style="--d:1">企業概要</h2>
+      <p class="lede" data-r style="--d:2">東京・麻布台の小さな総合企画会社です。計画する人と施工する人の距離が近く、許認可・人・価格の目安を先にお見せします。</p>
+      <dl class="facts" data-r style="--d:3">
+        <div><dt>設立</dt><dd><span data-count="2016">2016</span><small>年5月11日</small></dd></div>
+        <div><dt>資本金</dt><dd><span data-count="500">500</span><small>万円</small></dd></div>
+        <div><dt>代表取締役</dt><dd>関根 弘貴</dd></div>
+        <div><dt>本社</dt><dd class="adr">東京都港区麻布台三丁目5番5号<br>飯倉ヒルズ608号室</dd></div>
+      </dl>
+      <h3 class="ch" data-r>確認できる許認可・登録</h3>
+      <dl class="cred" data-r style="--d:1">
+        <div><dt>建設業許可</dt><dd>許可番号:確認中</dd></div>
+        <div><dt>建築士事務所登録</dt><dd>登録番号:確認中</dd></div>
+        <div><dt>保険代理店</dt><dd>取扱保険会社・登録番号:確認中</dd></div>
+      </dl>
+      <div class="cs">
+        <a href="#co" data-r><h3><span>事業部</span><span>→</span></h3><p>5つの事業部と担当者。</p></a>
+        <a href="#co" data-r style="--d:1"><h3><span>トップメッセージ</span><span>→</span></h3><p>代表取締役 関根 弘貴より。</p></a>
+        <a href="#co" data-r style="--d:2"><h3><span>会社概要</span><span>→</span></h3><p>2016年設立、東京・麻布台。</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec n" id="works">
+    <div class="w">
+      <span class="en" data-r>Project Work</span>
+      <h2 class="h2" data-r style="--d:1">施工事例</h2>
+      <div class="cases" id="cases"></div>
+      <p class="note">実案件と確認できるまで、事例はすべて「事例イメージ」として表示しています。</p>
+    </div>
+  </section>
+
+  <section class="sec rec" id="rec">
+    <div class="w">
+      <div data-r>
+        <span class="en">Recruit</span>
+        <h2>住まいの総合力を、身につける。</h2>
+        <p>少数精鋭のフラットな組織です。計画する人と施工する人の距離が近く、測量から保険まで、住まいのすべての段階を学べます。</p>
+        <a class="btn" href="#rec">採用情報を見る <span class="ar">→</span></a>
+      </div>
+      <svg viewBox="0 0 520 300" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.5">
+        <path class="dr" d="M20 260H500" opacity=".4"/>
+        <path class="dr" d="M110 260V150L210 80L310 150V260Z"/>
+        <path class="dr" d="M90 164L210 70L330 164"/>
+        <rect class="dr" x="150" y="180" width="44" height="40"/><rect class="dr" x="230" y="200" width="40" height="60"/>
+        <path class="dr" d="M380 260V200M380 200C350 200 350 150 380 140C410 150 410 200 380 200" stroke="#8fc9a8"/>
+        <path class="dr" d="M440 260V215M440 215C420 215 420 180 440 172C460 180 460 215 440 215" stroke="#8fc9a8"/>
+        <path class="dr" d="M30 230C120 300 380 300 490 230" stroke="#e0a87e" stroke-dasharray="4 6"/>
+        <circle class="dr" cx="470" cy="60" r="24" opacity=".6"/><path class="dr" d="M470 40L476 64L470 60L464 64Z"/>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<section class="cta" id="ct">
+  <div class="w">
+    <div><span class="en" style="color:#aebfdc">Contact</span><h2>まずは、ひとつの窓口にご相談ください。</h2><p>土地のこと、建物のこと、庭や設備、保険のこと。どの相談も同じ窓口がお受けします。</p></div>
+    <div><div class="num">00-0000-0000<small>平日 9:00–18:00 · 電話番号は仮</small></div><a class="btn" href="#ct">フォームで相談する <span class="ar">→</span></a></div>
+  </div>
+</section>
+<footer class="ft">
+  <div class="w">
+    <div>
+      <a class="brand" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true" width="40" height="40"><rect x="40" y="40" width="48" height="176" fill="#8aafc1" opacity=".7"/><rect x="104" y="40" width="48" height="176" fill="#8aafc1"/><rect x="168" y="40" width="48" height="176" fill="#fff"/><path d="M36 124C96 104 160 144 220 124V148C160 168 96 128 36 148Z" fill="#0f1620"/></svg><span><b>白川総合企画</b><small>SHIRAKAWA SOGO KIKAKU</small></span></a>
+      <p style="margin-top:16px">株式会社白川総合企画<br>東京都港区麻布台三丁目5番5号 飯倉ヒルズ608号室<br>TEL 00-0000-0000(仮)</p>
+    </div>
+    <ul><li><a href="#svc">サービス</a></li><li><a href="#svc">測量・地質調査事業</a></li><li><a href="#svc">建築・土木事業</a></li><li><a href="#svc">造園・外構事業</a></li><li><a href="#svc">建築資材・住宅関連商品販売事業</a></li><li><a href="#svc">保険代理店事業</a></li></ul>
+    <ul><li><a href="#co">事業部</a></li><li><a href="#co">トップメッセージ</a></li><li><a href="#co">会社概要</a></li><li><a href="#rec">採用情報</a></li><li><a href="#ct">お問合せ</a></li><li><a href="#top">プライバシーポリシー</a></li></ul>
+    <p class="cp">建設業許可:確認中 · 建築士事務所登録:確認中 · 保険代理店登録:確認中 · © 白川総合企画</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- page content (no 3D) ---------- */
+const VC = { b: '#1f4e8c', e: '#2f7a55', s: '#a35f32' };
+const S = [
+  ['b', '知', '知る', 'Know', '測量・地質調査事業', '土地の形と地盤を知る', ['境界・現況測量', '地盤調査(ボーリング・SWS)', '調査データを基礎設計へ']],
+  ['b', '建', '建てる', 'Build', '建築・土木事業', '設計・施工・監理を一貫で', ['戸建の新築・リフォーム', '店舗・事務所の改修', '耐震補強・外構土木']],
+  ['e', '彩', '彩る', 'Finish', '造園・外構事業', '庭と外まわりで仕上げる', ['庭・植栽の計画と施工', 'アプローチ・駐車場・塀', '季節ごとの手入れ']],
+  ['e', '選', '選ぶ', 'Supply', '建築資材・住宅関連商品販売事業', '資材から設備・家具まで届ける', ['建築資材の販売・卸', '住宅設備・家具・家電', '工務店さまへの供給']],
+  ['s', '支', '支える', 'Protect', '保険代理店事業', '建てた会社だから、守り方がわかる', ['火災・地震保険のご提案', '補償内容の見直し', '事故後の修繕まで同じ窓口']]
+];
+window.SK_STAGES = S;
+
+// hero title, split into characters
+const h1 = document.getElementById('h1');
+let ci = 0;
+h1.innerHTML = '建てる、彩る、支える'.split('、').map((w, k, a) => [...w + (k < a.length - 1 ? '、' : '')].map(c => `<span class="c${c === '、' ? ' p' : ''}" aria-hidden="true" style="--i:${ci++}">${c}</span>`).join('')).join('<br>');
+document.getElementById('verbs').innerHTML = S.map((s, i) => `<li style="--vc:${VC[s[0]]}">${s[2]}</li>${i < 4 ? '<li class="ar" aria-hidden="true">→</li>' : ''}`).join('');
+
+// lifeline tabs and card
+const stops = document.getElementById('stops'), sw = document.getElementById('sw'), card = document.getElementById('card');
+stops.insertAdjacentHTML('beforeend', S.map((s, i) => `<button type="button" role="tab" class="stop" id="st${i}" style="--vc:${VC[s[0]]}" aria-controls="sw" aria-selected="false" tabindex="-1"><i aria-hidden="true">${s[1]}</i><b>${s[2]}</b><small>${s[4]}</small></button>`).join(''));
+let cur = -1;
+window.skShow = i => {
+  if (i === cur) return; cur = i; const s = S[i];
+  card.style.setProperty('--v', VC[s[0]]);
+  document.getElementById('stn').textContent = '0' + (i + 1);
+  document.getElementById('wm').textContent = s[1];
+  for (const b of stops.querySelectorAll('.stop')) { const on = b.id === 'st' + i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }
+  sw.setAttribute('aria-labelledby', 'st' + i);
+  sw.innerHTML = `<span class="vt">${s[3].toUpperCase()} · ${s[2]}</span><h2>${s[4]}</h2><p class="ln">${s[5]}</p><ul>${s[6].map(x => `<li>${x}</li>`).join('')}</ul><a class="lk" href="#svc">この事業を見る →</a>`;
+};
+window.skShow(1);
+const life = document.getElementById('svc');
+const goStage = i => {
+  const r = life.getBoundingClientRect(), top = scrollY + r.top, span = life.offsetHeight - innerHeight;
+  scrollTo({ top: top + span * (i + .5) / 5, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+stops.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b) goStage(+b.id.slice(2)); });
+stops.addEventListener('keydown', e => {
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+  e.preventDefault(); const n = (cur + d + 5) % 5; window.skShow(n); goStage(n); document.getElementById('st' + n).focus();
+});
+
+// network copy
+const SAY = [
+  '<p>測量会社、設計事務所、工務店、造園業者、資材店、保険代理店。各社は自分の担当だけを知り、全体をつなぐのは施主様おひとりです。</p>',
+  '<p>窓口はひとつ。地盤データは基礎設計へ、建物の記録は保険の設定へ。情報は社内で、ひとりでにつながります。</p>'
+];
+let sayState = -1;
+window.skNet = t => {
+  const s = t > .5 ? 1 : 0;
+  document.getElementById('tog').style.setProperty('--t', s);
+  if (s !== sayState) {
+    sayState = s;
+    document.getElementById('say').innerHTML = SAY[s];
+    document.querySelectorAll('#tog span').forEach((e, k) => e.classList.toggle('on', k === s));
+  }
+};
+window.skNet(0);
+
+// cases
+const C = [
+  ['木造2階建て住宅の新築', '戸建住宅 · 延床 約110㎡ · 約6か月', '<path d="M20 110V60L60 30L100 60V110Z"/><path d="M10 66L60 24L110 66"/><rect x="34" y="70" width="18" height="16"/><rect x="66" y="80" width="16" height="30"/>'],
+  ['店舗前の植栽とサイン', '店舗 · 約20㎡ · 約2週間', '<rect x="14" y="40" width="70" height="70"/><rect x="24" y="22" width="50" height="14"/><path d="M100 110V80M100 80C86 80 86 56 100 50C114 56 114 80 100 80"/><path d="M14 110H116"/>'],
+  ['台風被害後の修繕と保険請求', '戸建住宅 · 屋根・外壁 · 約1か月', '<path d="M24 110V62L64 32L104 62V110Z"/><path d="M14 68L64 26L114 68"/><path d="M48 44L60 52L54 60L66 66"/><circle cx="64" cy="88" r="12"/>']
+];
+document.getElementById('cases').innerHTML = C.map((c, i) => `<a class="case" href="#works" data-r style="--d:${i}"><div class="ph"><span class="tag">事例イメージ</span><svg viewBox="0 0 130 120" fill="none" stroke="#223a70" stroke-width="2" aria-hidden="true">${c[2]}</svg></div><span class="no">CASE 0${i + 1}</span><h3>${c[0]}</h3><p>${c[1]}</p></a>`).join('');
+document.querySelectorAll('.case').forEach(el => {
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(10px)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+
+// reveal + counters
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(n => {
+    const to = +n.dataset.count, from = to > 1000 ? to - 40 : 0, t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); n.textContent = v; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}), { threshold: .2 });
+document.querySelectorAll('[data-r], .rec').forEach(el => io.observe(el));
+
+const hd = document.getElementById('hd');
+addEventListener('scroll', () => hd.classList.toggle('s', scrollY > 40), { passive: true });
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xf4f7fb, 1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xf4f7fb, 24, 52);
+const camera = new THREE.PerspectiveCamera(36, 1, .1, 200);
+
+const KON = 0x223a70, AI = 0x165e83, GREEN = 0x2f7a55, EARTH = 0xa35f32;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const back = t => { const c = 1.70158; return t <= 0 ? 0 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const fade = (mat, o) => { const v = o * (mat.userData.op ?? 1); mat.opacity = v; mat.transparent = v < .999; mat.depthWrite = v > .97; };
+
+// lights
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .4;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb6c3d2, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.position.set(7, 13, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 45 });
+sun.shadow.bias = -.0006; scene.add(sun);
+
+// drawing-sheet grid and shadow catcher
+const grid = new THREE.GridHelper(70, 70, 0xbccbdc, 0xdbe3ec); grid.position.y = .003; scene.add(grid);
+const grid2 = new THREE.GridHelper(70, 14, 0xa9bcd2, 0xa9bcd2); grid2.position.y = .0035; grid2.material.transparent = true; grid2.material.opacity = .5; scene.add(grid2);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: .13 }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = .008; shadow.receiveShadow = true; scene.add(shadow);
+
+/* ---- 知る: ground strata, boring cores, boundary ---- */
+const ground = new THREE.Group(); scene.add(ground);
+const strata = [];
+{
+  const cols = [0xd9c8ab, 0xbb9a73, 0x977350, 0x705542], hs = [.4, .55, .7, .9];
+  let top = -.01;
+  hs.forEach((h, i) => {
+    const mat = new THREE.MeshStandardMaterial({ color: cols[i], roughness: 1, transparent: true });
+    const geo = new THREE.BoxGeometry(9, h, 7); geo.translate(0, -h / 2, 0);
+    const m = new THREE.Mesh(geo, mat); m.position.y = top; m.receiveShadow = true;
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: KON, transparent: true }));
+    m.add(e); ground.add(m); strata.push({ m, e }); top -= h;
+  });
+}
+const cores = [[-3, 3.58], [.4, 3.58], [3.2, 3.58], [4.58, -1.4]].map(([x, z]) => {
+  const g = new THREE.CylinderGeometry(.07, .07, 2.6, 12); g.translate(0, -1.3, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: AI, emissive: AI, emissiveIntensity: .35, transparent: true }));
+  m.position.set(x, 0, z); ground.add(m); return m;
+});
+const stakes = [[-4, -3], [4, -3], [4, 3], [-4, 3]].map(([x, z]) => {
+  const g = new THREE.BoxGeometry(.08, .7, .08); g.translate(0, .35, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: AI, transparent: true })); m.position.set(x, 0, z); m.castShadow = true; ground.add(m); return m;
+});
+const boundary = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-4, -3], [4, -3], [4, 3], [-4, 3]].map(([x, z]) => new THREE.Vector3(x, .03, z))), new THREE.LineDashedMaterial({ color: AI, dashSize: .25, gapSize: .15, transparent: true }));
+boundary.computeLineDistances(); ground.add(boundary);
+function setGround(l) {
+  strata.forEach(({ m, e }, i) => { const k = ss(i * .12, .45 + i * .12, l); m.visible = k > .002; m.scale.y = Math.max(k, .001); fade(m.material, k); e.material.opacity = k * .5; });
+  cores.forEach((m, i) => { const k = ss(.45 + i * .06, .9 + i * .03, l); m.visible = k > .002; m.scale.y = Math.max(k, .001); m.material.opacity = k; });
+  stakes.forEach((m, i) => { const k = back(ss(.2 + i * .05, .55 + i * .05, l)); m.visible = k > .002; m.scale.set(1, Math.max(k, .001), 1); });
+  boundary.visible = l > .02; boundary.material.opacity = ss(.3, .7, l);
+}
+
+/* ---- 建てる: modern two-storey 一戸建 — solid walls with real openings, interior, thick roof ---- */
+const house = new THREE.Group(); scene.add(house);
+const W = 2.1, D = 1.7, BS = .3, H1 = 2.6, Y1 = BS + H1, HE = 5.2, YR = 6.5, OV = .16, T = .14, TO = .04;
+const H2 = HE - Y1, HR = YR - Y1;
+const DARK = 0x2b2a28, WOOD = 0xc29a6c, METAL = 0x3a3f45, WHITE = 0xeeece6, INW = 0xf3f1ec, FLOOR = 0xcda57c;
+const parts = [];
+const mkMat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, transparent: true, ...o });
+const tex = (draw, w = 256, h = 256, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
+const boards = (base, line, n) => (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += w / n) { g.fillStyle = line; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(x + 6, 0, w / n * .4, h); } };
+const yakisugi = tex(boards('#ffffff', '#9a9a9a', 8), 256, 256, [1, 1]);
+const woodTex = tex(boards('#ffffff', '#a88a68', 11), 256, 256, [1, 1]);
+const floorTex = tex(boards('#ffffff', '#b89470', 6), 256, 256);
+const reg = (obj, a, b, mode = 'grow') => {
+  house.add(obj); const mats = [];
+  obj.traverse(o => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => mats.includes(m) || mats.push(m)); if (o.isMesh) { const clear = (o.material.userData?.op ?? 1) < 1; o.castShadow = !clear; o.receiveShadow = !clear; } });
+  parts.push({ m: obj, a, b, mode, y: obj.position.y, mats }); return obj;
+};
+const bx = (w, h, d, mat, x, y, z, e) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), mat); m.position.set(x, y, z); if (e) m.userData.e = true; return m; };
+const grp = (...c) => { const g = new THREE.Group(); c.forEach(o => g.add(o)); return g; };
+
+// ---- walls: outer cladding skin + inner plaster skin, extruded with real openings
+const wallGeo = (outline, holes, depth, z0) => {
+  const s = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)));
+  holes.forEach(([x0, y0, x1, y1]) => s.holes.push(new THREE.Path([new THREE.Vector2(x0, y0), new THREE.Vector2(x0, y1), new THREE.Vector2(x1, y1), new THREE.Vector2(x1, y0)])));
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }); g.translate(0, 0, z0); return g;
+};
+const P = { F: { x: 0, z: D, ry: 0 }, B: { x: 0, z: -D, ry: Math.PI }, R: { x: W, z: 0, ry: Math.PI / 2 }, L: { x: -W, z: 0, ry: -Math.PI / 2 } };
+const place = (o, p, y) => { o.position.set(p.x, y, p.z); o.rotation.y = p.ry; return o; };
+function wall(outline, holes, clad, map, p, y) {
+  const out = new THREE.Mesh(wallGeo(outline, holes, TO, -TO), [mkMat(clad, { map, roughness: .9 }), mkMat(METAL, { roughness: .5 })]); out.userData.e = true;
+  const inn = new THREE.Mesh(wallGeo(outline, holes, T - TO, -T), [mkMat(INW, { roughness: .95 }), mkMat(INW, { roughness: .95 })]);
+  return place(grp(out, inn), p, y);
+}
+// ---- recessed window: frame + mullion + one glass pane in the middle of the wall
+function glazing(x0, y0, x1, y1, p, y, mull = false) {
+  const g = new THREE.Group(), fm = mkMat(METAL, { roughness: .4, metalness: .5 });
+  const gm = new THREE.MeshPhysicalMaterial({ color: 0xd6e6f0, metalness: 0, roughness: .02, clearcoat: 1, clearcoatRoughness: .01, envMapIntensity: 3, transparent: true, opacity: .28, depthWrite: false }); gm.userData.op = .28;
+  const zc = -T * .5, fw = .05, fd = .07, w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  [[y0 + fw / 2], [y1 - fw / 2]].forEach(([yy]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, fw, fd), fm); b.position.set(cx, yy, zc); g.add(b); });
+  [x0 + fw / 2, x1 - fw / 2, ...(mull ? [cx] : [])].forEach(xx => { const b = new THREE.Mesh(new THREE.BoxGeometry(fw, h, fd), fm); b.position.set(xx, cy, zc); g.add(b); });
+  const pane = new THREE.Mesh(new THREE.BoxGeometry(w - fw, h - fw, .012), gm); pane.position.set(cx, cy, zc); pane.renderOrder = 2; g.add(pane);
+  return place(g, p, y);
+}
+const fbRect = h => [[-W, 0], [W, 0], [W, h], [-W, h]], sdRect = h => [[-(D - T), 0], [D - T, 0], [D - T, h], [-(D - T), h]];
+const gableOut = [[-W, 0], [W, 0], [W, H2], [0, HR], [-W, H2]];
+const O = {   // openings in wall-local coords (x along wall as seen from outside, y from the wall's base)
+  F1: [[-1.95, .25, .05, 2.25, 1], [.9, .02, 1.7, 2.15, -1]],
+  F2: [[-1.75, .45, -.15, 1.75, 0], [1.06, .25, 1.34, 1.95, 0], [-.45, 2.35, .45, 2.8, 0]],
+  B1: [[.3, 1.15, 1.6, 1.85, 1]], B2: [[-1.2, .8, .2, 1.8, 1]],
+  R1: [[-.9, 1.5, 1.2, 1.9, 1]], R2: [[-1.2, .3, -.6, 1.9, 0]],
+  L1: [[-.4, .9, 1.2, 2.2, 1]], L2: [[.2, .7, 1.2, 1.7, 0]]
+};
+const holes = k => O[k].map(o => o.slice(0, 4));
+const glaze = (k, p, y) => O[k].filter(o => o[4] >= 0).map(([a, b, c, d, m]) => glazing(a, b, c, d, p, y, !!m));
+
+// foundation and 1F floor
+reg(grp(bx(2 * W + .12, BS, 2 * D + .12, mkMat(0x9fa2a4), 0, 0, 0, true)), 0, .14);
+reg(grp(bx(2 * (W - T), .05, 2 * (D - T), mkMat(FLOOR, { map: floorTex, roughness: .6 }), 0, BS, 0, true)), .1, .2);
+// 1F walls (wood) and 2F walls (焼杉)
+reg(wall(fbRect(H1), holes('F1'), WOOD, woodTex, P.F, BS), .28, .5);
+reg(wall(fbRect(H1), holes('B1'), WOOD, woodTex, P.B, BS), .28, .5);
+reg(wall(sdRect(H1), holes('R1'), WOOD, woodTex, P.R, BS), .3, .52);
+reg(wall(sdRect(H1), holes('L1'), WOOD, woodTex, P.L, BS), .3, .52);
+// 2F floor (with stairwell), ceiling below
+{
+  const ceil = mkMat(INW), fl = mkMat(FLOOR, { map: floorTex, roughness: .6 }), g = new THREE.Group();
+  [[3.13, 3.12, -.395, 0], [.79, .36, 1.565, 1.38], [.79, .36, 1.565, -1.38]].forEach(([w, d, x, z]) => { g.add(bx(w, .14, d, ceil, x, Y1 - .18, z, true), bx(w, .04, d, fl, x, Y1 - .04, z)); });
+  g.add(bx(.04, .85, 2.4, mkMat(WHITE), 1.17, Y1, 0));      // stair guard
+  reg(g, .5, .6, 'drop');
+}
+reg(wall(gableOut, holes('F2'), DARK, yakisugi, P.F, Y1), .55, .72);
+reg(wall(gableOut, holes('B2'), DARK, yakisugi, P.B, Y1), .55, .72);
+reg(wall(sdRect(H2), holes('R2'), DARK, yakisugi, P.R, Y1), .57, .74);
+reg(wall(sdRect(H2), holes('L2'), DARK, yakisugi, P.L, Y1), .57, .74);
+// flashing between the two claddings
+{ const m = mkMat(METAL, { metalness: .5, roughness: .4 }); reg(grp(bx(2 * W + .1, .06, .06, m, 0, Y1 - .03, D + .02), bx(2 * W + .1, .06, .06, m, 0, Y1 - .03, -D - .02), bx(.06, .06, 2 * D + .1, m, W + .02, Y1 - .03, 0), bx(.06, .06, 2 * D + .1, m, -W - .02, Y1 - .03, 0)), .62, .72); }
+
+// ---- thick roof: plates, standing seams, rake boards, gutters, soffit, ridge, solar
+const RE = HE - .09, RT = YR + .07, rl = Math.hypot(W + OV, RT - RE), rAng = Math.atan2(RT - RE, W + OV);
+function roofSide(s) {
+  const g = new THREE.Group(), pm = mkMat(METAL, { roughness: .38, metalness: .55 }), sm = mkMat(0x2c3036, { metalness: .6, roughness: .35 }), wm = mkMat(INW);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(rl + .1, .12, 2 * (D + OV)), pm); plate.userData.e = true; g.add(plate);
+  const soffit = new THREE.Mesh(new THREE.BoxGeometry(rl + .06, .02, 2 * (D + OV) - .02), wm); soffit.position.y = -.07; g.add(soffit);
+  for (let i = 0; i <= 16; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(rl + .08, .03, .025), sm); b.position.set(0, .075, -(D + OV) + .08 + i * (2 * (D + OV) - .16) / 16); g.add(b); }
+  [1, -1].forEach(zs => { const f = new THREE.Mesh(new THREE.BoxGeometry(rl + .1, .22, .05), sm); f.position.set(0, -.03, zs * (D + OV + .025)); g.add(f); });
+  const gut = new THREE.Mesh(new THREE.BoxGeometry(.11, .1, 2 * (D + OV) + .06), sm); gut.position.set(s * (rl / 2 + .06), -.05, 0); g.add(gut);
+  if (s > 0) {
+    const fr = mkMat(0xc9cdd2, { metalness: .85, roughness: .28 });
+    const pv = new THREE.MeshPhysicalMaterial({ color: 0x1b2c58, metalness: .25, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.6, transparent: true, map: tex((c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#7f8fb5'; c.lineWidth = 2; for (let x = 0; x <= w; x += w / 6) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 0; y <= h; y += h / 10) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } }, 128, 256) });
+    [-.6, .6].forEach(x => [-1.05, 0, 1.05].forEach(z => { const f = new THREE.Mesh(new THREE.BoxGeometry(1.14, .05, .99), fr); f.position.set(x, .12, z); const p = new THREE.Mesh(new THREE.BoxGeometry(1.06, .05, .91), pv); p.position.set(x, .135, z); g.add(f, p); }));
+  }
+  g.position.set(s * (W + OV) / 2, (RE + RT) / 2, 0); g.rotation.z = -s * rAng; return g;
+}
+reg(roofSide(-1), .72, .86, 'drop');
+reg(roofSide(1), .74, .88, 'drop');
+reg(grp(bx(.32, .1, 2 * (D + OV) + .02, mkMat(0x2c3036, { metalness: .6, roughness: .35 }), 0, RT, 0)), .84, .92, 'drop');
+
+// ---- windows and the entrance
+['F', 'B', 'R', 'L'].forEach((k, i) => { [...glaze(k + '1', P[k], BS), ...glaze(k + '2', P[k], Y1)].forEach(g => reg(g, .76 + i * .02, .9 + i * .02, 'fade')); });
+{ // door, canopy, slat screen, light
+  const g = new THREE.Group(), dm = mkMat(0x6b4a2f, { map: woodTex, roughness: .7 }), mm = mkMat(METAL, { metalness: .5, roughness: .4 });
+  g.add(bx(.78, 2.11, .05, dm, 1.3, BS + .03, D - T * .5));
+  g.add(bx(.03, .5, .04, mkMat(0xc9cdd2, { metalness: .9, roughness: .25 }), .98, BS + .9, D - T * .5 + .05));
+  g.add(bx(1.3, .06, .75, mm, 1.3, BS + 2.35, D + .37));
+  const sl = mkMat(0x8a6844, { roughness: .8 }); for (let i = 0; i < 8; i++) g.add(bx(.045, 2.4, .07, sl, .45 + i * .06, BS, D + .3));
+  g.add(bx(.1, .18, .08, mkMat(0xfff1d6, { emissive: 0xffd59a, emissiveIntensity: 1 }), 1.85, BS + 1.5, D + .04));
+  g.add(bx(.07, HE - BS, .07, mm, W + .06, BS, D - .06));
+  reg(g, .8, .92);
+}
+{ // deep white frame around the 2F picture window
+  const m = mkMat(WHITE, { roughness: .6 }), x0 = -1.75, x1 = -.15, y0 = Y1 + .45, y1 = Y1 + 1.75;
+  reg(grp(bx(x1 - x0 + .24, .12, .5, m, (x0 + x1) / 2, y0 - .12, D + .25), bx(x1 - x0 + .24, .12, .5, m, (x0 + x1) / 2, y1, D + .25), bx(.12, y1 - y0, .5, m, x0 - .06, y0, D + .25), bx(.12, y1 - y0, .5, m, x1 + .06, y0, D + .25)), .78, .9, 'fade');
+}
+{ // wood deck
+  const dm = mkMat(0xb08a62, { roughness: .8 }), lm = mkMat(0x7c5d40); const g = grp(bx(2.5, .16, 1.0, dm, -.95, .14, D + .55, true), bx(1.0, .12, .35, dm, -.95, 0, D + 1.2));
+  for (let i = 1; i < 10; i++) g.add(bx(.012, .012, 1.0, lm, -2.2 + i * .25, .305, D + .55)); reg(g, .62, .76);
+}
+
+// ---- interior: stairs, partition, furniture, lamps
+{
+  const sm = mkMat(0xc49a6e, { map: floorTex, roughness: .6 }), g = new THREE.Group(), n = 12, rise = (Y1 - BS) / n, run = .2;
+  for (let i = 0; i < n; i++) g.add(bx(.72, (i + 1) * rise, run, sm, 1.56, BS, 1.2 - i * run - run / 2));
+  g.add(bx(.1, H1, 1.35, mkMat(INW), .75, BS, .88));   // partition: entrance hall / living
+  reg(g, .45, .62);
+}
+const lampMat = () => mkMat(0xfff3dc, { emissive: 0xffcf8a, emissiveIntensity: 1.4, side: THREE.DoubleSide });
+const pendant = (x, z, top, len) => { const g = new THREE.Group(); g.add(bx(.012, len, .012, mkMat(0x222222), x, top - len, z)); const sh = new THREE.Mesh(new THREE.CylinderGeometry(.05, .17, .16, 24, 1, true), lampMat()); sh.position.set(x, top - len - .06, z); g.add(sh); return g; };
+{ // 1F: living, dining, kitchen
+  const g = new THREE.Group(), fab = mkMat(0x9a9c98, { roughness: 1 }), oak = mkMat(0xa57f57, { roughness: .6 }), dk = mkMat(0x4a3a2e, { roughness: .6 }), wt = mkMat(0xf6f5f2, { roughness: .4 });
+  g.add(bx(1.7, .015, 1.4, mkMat(0xe4ddcf, { roughness: 1 }), -1.0, BS + .05, .6));                          // rug
+  g.add(bx(.72, .3, 1.7, fab, -1.58, BS + .05, .6), bx(.18, .45, 1.7, fab, -1.86, BS + .35, .6), bx(.72, .2, .14, fab, -1.58, BS + .35, -.2), bx(.72, .2, .14, fab, -1.58, BS + .35, 1.4));  // sofa
+  [.15, .85].forEach(z => g.add(bx(.12, .3, .36, mkMat(0x223a70, { roughness: 1 }), -1.72, BS + .35, z)));
+  g.add(bx(.5, .3, .8, dk, -.85, BS + .05, .6), bx(.62, .04, .92, oak, -.85, BS + .35, .6));                // coffee table
+  g.add(bx(1.0, .04, .72, oak, -.55, BS + .72, -.72), bx(.06, .72, .5, dk, -.98, BS + .05, -.72), bx(.06, .72, .5, dk, -.12, BS + .05, -.72));   // dining table
+  [[-.8, -.2], [-.3, -.2]].forEach(([x, z]) => g.add(bx(.38, .04, .38, oak, x, BS + .44, z), bx(.38, .42, .03, oak, x, BS + .46, z + .18), bx(.3, .4, .3, dk, x, BS + .05, z)));
+  g.add(bx(1.5, .85, .58, wt, -1.0, BS + .05, -1.25), bx(1.56, .04, .62, mkMat(0x3b3d40, { roughness: .3 }), -1.0, BS + .9, -1.25));   // kitchen
+  g.add(bx(.6, 1.75, .6, mkMat(0xcfd3d6, { metalness: .6, roughness: .3 }), .1, BS + .05, -1.25));                                       // fridge
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(.13, .1, .34, 20), mkMat(0xe9e4da)); pot.position.set(-1.65, BS + .22, 1.45);
+  const pl = new THREE.Mesh(new THREE.IcosahedronGeometry(.28, 1), mkMat(0x3f7d58, { flatShading: true })); pl.position.set(-1.65, BS + .62, 1.45); pl.scale.y = 1.3;
+  g.add(pot, pl, pendant(-.55, -.72, Y1 - .18, .8), pendant(-.95, .6, Y1 - .18, .55));
+  reg(g, .6, .76);
+}
+{ // 2F: bedroom, desk, wardrobe, floor lamp
+  const g = new THREE.Group(), oak = mkMat(0xb98f62, { roughness: .6 }), wt = mkMat(0xf7f6f3, { roughness: .9 });
+  g.add(bx(1.3, .28, 2.0, oak, -1.2, Y1, -.5), bx(1.24, .18, 1.94, wt, -1.2, Y1 + .28, -.5), bx(1.27, .08, 1.3, mkMat(0xbccad8, { roughness: 1 }), -1.2, Y1 + .44, -.18));
+  [-1.48, -.92].forEach(x => g.add(bx(.46, .1, .3, wt, x, Y1 + .46, -1.3)));
+  g.add(bx(1.6, .012, 1.2, mkMat(0xd9cdb8, { roughness: 1 }), -.9, Y1 + .01, .8));
+  g.add(bx(1.1, .04, .5, oak, -.95, Y1 + .72, 1.28), bx(.05, .72, .45, oak, -1.45, Y1, 1.28), bx(.05, .72, .45, oak, -.45, Y1, 1.28));     // desk
+  g.add(bx(.4, .04, .4, mkMat(0x2b2a28), -.95, Y1 + .45, .85), bx(.4, .45, .04, mkMat(0x2b2a28), -.95, Y1 + .45, .66));                  // chair
+  g.add(bx(.9, 2.0, .55, mkMat(0xd8c3a3, { roughness: .7 }), .05, Y1, -1.25));                                                          // wardrobe
+  g.add(bx(.02, 1.4, .02, mkMat(0x222222), .35, Y1, .9)); const sh = new THREE.Mesh(new THREE.CylinderGeometry(.12, .16, .22, 24, 1, true), lampMat()); sh.position.set(.35, Y1 + 1.5, .9); g.add(sh);
+  reg(g, .66, .8, 'fade');
+}
+const lamp1 = new THREE.PointLight(0xffd29a, 0, 7, 1.6); lamp1.position.set(-.7, Y1 - .6, 0); house.add(lamp1);
+const lamp2 = new THREE.PointLight(0xffd29a, 0, 6, 1.6); lamp2.position.set(-.6, Y1 + 1.9, .2); house.add(lamp2);
+
+// ---- blueprint lines (drawn as the house builds)
+house.updateMatrixWorld(true);
+const edgePos = [];
+house.traverse(o => { if (o.isMesh && o.userData.e) { const e = new THREE.EdgesGeometry(o.geometry, 25); e.applyMatrix4(o.matrixWorld); edgePos.push(...e.attributes.position.array); } });
+const edgeGeo = new THREE.BufferGeometry(); edgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(edgePos, 3));
+const edges = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: KON, transparent: true }));
+house.add(edges);
+const nEdge = edgePos.length / 3;
+function setHouse(l) {
+  parts.forEach(p => {
+    const k = ss(p.a, p.b, l); p.m.visible = k > .002; p.mats.forEach(mt => fade(mt, k));
+    if (p.mode === 'grow') p.m.scale.y = Math.max(k, .001);
+    else if (p.mode === 'drop') p.m.position.y = p.y + (1 - k) * 1.4;
+  });
+  const li = ss(.85, 1, l); lamp1.intensity = 3.2 * li; lamp2.intensity = 2.6 * li;
+  edges.geometry.setDrawRange(0, Math.floor(ss(.08, .7, l) * nEdge / 2) * 2);
+  edges.material.opacity = .95 - ss(.85, 1, l) * .8;
+}
+/* ---- 彩る: lawn, detailed trees, fences, planting ---- */
+const garden = new THREE.Group(); scene.add(garden);
+const lawn = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshStandardMaterial({ color: 0xd7e8dc, roughness: 1, transparent: true }));
+lawn.rotation.x = -Math.PI / 2; lawn.position.y = .006; lawn.receiveShadow = true; garden.add(lawn);
+const gItems = [], sway = [];
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const UP = new THREE.Vector3(0, 1, 0);
+const leafGeo = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(.055, .05, 0, .15); s.quadraticCurveTo(-.055, .05, 0, 0); return new THREE.ShapeGeometry(s, 4); })();
+const mapleGeo = (() => { const s = new THREE.Shape(), n = 7; for (let i = 0; i <= n * 2; i++) { const a = Math.PI / 2 + i / (n * 2) * Math.PI * 2, r = i % 2 ? .035 : (i === 0 || i === n * 2 ? .085 : .07); const x = Math.cos(a) * r, y = Math.sin(a) * r + .07; i ? s.lineTo(x, y) : s.moveTo(x, y); } return new THREE.ShapeGeometry(s); })();
+function makeTree({ seed, h = 2, trunks = 1, spread = 1, geo = leafGeo, cols, leaves = 1100, r0 = .09, bark = 0x5f4b3b, crown = .5, depth = 3, size = 1 }) {
+  const R = rng(seed), g = new THREE.Group(), barkMat = new THREE.MeshStandardMaterial({ color: bark, roughness: .95 }), tips = [];
+  const limb = (a, b, ra, rb) => { const d = new THREE.Vector3().subVectors(b, a), len = d.length(), cg = new THREE.CylinderGeometry(rb, ra, len, 8, 1); cg.translate(0, len / 2, 0); const m = new THREE.Mesh(cg, barkMat); m.position.copy(a); m.quaternion.setFromUnitVectors(UP, d.normalize()); m.castShadow = true; g.add(m); };
+  const grow = (p, dir, len, r, lvl) => {
+    const mid = p.clone().addScaledVector(dir, len * .5).add(new THREE.Vector3((R() - .5) * .06, 0, (R() - .5) * .06)), end = mid.clone().addScaledVector(dir, len * .5);
+    limb(p, mid, r, r * .84); limb(mid, end, r * .84, r * .68);
+    if (lvl >= 1) tips.push(mid);
+    if (lvl >= depth) { tips.push(end); return; }
+    const n = lvl === 0 ? 3 : 2 + (R() < .55 ? 1 : 0);
+    for (let i = 0; i < n; i++) {
+      const az = R() * Math.PI * 2, tilt = (.35 + R() * .45) * spread;
+      const nd = dir.clone().applyAxisAngle(new THREE.Vector3(Math.cos(az), 0, Math.sin(az)), tilt); nd.y = Math.max(nd.y, .22); nd.normalize();
+      grow(end, nd, len * (.6 + R() * .16), r * .64, lvl + 1);
+    }
+  };
+  for (let k = 0; k < trunks; k++) {
+    const sp = trunks > 1 ? .55 : .2, d = new THREE.Vector3((R() - .5) * sp, 1, (R() - .5) * sp).normalize();
+    grow(new THREE.Vector3((R() - .5) * .12 * (trunks - 1), 0, (R() - .5) * .12 * (trunks - 1)), d, h * (.4 + R() * .08), r0 / Math.sqrt(trunks), 0);
+  }
+  const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .65 }), leaves);
+  const o = new THREE.Object3D(), c = new THREE.Color();
+  for (let i = 0; i < leaves; i++) {
+    const tp = tips[Math.floor(R() * tips.length)], rr = crown * Math.cbrt(R()), th = R() * Math.PI * 2, ph = Math.acos(2 * R() - 1);
+    o.position.set(tp.x + rr * Math.sin(ph) * Math.cos(th), tp.y + rr * Math.cos(ph) * .7 + .04, tp.z + rr * Math.sin(ph) * Math.sin(th));
+    o.rotation.set(R() * 6.3, R() * 6.3, R() * 6.3); o.scale.setScalar(size * (.75 + R() * .6)); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    c.set(cols[Math.floor(R() * cols.length)]).offsetHSL((R() - .5) * .025, (R() - .5) * .1, (R() - .5) * .08 + (o.position.y / h - .7) * .08); im.setColorAt(i, c);
+  }
+  im.castShadow = im.receiveShadow = true; g.add(im);
+  return g;
+}
+function makeBush(seed, r, cols, n = 380) {
+  const R = rng(seed), g = new THREE.Group();
+  const core = new THREE.Mesh(new THREE.SphereGeometry(r * .8, 16, 12), new THREE.MeshStandardMaterial({ color: new THREE.Color(cols[0]).multiplyScalar(.6), roughness: 1 })); core.scale.y = .7; core.position.y = r * .55; g.add(core);
+  const im = new THREE.InstancedMesh(leafGeo, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .7 }), n), o = new THREE.Object3D(), c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const th = R() * 6.3, ph = Math.acos(R() * 1.15 - .15), rr = r * (.85 + R() * .2);
+    o.position.set(rr * Math.sin(ph) * Math.cos(th), r * .55 + rr * Math.cos(ph) * .7, rr * Math.sin(ph) * Math.sin(th));
+    o.rotation.set(R() * 6.3, R() * 6.3, R() * 6.3); o.scale.setScalar(.7 + R() * .5); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    c.set(cols[Math.floor(R() * cols.length)]).offsetHSL(0, 0, (R() - .5) * .1); im.setColorAt(i, c);
+  }
+  im.castShadow = true; g.add(im); return g;
+}
+const GREENS = ['#2f7a55', '#3f8e66', '#4f9a68', '#2a6a4a', '#5fa572'];
+const plant = (obj, x, z, s = true) => { obj.position.set(x, 0, z); garden.add(obj); gItems.push(obj); if (s) sway.push(obj); };
+plant(makeTree({ seed: 11, h: 2.8, cols: GREENS, leaves: 2800, crown: .62, size: 1.05 }), 3.3, -2.3);                                   // ケヤキ風の落葉樹
+plant(makeTree({ seed: 23, h: 2.1, cols: ['#2a5f45', '#336e50', '#3f7d5a'], leaves: 2200, crown: .52, spread: .8, size: 1.05 }), -3.3, -1.0);
+plant(makeTree({ seed: 7, h: 2.7, trunks: 3, spread: .65, bark: 0x9a8e80, r0: .1, cols: ['#7fb56a', '#6aa57a', '#94c27e', '#5d9a63'], leaves: 2800, crown: .5, size: .9 }), -3.0, 2.45);  // 株立ちのシンボルツリー
+plant(makeTree({ seed: 31, h: 1.9, spread: 1.35, bark: 0x4e3a2c, geo: mapleGeo, cols: ['#c2502f', '#d9733a', '#e39a3e', '#b0402c', '#cf6235'], leaves: 2300, crown: .55, size: 1.1 }), 3.25, 1.0);  // 紅葉
+[[2.4, 1.95, .26], [2.8, 1.7, .22], [3.15, 2.0, .2], [-2.45, 2.3, .25], [-2.0, 2.6, .2], [-3.45, 1.65, .22]].forEach(([x, z, r], i) => plant(makeBush(50 + i, r, ['#3d7a57', '#4a8a63', '#2f6a49']), x, z, false));
+// 板張りの目隠しフェンス(横張り)
+[-1, 1].forEach(s => {
+  const g = new THREE.Group(), slat = new THREE.MeshStandardMaterial({ color: 0x5e4836, roughness: .85 }), post = new THREE.MeshStandardMaterial({ color: 0x33373c, roughness: .6, metalness: .4 });
+  for (let i = 0; i <= 4; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.06, 1.05, .06).translate(0, .525, 0), post); p.position.z = -2.8 + i * 1.4; p.castShadow = true; g.add(p); }
+  for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.03, .1, 5.66), slat); b.position.y = .2 + i * .135; b.castShadow = true; g.add(b); }
+  g.position.x = s * 3.85; garden.add(g); gItems.push(g);
+});
+{ // 門柱(表札・ポスト・照明)
+  const g = new THREE.Group();
+  const w = new THREE.Mesh(new THREE.BoxGeometry(.32, 1.35, .9).translate(0, .675, 0), new THREE.MeshStandardMaterial({ color: 0x8d8f92, roughness: .95 })); w.castShadow = true; g.add(w);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(.5, .14), new THREE.MeshStandardMaterial({ map: tex((c, cw, ch) => { c.fillStyle = '#2b2a28'; c.fillRect(0, 0, cw, ch); c.fillStyle = '#f4efe4'; c.font = '700 44px "Zen Kaku Gothic New", sans-serif'; c.textAlign = 'center'; c.fillText('SHIRAKAWA', cw / 2, ch * .68); }, 256, 72) }));
+  plate.rotation.y = Math.PI / 2; plate.position.set(.165, 1.0, 0); g.add(plate);
+  const lamp = new THREE.Mesh(new THREE.BoxGeometry(.04, .5, .06), new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffd59a, emissiveIntensity: 1 })); lamp.position.set(.17, .55, .3); g.add(lamp);
+  g.position.set(2.35, 0, 2.6); garden.add(g); gItems.push(g);
+}
+// 砂利敷き(建物の裏)
+{
+  const sand = new THREE.Mesh(new THREE.PlaneGeometry(7.4, .9), new THREE.MeshStandardMaterial({ color: 0xd9d6cf, roughness: 1 })); sand.rotation.x = -Math.PI / 2; sand.position.set(0, .009, -2.5); sand.receiveShadow = true;
+  garden.add(sand); gItems.push(sand);
+}
+for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.95, .06, .42), new THREE.MeshStandardMaterial({ color: 0xd3d2cd, roughness: 1 })); m.position.set(1.3, .03, 2.35 + i * .56); m.receiveShadow = true; garden.add(m); gItems.push(m); }
+function setGarden(l) {
+  const st = performance.now() / 1000; sway.forEach((m, i) => { m.rotation.z = Math.sin(st * .9 + i * 1.7) * .012; m.rotation.x = Math.sin(st * .7 + i) * .008; });
+  garden.visible = l > .002; fade(lawn.material, ss(0, .4, l) * .9);
+  gItems.forEach((m, i) => { const k = back(ss(.05 + i * .035, .45 + i * .035, l)); m.visible = k > .002; m.scale.setScalar(Math.max(k, .001)); });
+}
+
+/* ---- 選ぶ: materials and fittings orbiting in ---- */
+const mats = new THREE.Group(); scene.add(mats);
+const mItems = [];
+const MT = [[new THREE.BoxGeometry(1.3, .09, .26), 0xc9a47a], [new THREE.BoxGeometry(.5, .05, .5), 0x7d8794], [new THREE.BoxGeometry(.7, .7, .05), 0xf3f4f6], [new THREE.DodecahedronGeometry(.28), 0xa9a49b], [new THREE.CylinderGeometry(.1, .1, 1.1, 10), 0x9aa5b1], [new THREE.BoxGeometry(.5, .3, .35), 0x2f7a55]];
+for (let i = 0; i < 14; i++) {
+  const [g, c] = MT[i % MT.length];
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: c, roughness: .6, metalness: i % 6 === 4 ? .5 : 0 }));
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: KON, transparent: true, opacity: .4 })); m.add(e);
+  m.castShadow = true; m.userData = { a: i / 14 * Math.PI * 2, y: .9 + (i % 4) * .75, s: .4 + (i % 3) * .25 }; mats.add(m); mItems.push(m);
+}
+function setMats(l, t) {
+  mats.visible = l > .002;
+  mItems.forEach((m, i) => {
+    const k = ss(i * .03, .55 + i * .03, l), u = m.userData, a = u.a + t * .18, r = 4.6 + (1 - k) * 9;
+    m.position.set(Math.cos(a) * r, u.y + Math.sin(t * .9 + i) * .18 + (1 - k) * 3, Math.sin(a) * r);
+    m.rotation.set(t * u.s + i, t * u.s * .7, i); m.scale.setScalar(Math.max(k, .001));
+  });
+}
+
+/* ---- 支える: helix of the years after handover ---- */
+const protect = new THREE.Group(); scene.add(protect);
+const HN = 720, hp = [];
+for (let i = 0; i <= HN; i++) { const u = i / HN, a = u * Math.PI * 2 * 3.25; hp.push(new THREE.Vector3(Math.cos(a) * 3.9, .05 + u * 4.6, Math.sin(a) * 3.9)); }
+const helix = new THREE.Line(new THREE.BufferGeometry().setFromPoints(hp), new THREE.LineBasicMaterial({ color: EARTH, transparent: true }));
+protect.add(helix);
+const baseRing = new THREE.Mesh(new THREE.TorusGeometry(3.9, .035, 8, 160), new THREE.MeshStandardMaterial({ color: EARTH, emissive: EARTH, emissiveIntensity: .25, transparent: true }));
+baseRing.rotation.x = Math.PI / 2; baseRing.position.y = .05; protect.add(baseRing);
+const ticks = [];
+for (let i = 1; i <= 6; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.09, 14, 10), new THREE.MeshStandardMaterial({ color: EARTH, emissive: EARTH, emissiveIntensity: .5 })); m.position.copy(hp[Math.round(i / 6.5 * HN)]); protect.add(m); ticks.push(m); }
+const tracers = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd8b8 })); const g = new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), new THREE.MeshBasicMaterial({ color: EARTH, transparent: true, opacity: .25 })); m.add(g); protect.add(m); return m; });
+function setProtect(l, t) {
+  protect.visible = l > .002;
+  helix.geometry.setDrawRange(0, Math.floor(ss(0, .85, l) * (HN + 1)));
+  helix.material.opacity = .9;
+  baseRing.scale.setScalar(Math.max(ss(0, .4, l), .001)); fade(baseRing.material, ss(0, .4, l));
+  ticks.forEach((m, i) => m.scale.setScalar(Math.max(back(ss(.3 + i * .08, .5 + i * .08, l)), .001)));
+  tracers.forEach((m, i) => { m.visible = l > .9; const u = ((t * .05 + i / 3) % 1); m.position.copy(hp[Math.floor(u * HN)]); });
+}
+
+/* ---- 一つの窓口: before / after network ---- */
+const net = new THREE.Group(); scene.add(net);
+const FIRMS = ['測量会社', '設計事務所', '工務店', '造園業者', '資材店', '保険代理店'];
+const SERV = ['測量・地質', '設計・監理', '建築・土木', '造園・外構', '資材・商品', '保険'];
+const NY = 2.2, C0 = new THREE.Vector3(0, NY, 0);
+const scatter = [[-5.2, .8, -2.6], [4.6, 1.6, -3.4], [-2.6, -.4, 3.6], [5.4, -.6, 2.2], [-.8, 1.9, -5.2], [1.8, -.9, 4.9]].map(([x, y, z]) => new THREE.Vector3(x, NY + y, z));
+const ring = FIRMS.map((_, i) => { const a = i / 6 * Math.PI * 2 - Math.PI / 2; return new THREE.Vector3(Math.cos(a) * 3.6, NY, Math.sin(a) * 3.6); });
+const nodeMat = i => new THREE.MeshStandardMaterial({ color: [AI, AI, KON, GREEN, GREEN, EARTH][i], roughness: .5 });
+const firms = FIRMS.map((_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.3, 24, 16), nodeMat(i)); m.castShadow = true; net.add(m); return m; });
+const owner = new THREE.Mesh(new THREE.SphereGeometry(.34, 24, 16), new THREE.MeshStandardMaterial({ color: 0x16202b })); net.add(owner);
+const hub = new THREE.Mesh(new THREE.CylinderGeometry(.85, .85, .4, 48), new THREE.MeshStandardMaterial({ color: KON, roughness: .4, emissive: KON, emissiveIntensity: .2 })); hub.castShadow = true; net.add(hub);
+const hubRing = new THREE.Mesh(new THREE.TorusGeometry(1.2, .02, 8, 80), new THREE.MeshBasicMaterial({ color: KON, transparent: true })); hubRing.rotation.x = Math.PI / 2; net.add(hubRing);
+const mkLines = (n, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 6), 3)); const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: c, transparent: true })); net.add(m); return m; };
+const spokes = mkLines(6, 0x56616d), rim = mkLines(6, KON), oLink = mkLines(1, 0x16202b);
+const pulses = Array.from({ length: 12 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0x5aa0d8, transparent: true })); net.add(m); return m; });
+const ownerAfter = new THREE.Vector3(0, NY - .3, 5.6);
+const tmp = new THREE.Vector3(), col = new THREE.Color(), grey = new THREE.Color(0x8a96a6), blue = new THREE.Color(KON);
+const labels = document.getElementById('labels');
+const lab = (txt, cls = '') => { const s = document.createElement('span'); s.textContent = txt; s.className = cls; labels.appendChild(s); return s; };
+const fLab = FIRMS.map(f => lab(f)), oLab = lab('施主様', 'own'), hLab = lab('白川総合企画', 'hub');
+function setNet(l, t, tt) {
+  net.visible = l > .002;
+  const pos = firms.map((m, i) => {
+    tmp.lerpVectors(scatter[i], ring[i], ss(0, 1, tt));
+    if (tt < .5) tmp.y += Math.sin(t * 1.7 + i * 2) * .25 * (1 - tt * 2);
+    const k = back(ss(i * .05, .5 + i * .05, l)); m.position.copy(tmp); m.scale.setScalar(Math.max(k, .001)); return m.position;
+  });
+  owner.position.lerpVectors(C0, ownerAfter, ss(.15, .85, tt)); owner.scale.setScalar(Math.max(ss(0, .4, l), .001));
+  const hk = back(ss(.3, .8, tt)) * ss(.2, .6, l); hub.scale.setScalar(Math.max(hk, .001)); hub.position.copy(C0); hub.rotation.y = t * .4;
+  hubRing.position.copy(C0); hubRing.scale.setScalar(1 + (t * .6 % 1) * 1.6); hubRing.material.opacity = hk * (1 - (t * .6 % 1));
+  const centre = tt < .5 ? owner.position : C0;
+  const sp = spokes.geometry.attributes.position, rp = rim.geometry.attributes.position, op = oLink.geometry.attributes.position;
+  pos.forEach((p, i) => { sp.setXYZ(i * 2, centre.x, centre.y, centre.z); sp.setXYZ(i * 2 + 1, p.x, p.y, p.z); const q = pos[(i + 1) % 6]; rp.setXYZ(i * 2, p.x, p.y, p.z); rp.setXYZ(i * 2 + 1, q.x, q.y, q.z); });
+  op.setXYZ(0, owner.position.x, owner.position.y, owner.position.z); op.setXYZ(1, C0.x, C0.y, C0.z);
+  sp.needsUpdate = rp.needsUpdate = op.needsUpdate = true;
+  const swap = Math.abs(tt - .5) * 2;
+  spokes.material.opacity = ss(.2, .7, l) * (.35 + .65 * swap); spokes.material.color.copy(col.copy(grey).lerp(blue, ss(.45, .7, tt)));
+  rim.material.opacity = ss(.55, .95, tt) * l * .8; oLink.material.opacity = ss(.6, .95, tt) * l;
+  pulses.forEach((m, i) => {
+    const on = ss(.7, 1, tt) * l; m.visible = on > .02; m.material.opacity = on;
+    const u = (t * .45 + i / 6) % 1;
+    if (i < 6) m.position.lerpVectors(C0, pos[i], u); else m.position.lerpVectors(pos[i - 6], pos[(i - 5) % 6], u);
+  });
+  // labels
+  const show = l > .5, after = tt > .5;
+  const place = (el, p, dy = 0) => { tmp.copy(p); tmp.y += dy; tmp.project(camera); const vis = show && tmp.z < 1; el.style.opacity = vis ? '1' : '0'; if (vis) el.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px, ${(-tmp.y * .5 + .5) * innerHeight}px) translate(-50%, -150%)`; };
+  fLab.forEach((el, i) => { el.textContent = after ? SERV[i] : FIRMS[i]; place(el, pos[i], .3); });
+  place(oLab, owner.position, .35); place(hLab, C0, .5); hLab.style.opacity = show && hk > .5 ? '1' : '0';
+}
+
+/* ---- drifting dust ---- */
+const dustN = 420, dp = new Float32Array(dustN * 3);
+for (let i = 0; i < dustN; i++) { dp[i * 3] = (Math.random() - .5) * 34; dp[i * 3 + 1] = Math.random() * 12; dp[i * 3 + 2] = (Math.random() - .5) * 34; }
+const dustG = new THREE.BufferGeometry(); dustG.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ color: AI, size: .05, transparent: true, opacity: .45 })); scene.add(dust);
+
+/* ---- states ---- */
+const ST = {
+  hero: { az: .62, el: .36, r: 20.5, ty: 2.9, lv: { ground: .8, house: 1, garden: 1, mats: 0, protect: 1, net: 0 } },
+  0: { az: .78, el: .2, r: 20, ty: -1.4, lv: { ground: 1, house: .18, garden: 0, mats: 0, protect: 0, net: 0 } },
+  1: { az: .35, el: .26, r: 15.5, ty: 2.9, lv: { ground: .3, house: 1, garden: 0, mats: 0, protect: 0, net: 0 } },
+  2: { az: -.5, el: .72, r: 15.5, ty: .5, lv: { ground: .3, house: 1, garden: 1, mats: 0, protect: 0, net: 0 } },
+  3: { az: .3, el: .42, r: 21, ty: 1.8, lv: { ground: .3, house: 1, garden: .25, mats: 1, protect: 0, net: 0 } },
+  4: { az: .95, el: .48, r: 18, ty: 2, lv: { ground: .3, house: 1, garden: 1, mats: 0, protect: 1, net: 0 } },
+  net: { az: 0, el: .82, r: 27, ty: 1.2, lv: { ground: 0, house: 0, garden: 0, mats: 0, protect: 0, net: 1 } }
+};
+const keys = ['ground', 'house', 'garden', 'mats', 'protect', 'net'];
+const lv = Object.fromEntries(keys.map(k => [k, 0]));
+const cam = { az: ST.hero.az + .6, el: .2, r: 26, ty: 1 };
+let netT = 0, netTT = 0;
+
+const heroEl = document.getElementById('hero'), lifeEl = document.getElementById('svc'), netEl = document.getElementById('about');
+const verbs = [...document.querySelectorAll('#verbs li:not(.ar)')];
+const fl = document.getElementById('fl'), north = document.getElementById('north');
+const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; }, { passive: true });
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w < 800 ? 50 : 36; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const intro0 = performance.now();
+let last = performance.now(), stateKey = 'hero';
+const right = new THREE.Vector3(), target = new THREE.Vector3();
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+  const vh = innerHeight;
+  const lr = lifeEl.getBoundingClientRect(), nr = netEl.getBoundingClientRect(), hr = heroEl.getBoundingClientRect();
+  const active = hr.bottom > 0 || (lr.top < vh && lr.bottom > 0) || (nr.top < vh && nr.bottom > 0);
+  canvas.style.visibility = active ? 'visible' : 'hidden';
+  labels.style.visibility = active ? 'visible' : 'hidden';
+  if (!active) return;
+
+  // which state
+  const lp = clamp(-lr.top / (lifeEl.offsetHeight - vh));
+  const np = clamp(-nr.top / (netEl.offsetHeight - vh));
+  if (nr.top < vh * .5) { stateKey = 'net'; netT = np; }
+  else if (lr.top < vh * .5) { stateKey = Math.min(4, Math.floor(lp * 5)); window.skShow(stateKey); }
+  else stateKey = 'hero';
+  fl.style.width = (lp * 80) + '%';
+  const tt = ss(.25, .7, netT); window.skNet(tt);
+
+  // intro build-up on load
+  const ip = reduce ? 1 : clamp((now - intro0) / 5200);
+  const introCap = { ground: ss(0, .3, ip), house: ss(.15, .6, ip), garden: ss(.5, .78, ip), mats: 1, protect: ss(.72, 1, ip), net: 1 };
+  verbs.forEach((el, i) => el.classList.toggle('on', stateKey === 'hero' ? ip > [.05, .3, .55, .66, .8][i] : stateKey === i));
+
+  const S = ST[stateKey], kL = reduce ? 1 : 1 - Math.exp(-dt * 2.6), kC = reduce ? 1 : 1 - Math.exp(-dt * 2);
+  keys.forEach(k => { let v = S.lv[k]; if (stateKey === 'hero') v = Math.min(v, introCap[k]); lv[k] += (v - lv[k]) * kL; });
+  netTT += (tt - netTT) * (reduce ? 1 : 1 - Math.exp(-dt * 4));
+  ['az', 'el', 'r', 'ty'].forEach(k => cam[k] += (S[k] - cam[k]) * kC);
+
+  setGround(lv.ground); setHouse(lv.house); setGarden(lv.garden); setMats(lv.mats, t); setProtect(lv.protect, t); setNet(lv.net, t, netTT);
+  dust.rotation.y = t * .01; dust.position.y = (t * .08) % 1;
+
+  // camera with idle drift, pointer parallax and a side offset for the text column
+  ptr.sx += (ptr.x - ptr.sx) * .05; ptr.sy += (ptr.y - ptr.sy) * .05;
+  const drift = reduce ? 0 : Math.sin(t * .12) * .22 + (stateKey === 'hero' ? 0 : Math.sin(t * .2) * .05);
+  const az = cam.az + drift + ptr.sx * .25, el = clamp(cam.el - ptr.sy * .08, .03, 1.3);
+  const wide = innerWidth > 800;
+  target.set(0, cam.ty + (wide ? 0 : -1.6), 0);
+  const rr = cam.r * (wide ? 1 : 1.4);
+  camera.position.set(Math.cos(el) * Math.sin(az) * rr, target.y + Math.sin(el) * rr, Math.cos(el) * Math.cos(az) * rr);
+  right.set(Math.cos(az), 0, -Math.sin(az)).multiplyScalar(wide ? -cam.r * (stateKey === 'net' ? (innerWidth < 1200 ? .16 : .13) : (innerWidth < 1200 ? .27 : .2)) : 0);
+  camera.position.add(right); target.add(right);
+  camera.lookAt(target);
+  north.style.transform = `rotate(${(-az * 180 / Math.PI).toFixed(1)}deg)`;
+
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+canvas.classList.add('on');
+</script>
+</body>
+</html>

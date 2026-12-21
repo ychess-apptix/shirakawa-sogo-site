@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白川総合企画 B案 藍の三本柱</title>
+<meta name="claude:search" content="Wireframe of a company top page built from the logo: a full-width indigo hero split into three vertical bands of pale indigo, indigo and navy, crossed by a white river line, with the tagline set vertically. Services are grouped under three verbs in their own colours. Grey boxes mark photo slots. Switchable between Japanese and English.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../wf.css">
+<style>
+.mv { position: relative; background: var(--kon); color: #fff; overflow: hidden; }
+.bands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: clamp(460px, 64vh, 640px); }
+.bands > div { position: relative; display: flex; justify-content: center; padding-top: clamp(40px, 6vw, 72px); }
+.bands > div:nth-child(1) { background: #8aafc1; color: var(--kon); }
+.bands > div:nth-child(2) { background: var(--ai); }
+.bands > div:nth-child(3) { background: var(--kon); }
+.bands .vtx { writing-mode: vertical-rl; font-size: clamp(38px, 4.8vw, 72px); font-weight: 900; letter-spacing: .14em; line-height: 1; }
+:lang(en) .bands .vtx { writing-mode: horizontal-tb; font-size: clamp(30px, 4.4vw, 60px); letter-spacing: .02em; }
+.bands small { position: absolute; bottom: 24px; left: 24px; font: 700 12.5px/1.5 var(--body); letter-spacing: .12em; opacity: .85; text-transform: uppercase; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.river { position: absolute; left: 0; right: 0; top: 72%; width: 100%; height: 110px; transform: translateY(-50%); pointer-events: none; }
+.intro { background: #fff; border-bottom: 1px solid var(--line); }
+.intro .w { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .8fr); gap: clamp(20px, 3vw, 40px); align-items: center; padding-top: 32px; padding-bottom: 32px; }
+.intro p { font-size: 16.5px; }
+.intro .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.intro .ph { aspect-ratio: 4 / 3; }
+
+.who { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.who h2 { font-size: clamp(30px, 4vw, 48px); color: var(--kon); font-weight: 900; margin-bottom: 18px; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.pillars div { border-top: 3px solid var(--kon); padding-top: 10px; font-size: 13.5px; line-height: 1.6; }
+.pillars b { display: block; font: 700 16px/1.4 var(--head); margin-bottom: 4px; }
+
+.verbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 36px; }
+.vcol { border-top: 8px solid var(--v); padding: 24px clamp(16px, 2vw, 28px) 0; border-left: 1px solid var(--line); }
+.vcol:first-child { border-left: 0; padding-left: 0; }
+.vcol h3.vh { font-size: clamp(32px, 3.6vw, 44px); font-weight: 900; color: var(--v); line-height: 1; }
+.vcol .ve { font: 700 12.5px/1.4 var(--body); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; display: block; margin: 8px 0 20px; }
+.svc { display: grid; gap: 10px; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.svc .ph { aspect-ratio: 16 / 9; }
+.svc h4 { margin: 0; font: 700 18px/1.4 var(--head); display: flex; justify-content: space-between; gap: 8px; }
+.svc h4 span:last-child { color: var(--v); }
+.svc p { font-size: 14.5px; color: var(--mute); line-height: 1.7; }
+
+.co { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.msg { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 24px; align-items: center; background: #fff; border: 1px solid var(--line); padding: 24px; }
+.msg .ph { aspect-ratio: 3 / 4; }
+.msg h3 { font-size: 22px; color: var(--kon); margin: 4px 0 10px; }
+.links { display: grid; gap: 0; }
+.links a { display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); text-decoration: none; font: 700 19px/1.3 var(--head); }
+.links a:first-child { border-top: 1px solid var(--line); }
+.links a span:last-child { color: var(--ai); }
+.rec { background: var(--ai); color: #fff; }
+.rec .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.rec h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 900; margin-bottom: 14px; }
+.rec p { color: #dbe8ef; margin-bottom: 20px; }
+.rec .ph { min-height: 280px; }
+@media (max-width: 900px) {
+  .bands { min-height: 420px; }
+  .intro .w { grid-template-columns: minmax(0, 1fr); }
+  .who, .co, .rec .w, .verbs, .msg { grid-template-columns: minmax(0, 1fr); }
+  .vcol { border-left: 0; padding-left: 0; padding-bottom: 24px; }
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body data-opt="B" data-name="藍の三本柱" data-name-en="Three indigo pillars">
+<div id="x-rv"></div>
+<div id="x-hd"></div>
+<main>
+  <section class="mv" aria-labelledby="mvh">
+    <div class="bands">
+      <div><h1 class="vtx" id="mvh"><span data-en="Build.">建てる</span><span class="sr" data-en=" Enrich. Support.">、彩る、支える</span></h1><small>Build</small></div>
+      <div><p class="vtx" aria-hidden="true" data-en="Enrich.">彩る</p><small>Enrich</small></div>
+      <div><p class="vtx" aria-hidden="true" data-en="Support.">支える</p><small>Support</small></div>
+    </div>
+    <svg class="river" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C300 22 600 92 900 52S1200 42 1200 42V78C1100 78 1000 98 900 88C600 128 300 58 0 88Z" fill="#fffffc"/></svg>
+  </section>
+  <section class="intro">
+    <div class="w">
+      <p data-en="We survey the land, build, finish the garden and exterior, supply materials and fittings, and protect the home with insurance. One contact for all of it.">土地を調べ、建て、庭と外まわりを整え、資材や設備を届け、保険で守る。ふつうは何社にも分かれる仕事を、ひとつの窓口で引き受けます。</p>
+      <div class="acts"><a class="btn" href="#ct" data-en="Talk to us, free">無料で相談する</a><a class="btn o" href="#svc" data-en="See services">サービスを見る</a></div>
+      <div class="ph"><span data-en="Photo: real site, daylight">写真:実際の現場(自然光)</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="w who">
+      <div class="ph" style="aspect-ratio:4/3"><span data-en="Photo: the team at the Azabudai office">写真:麻布台オフィスのスタッフ</span></div>
+      <div>
+        <span class="en">Who We Are</span>
+        <h2 data-en="One company for the whole life of a home.">住まいの一生を、一社で。</h2>
+        <p class="lede" data-en="The three pillars of our mark are our three verbs, and the white river that crosses them is the one responsibility that runs through all of our work.">ロゴの三本の柱は「建てる・彩る・支える」の3つの動詞。そこを横切る白い川は、すべての仕事を貫く一つの責任です。</p>
+        <div class="pillars">
+          <div><b data-en="One contact">一つの窓口</b><span data-en="One number for every trade.">どの工事も同じ電話番号。</span></div>
+          <div><b data-en="Connected data">つながる情報</b><span data-en="Ground data feeds the foundations.">地盤データを基礎設計へ。</span></div>
+          <div><b data-en="After handover">引き渡しの後も</b><span data-en="Upkeep, reviews, repairs.">手入れ・見直し・修繕まで。</span></div>
+          <div><b data-en="Trust you can check">見える信頼</b><span data-en="Licences and dated prices.">許認可番号と価格の目安。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec n" id="svc">
+    <div class="w">
+      <span class="en">Service</span>
+      <h2 class="h2" data-en="Five businesses under three verbs">3つの動詞で、5つの事業</h2>
+      <p class="lede" data-en="Each verb keeps its own colour, used only on its own service pages.">動詞ごとの色は、その事業ページだけで使います。</p>
+      <div class="verbs" id="verbs"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="co">
+    <div class="w">
+      <span class="en">Company</span>
+      <h2 class="h2" data-en="About the company">企業概要</h2>
+      <div class="co">
+        <div class="msg">
+          <div class="ph"><span data-en="Portrait: representative">写真:代表</span></div>
+          <div><span class="en">Message</span><h3 data-en="We are still here after handover.">引き渡しの後も、同じ窓口です。</h3><p data-en="Representative Director 関根 弘貴 (message text from the manuscript)">代表取締役 関根 弘貴(本文は原稿より)</p></div>
+        </div>
+        <div class="links">
+          <a href="#co"><span data-en="Divisions">事業部</span><span>→</span></a>
+          <a href="#co"><span data-en="Message from the president">トップメッセージ</span><span>→</span></a>
+          <a href="#co"><span data-en="Company overview">会社概要</span><span>→</span></a>
+        </div>
+      </div>
+      <div style="margin-top:32px"><div id="x-cred"></div></div>
+    </div>
+  </section>
+
+  <section class="sec rec" id="rec">
+    <div class="w">
+      <div>
+        <span class="en" style="color:#cfe0ea">Recruit</span>
+        <h2 data-en="Learn every side of the home.">住まいの総合力を、身につける。</h2>
+        <p data-en="A small, flat team. Everyone learns the whole home, not one trade.">少数精鋭のフラットな組織。一つの職種ではなく、住まいの全体を学べます。</p>
+        <a class="btn ow" href="#rec" data-en="See careers">採用情報を見る</a>
+      </div>
+      <div class="ph d"><span data-en="Photo: staff on site (with consent)">写真:現場のスタッフ(掲載同意あり)</span></div>
+    </div>
+  </section>
+</main>
+<div id="x-cta"></div>
+<div id="x-ft"></div>
+<script src="../chrome.js"></script>
+<script>
+{
+  const V = [
+    ['b', '建てる', 'Build', 'Build', [['建築・土木事業', 'Construction & civil works', '設計・施工・監理を一貫して。住宅から店舗・事務所まで。', 'Design, build and supervise in one.'], ['測量・地質調査事業', 'Survey & geotechnical', '土地の形と地盤を知ることから。', 'Start by knowing the land.']]],
+    ['e', '彩る', 'Enrich', 'Enrich', [['造園・外構事業', 'Landscape & exterior', '庭と外まわりで、住まいを仕上げる。', 'Finish the home with garden and exterior.'], ['建築資材・住宅関連商品販売事業', 'Materials & home products', '資材から設備・家具まで。卸も。', 'Materials to furniture. Wholesale too.']]],
+    ['s', '支える', 'Support', 'Support', [['保険代理店事業', 'Insurance agency', '建てた会社だから、守り方がわかる。', 'We built it, so we know how to protect it.']]]
+  ];
+  document.getElementById('verbs').innerHTML = V.map(v => `<div class="vcol verb-${v[0]}"><h3 class="vh" data-en="${v[2]}">${v[1]}</h3><span class="ve">${v[3]}</span>${v[4].map(s => `<a class="svc" href="#svc"><span class="ph"><span data-en="Photo: ${s[1]}">写真:${s[0]}</span></span><h4><span data-en="${s[1]}">${s[0]}</span><span aria-hidden="true">→</span></h4><p data-en="${s[3]}">${s[2]}</p></a>`).join('')}</div>`).join('');
+}
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

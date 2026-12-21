@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白川総合企画 A案 図面セット</title>
+<meta name="claude:search" content="Wireframe of a company top page in the style of a construction drawing set: white sheet, indigo rules, a title block and north arrow beside the headline, and the five services listed like sheets in a drawing index. Grey boxes mark photo slots. Switchable between Japanese and English.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../wf.css">
+<style>
+.mv { border-bottom: 1px solid var(--line); background: #fff linear-gradient(var(--ai-c) 1px, transparent 1px) 0 0 / 100% 32px; }
+.mv .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(40px, 6vw, 72px); }
+.mv h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 900; line-height: 1.12; color: var(--kon); margin: 4px 0 20px; }
+.mv .lede { margin-bottom: 28px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.sheet { border: 1.5px solid var(--kon); padding: 10px; background: #fff; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; }
+.sheet .ph { min-height: 300px; }
+.tb { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; border: 1px solid var(--kon); font-size: 12px; line-height: 1.4; }
+.tb > * { padding: 8px 10px; border-left: 1px solid var(--kon); display: flex; flex-direction: column; justify-content: center; }
+.tb > :first-child { border-left: 0; }
+.tb svg { width: 40px; height: 40px; }
+.tb small { color: var(--mute); font-size: 11px; }
+.tb b { font-family: var(--head); font-size: 14px; color: var(--kon); }
+.na { width: 40px; height: 40px; }
+.dim { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ai); margin-top: -2px; }
+.dim i { flex: 1; height: 1px; background: var(--ai); position: relative; }
+.dim i::before, .dim i::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--ai); }
+.dim i::before { left: 0; } .dim i::after { right: 0; }
+
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--kon); margin-top: 28px; }
+.line div { padding: 14px 8px 0; border-left: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+.line div:first-child { border-left: 0; padding-left: 0; }
+.line b { display: block; font: 900 28px/1 var(--head); color: var(--kon); margin-bottom: 8px; }
+
+.idx { border-top: 2px solid var(--kon); margin-top: 32px; }
+.row { display: grid; grid-template-columns: 88px minmax(0, 1.1fr) minmax(0, 1.5fr) 180px 40px; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.row:hover h3 { color: var(--v); }
+.row .no { font: 700 13px/1.2 var(--body); color: var(--v); border: 1.5px solid var(--v); padding: 8px 0; text-align: center; letter-spacing: .06em; }
+.row h3 { font-size: 20px; }
+.row p { font-size: 14.5px; color: var(--mute); line-height: 1.7; }
+.row .ph { height: 96px; font-size: 11.5px; }
+.row .ar { font-size: 22px; color: var(--v); text-align: right; }
+
+.co { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0; }
+.co a { text-decoration: none; display: grid; gap: 12px; }
+.co .ph { aspect-ratio: 4 / 3; }
+.co h3 { font-size: 18px; border-bottom: 1px solid var(--kon); padding-bottom: 8px; display: flex; justify-content: space-between; }
+.rec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1.5px solid var(--kon); }
+.rec > div:last-child { padding: clamp(24px, 4vw, 48px); display: grid; gap: 16px; align-content: center; }
+.rec .ph { min-height: 280px; }
+.rec h2 { font-size: clamp(24px, 3vw, 32px); color: var(--kon); }
+@media (max-width: 900px) {
+  .mv .w, .who, .rec { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 72px minmax(0, 1fr) 32px; }
+  .row p, .row .ph { display: none; }
+  .co { grid-template-columns: minmax(0, 1fr); }
+  .line { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .line div { font-size: 0; } .line b { font-size: 22px; }
+}
+</style>
+</head>
+<body data-opt="A" data-name="図面セット" data-name-en="Drawing set">
+<div id="x-rv"></div>
+<div id="x-hd"></div>
+<main>
+  <section class="mv">
+    <div class="w">
+      <div>
+        <span class="en">One company for the whole home</span>
+        <h1 data-en="Build.<br>Enrich.<br>Support.">建てる、<br>彩る、<br>支える</h1>
+        <p class="lede" data-en="We survey the land, build, finish the garden and exterior, supply materials and fittings, and protect the home with insurance. Work that is usually split across several firms comes through one contact.">土地を調べ、建て、庭と外まわりを整え、資材や設備を届け、保険で守る。ふつうは何社にも分かれる仕事を、ひとつの窓口で引き受けます。</p>
+        <div class="acts"><a class="btn" href="#ct" data-en="Talk to us, free">無料で相談する</a><a class="btn o" href="#svc" data-en="See services">サービスを見る</a></div>
+      </div>
+      <div class="sheet">
+        <div class="ph"><span data-en="Main visual: a real site mid-build, daylight<br>16:10 · photo to be supplied">メインビジュアル:施工中の現場写真(自然光)<br>16:10 · 写真支給待ち</span></div>
+        <div class="dim" aria-hidden="true"><i></i><span>9,100</span><i></i></div>
+        <div class="tb">
+          <div><svg class="na" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#223a70" stroke-width="1.5"/><path d="M20 5L26 27L20 23L14 27Z" fill="#223a70"/><text x="20" y="38" font-size="7" text-anchor="middle" fill="#223a70">N</text></svg></div>
+          <div><small data-en="Project">工事名</small><b data-en="Your home, its whole life">住まいの一生</b></div>
+          <div><small data-en="Responsible">責任者</small><b>白川総合企画</b></div>
+          <div><small data-en="Scale">縮尺</small><b>1:1</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="w who">
+      <div>
+        <span class="en">Who We Are</span>
+        <h2 class="h2" data-en="One company for the whole life of a home.">住まいの一生を、一社で。</h2>
+        <p class="lede" data-en="A home normally passes through five or six firms, and the owner is the only link between them. We are a small company in Azabudai that takes the whole line: one contact, one responsibility, and what we learn about your land reaches every trade.">住まいはふつう、5〜6社の手を渡ります。施主様だけが各社をつなぐ役になります。私たちは麻布台の少数精鋭の会社として、その全部を引き受けます。窓口はひとつ、責任もひとつ。土地について分かったことは、すべての工程に引き継ぎます。</p>
+      </div>
+      <div>
+        <div class="ph" style="aspect-ratio:4/3"><span data-en="Photo: the representative and team at the Azabudai office">写真:代表とスタッフ(麻布台オフィス)</span></div>
+        <div class="line">
+          <div><b>知</b><span data-en="Survey">測量・地質調査</span></div>
+          <div><b>建</b><span data-en="Build">建築・土木</span></div>
+          <div><b>彩</b><span data-en="Exterior">造園・外構</span></div>
+          <div><b>選</b><span data-en="Supply">資材・商品</span></div>
+          <div><b>支</b><span data-en="Protect">保険</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec n" id="svc">
+    <div class="w">
+      <span class="en">Service</span>
+      <h2 class="h2" data-en="Five businesses, one contact">5つの事業を、ひとつの窓口で</h2>
+      <p class="lede" data-en="Listed like the sheets of one drawing set. Each sheet carries the colour of its verb.">一冊の図面セットのように、5つの事業を並べています。色は「建てる・彩る・支える」の動詞ごとに分けています。</p>
+      <div class="idx" id="idx"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="co">
+    <div class="w">
+      <span class="en">Company</span>
+      <h2 class="h2" data-en="About the company">企業概要</h2>
+      <div class="co">
+        <a href="#co"><div class="ph"><span data-en="Photo: work in progress">写真:業務風景</span></div><h3><span data-en="Divisions">事業部</span><span>→</span></h3></a>
+        <a href="#co"><div class="ph"><span data-en="Photo: the representative">写真:代表 関根 弘貴</span></div><h3><span data-en="Message from the president">トップメッセージ</span><span>→</span></h3></a>
+        <a href="#co"><div class="ph"><span data-en="Photo: Azabudai office">写真:麻布台オフィス</span></div><h3><span data-en="Company overview">会社概要</span><span>→</span></h3></a>
+      </div>
+      <div id="x-cred"></div>
+    </div>
+  </section>
+
+  <section class="sec n" id="rec">
+    <div class="w">
+      <div class="rec">
+        <div class="ph"><span data-en="Photo: staff on site (with consent)">写真:現場で働くスタッフ(掲載同意あり)</span></div>
+        <div>
+          <span class="en">Recruit</span>
+          <h2 data-en="Learn every side of the home.">住まいの総合力を、身につける。</h2>
+          <p data-en="A small, flat team where the person who plans the work is close to the person who does it.">少数精鋭のフラットな組織です。計画する人と施工する人の距離が近く、住まいの仕事を一通り経験できます。</p>
+          <div><a class="btn" href="#rec" data-en="See careers">採用情報を見る</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="x-cta"></div>
+<div id="x-ft"></div>
+<script src="../chrome.js"></script>
+<script>
+{
+  const S = [
+    ['b', 'S-01', '建築・土木事業', 'Construction & civil works', '設計・施工・監理を一貫して。住宅から店舗・事務所まで。', 'Design, build and supervise in one. Homes, shops and offices.', '写真:施工中の木造住宅', 'Photo: timber house mid-build'],
+    ['b', 'S-02', '測量・地質調査事業', 'Survey & geotechnical', '土地の形と地盤を知ることから。データは基礎設計へ。', 'Start by knowing the land. The data goes into the foundation design.', '写真:ボーリング調査', 'Photo: soil boring'],
+    ['e', 'S-03', '造園・外構事業', 'Landscape & exterior', '庭と外まわりで、住まいを仕上げ、育てていく。', 'Finish the home with garden and exterior, then help it grow.', '写真:植栽後一年の庭', 'Photo: garden a year on'],
+    ['e', 'S-04', '建築資材・住宅関連商品販売事業', 'Materials & home products', '資材から設備・家具まで。工務店さまへの卸も。', 'From materials to fittings and furniture. Wholesale to builders.', '写真:資材のクローズアップ', 'Photo: materials close up'],
+    ['s', 'S-05', '保険代理店事業', 'Insurance agency', '建てた会社だから、守り方がわかる。', 'We built it, so we know how to protect it.', '写真:建物点検の様子', 'Photo: building inspection']
+  ];
+  document.getElementById('idx').innerHTML = S.map(s => `<a class="row verb-${s[0]}" href="#svc"><span class="no">${s[1]}</span><h3 data-en="${s[3]}">${s[2]}</h3><p data-en="${s[5]}">${s[4]}</p><span class="ph"><span data-en="${s[7]}">${s[6]}</span></span><span class="ar" aria-hidden="true">→</span></a>`).join('');
+}
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白川総合企画 C案 住まいの一生</title>
+<meta name="claude:search" content="Wireframe of a company top page organised around the life of a home under the tagline: a wide photo slot in a drawing frame with a title block with a horizontal line of five stages (know, build, finish, supply, protect), each with a one-line summary, that visitors click to see each service, and a single contact card that stays the same at every stage. Grey boxes mark photo slots. Switchable between Japanese and English.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../wf.css">
+<style>
+.mv { background: var(--ai-c) linear-gradient(#d3e0ef 1px, transparent 1px) 0 0 / 100% 32px; padding: clamp(32px, 5vw, 56px) 0 0; }
+.mv .sub { font: 700 clamp(18px, 2vw, 24px)/1.4 var(--head); color: var(--ink); margin-top: 12px; }
+.frame { border: 1.5px solid var(--kon); background: #fff; padding: 8px; position: relative; }
+.tb { position: absolute; right: 16px; bottom: 16px; display: grid; grid-template-columns: auto auto auto auto; border: 1px solid var(--kon); background: #fff; font-size: 12px; line-height: 1.4; }
+.tb > * { padding: 6px 10px; border-left: 1px solid var(--kon); display: flex; flex-direction: column; justify-content: center; }
+.tb > :first-child { border-left: 0; }
+.tb small { color: var(--mute); font-size: 11px; }
+.tb b { font-family: var(--head); font-size: 13.5px; color: var(--kon); }
+.mv .top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: end; margin-bottom: 28px; }
+.mv h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 900; color: var(--kon); line-height: 1.12; }
+.mv .ph { height: clamp(150px, 17vw, 240px); }
+.life { background: #fff; border-top: 4px solid var(--kon); }
+.stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.stops::before { content: ""; position: absolute; left: 10%; right: 10%; top: 44px; height: 3px; background: var(--line); }
+.stop { all: unset; cursor: pointer; position: relative; display: grid; justify-items: center; gap: 6px; padding: 18px 6px 20px; text-align: center; font-size: 13.5px; line-height: 1.4; }
+.stop i { font: 900 22px/52px var(--head); font-style: normal; width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 3px solid var(--v); color: var(--v); position: relative; text-align: center; box-sizing: border-box; line-height: 46px; }
+.stop b { font: 700 15px/1.3 var(--head); }
+.stop small { color: var(--mute); font-size: 12px; }
+.stop .ln { font-size: 12.5px; line-height: 1.5; color: var(--ink); max-width: 15em; }
+.stop[aria-selected="true"] i { background: var(--v); color: #fff; }
+.stop[aria-selected="true"] { box-shadow: inset 0 -4px 0 var(--v); }
+.stop:focus-visible { outline: 3px solid var(--ai); outline-offset: -3px; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: 28px 0 40px; border-top: 1px solid var(--line); align-items: start; }
+.panel .ph { aspect-ratio: 4 / 3; height: auto; }
+.panel h2 { font-size: 26px; margin: 8px 0 10px; color: var(--v); }
+.panel ul { margin: 14px 0 18px; padding-left: 1.2em; font-size: 14.5px; line-height: 1.8; }
+.panel .lk { color: var(--v); font-weight: 700; }
+.one { border: 2px solid var(--kon); padding: 20px; display: grid; gap: 10px; background: #fff; }
+.one h3 { font-size: 18px; color: var(--kon); }
+.one b { font: 700 26px/1.1 var(--body); color: var(--kon); font-variant-numeric: tabular-nums; }
+.one p { font-size: 13.5px; color: var(--mute); line-height: 1.6; }
+
+.before { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+.before > div { border: 1px solid var(--line); padding: 24px; background: #fff; }
+.before h3 { font-size: 18px; margin-bottom: 16px; }
+.web { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12.5px; text-align: center; }
+.web span { border: 1px dashed #9aa6b2; padding: 10px 4px; color: var(--mute); }
+.web .me { grid-column: 2; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; }
+.web.ok span { border: 1px solid var(--line); }
+.web.ok .hub { grid-column: 1 / -1; background: var(--kon); color: #fff; border: 0; font-weight: 700; padding: 14px; }
+.ch { font-size: 18px; margin: 32px 0 12px; }
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.case { display: grid; gap: 10px; }
+.case .ph { aspect-ratio: 4 / 3; }
+.case h3 { font-size: 17px; }
+.case p { font-size: 13px; color: var(--mute); }
+.cs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.cs a { text-decoration: none; border-top: 3px solid var(--kon); padding-top: 14px; display: grid; gap: 6px; }
+.cs h3 { font-size: 19px; display: flex; justify-content: space-between; }
+.cs p { font-size: 14px; color: var(--mute); }
+.rec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.rec h2 { font-size: clamp(26px, 3.2vw, 36px); color: var(--kon); margin-bottom: 12px; }
+.rec p { margin-bottom: 20px; }
+.rec .ph { min-height: 260px; }
+@media (max-width: 900px) {
+  .mv .top, .panel, .before, .cases, .cs, .rec { grid-template-columns: minmax(0, 1fr); }
+  .stops { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
+  .stops::before { left: 25px; right: auto; top: 30px; bottom: 30px; width: 3px; height: auto; }
+  .stop { grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: auto auto auto; justify-items: start; text-align: left; column-gap: 14px; row-gap: 0; padding: 10px 0; }
+  .stop i { grid-row: 1 / 4; }
+  .stop[aria-selected="true"] { box-shadow: none; }
+  .stop[aria-selected="true"] b { color: var(--v); }
+  .tb { position: static; margin-top: 8px; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .tb > :last-child { display: none; }
+}
+</style>
+</head>
+<body data-opt="C" data-name="住まいの一生" data-name-en="The life of a home">
+<div id="x-rv"></div>
+<div id="x-hd"></div>
+<main>
+  <section class="mv">
+    <div class="w">
+      <div class="top">
+        <div>
+          <span class="en">One company for the whole home</span>
+          <h1 data-en="Build. Enrich. Support.">建てる、彩る、支える</h1>
+          <p class="sub" data-en="One company for the whole life of a home.">住まいの一生を、一社で。</p>
+        </div>
+        <p class="lede" data-en="Five stages a home goes through. Choose one: the contact stays the same.">住まいが通る5つの段階。どこを選んでも、窓口は同じです。</p>
+      </div>
+      <div class="frame">
+        <div class="ph"><span data-en="Wide photo: one house from plot to garden, daylight · photo to be supplied">ワイド写真:土地から庭まで一軒の住まい(自然光)· 写真支給待ち</span></div>
+        <div class="tb">
+          <div><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#223a70" stroke-width="1.5"/><path d="M20 5L26 27L20 23L14 27Z" fill="#223a70"/><text x="20" y="38" font-size="7" text-anchor="middle" fill="#223a70">N</text></svg></div>
+          <div><small data-en="Project">工事名</small><b data-en="Your home, its whole life">住まいの一生</b></div>
+          <div><small data-en="Responsible">責任者</small><b>白川総合企画</b></div>
+          <div><small data-en="Contact">窓口</small><b data-en="One">ひとつ</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="life" id="svc">
+      <div class="w">
+        <div class="stops" role="tablist" aria-label="住まいの一生" data-en-aria="The life of a home" id="stops"></div>
+        <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec n" id="about">
+    <div class="w">
+      <span class="en">Who We Are</span>
+      <h2 class="h2" data-en="One contact, one responsibility.">一つの窓口、一つの責任。</h2>
+      <p class="lede" data-en="A home normally passes through five or six firms, and the owner is the only link between them. We take the whole line.">住まいはふつう5〜6社の手を渡り、施主様だけが各社をつなぐ役になります。私たちはその全部を一社で引き受けます。</p>
+      <div class="before">
+        <div>
+          <h3 data-en="Usually">これまで</h3>
+          <div class="web"><span data-en="Surveyor">測量会社</span><span data-en="Architect">設計事務所</span><span data-en="Builder">工務店</span><span data-en="Landscaper">造園業者</span><span class="me" data-en="Owner">施主様</span><span data-en="Supplier">資材店</span><span></span><span data-en="Insurance agent">保険代理店</span><span></span></div>
+        </div>
+        <div>
+          <h3 data-en="With us">白川総合企画なら</h3>
+          <div class="web ok"><span class="hub" data-en="One contact: 白川総合企画">ひとつの窓口:白川総合企画</span><span data-en="Survey">測量・地質</span><span data-en="Build">建築・土木</span><span data-en="Exterior">造園・外構</span><span data-en="Supply">資材・商品</span><span data-en="Insurance">保険</span><span data-en="After handover">引き渡し後</span></div>
+        </div>
+      </div>
+      <h3 class="ch" data-en="Licences and registrations you can check">確認できる許認可・登録</h3>
+      <div id="x-cred"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w">
+      <span class="en">Project Work</span>
+      <h2 class="h2" data-en="Example projects">施工事例</h2>
+      <div class="cases" id="cases"></div>
+      <p class="note" data-en="Cases are illustrative until confirmed as real projects.">実案件と確認できるまで、事例はすべて「事例イメージ」として表示します。</p>
+    </div>
+  </section>
+
+  <section class="sec n" id="co">
+    <div class="w">
+      <span class="en">Company</span>
+      <h2 class="h2" data-en="About the company">企業概要</h2>
+      <div class="cs">
+        <a href="#co"><h3><span data-en="Divisions">事業部</span><span>→</span></h3><p data-en="Five divisions and who leads them.">5つの事業部と担当者。</p></a>
+        <a href="#co"><h3><span data-en="Message">トップメッセージ</span><span>→</span></h3><p data-en="From Representative Director 関根 弘貴.">代表取締役 関根 弘貴より。</p></a>
+        <a href="#co"><h3><span data-en="Overview">会社概要</span><span>→</span></h3><p data-en="Founded 2016, Azabudai, Tokyo.">2016年設立、東京・麻布台。</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="rec">
+    <div class="w rec">
+      <div class="ph"><span data-en="Photo: staff on site (with consent)">写真:現場のスタッフ(掲載同意あり)</span></div>
+      <div>
+        <span class="en">Recruit</span>
+        <h2 data-en="Learn every side of the home.">住まいの総合力を、身につける。</h2>
+        <p data-en="Small and flat: the person who plans the work is close to the person who does it.">少数精鋭のフラットな組織。計画する人と施工する人の距離が近い会社です。</p>
+        <a class="btn" href="#rec" data-en="See careers">採用情報を見る</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="x-cta"></div>
+<div id="x-ft"></div>
+<script src="../chrome.js"></script>
+<script>
+{
+  const S = [
+    ['b', '知', '知る', 'Know', '測量・地質調査事業', 'Survey & geotechnical', '土地の形と地盤を知る', 'Know the land and the ground', ['境界・現況測量', '地盤調査(ボーリング・SWS)', '調査データを基礎設計へ'], ['Boundary and site surveys', 'Ground investigation', 'Data handed to foundation design']],
+    ['b', '建', '建てる', 'Build', '建築・土木事業', 'Construction & civil works', '設計・施工・監理を一貫で', 'Design, build and supervise in one', ['戸建の新築・リフォーム', '店舗・事務所の改修', '耐震補強・外構土木'], ['New homes and renovation', 'Shop and office refits', 'Seismic retrofits, civil works']],
+    ['e', '彩', '彩る', 'Finish', '造園・外構事業', 'Landscape & exterior', '庭と外まわりで仕上げる', 'Finish it with garden and exterior', ['庭・植栽の計画と施工', 'アプローチ・駐車場・塀', '季節ごとの手入れ'], ['Garden design and planting', 'Paths, parking, fences', 'Seasonal upkeep']],
+    ['e', '選', '選ぶ', 'Supply', '建築資材・住宅関連商品販売事業', 'Materials & home products', '資材から設備・家具まで届ける', 'Supply materials, fittings and furniture', ['建築資材の販売・卸', '住宅設備・家具・家電', '工務店さまへの供給'], ['Building materials, wholesale', 'Fittings, furniture, appliances', 'Supply to builders']],
+    ['s', '支', '支える', 'Protect', '保険代理店事業', 'Insurance agency', '建てた会社だから、守り方がわかる', 'We built it, so we know how to protect it', ['火災・地震保険のご提案', '補償内容の見直し', '事故後の修繕まで同じ窓口'], ['Fire and earthquake cover', 'Policy reviews', 'Repairs after a claim, same contact']]
+  ];
+  const stops = document.getElementById('stops'), panel = document.getElementById('panel');
+  let cur = 1;
+  stops.innerHTML = S.map((s, i) => `<button type="button" role="tab" class="stop verb-${s[0]}" id="st${i}" aria-controls="panel" aria-selected="false" tabindex="-1"><i aria-hidden="true">${s[1]}</i><b data-en="${s[3]}">${s[2]}</b><small data-en="${s[5]}">${s[4]}</small><span class="ln" data-en="${s[7]}">${s[6]}</span></button>`).join('');
+  const show = i => {
+    cur = i; const s = S[i], en = window.skLang?.() === 'en';
+    for (const b of stops.children) { const on = b.id === 'st' + i; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; }
+    panel.className = 'panel verb-' + s[0];
+    panel.setAttribute('aria-labelledby', 'st' + i);
+    panel.innerHTML = `<div class="ph"><span>${en ? 'Photo: ' + s[5] : '写真:' + s[4]}</span></div><div><span class="vt">${s[3].toUpperCase()}</span><h2>${en ? s[5] : s[4]}</h2><p>${en ? s[7] : s[6]}</p><ul>${(en ? s[9] : s[8]).map(x => `<li>${x}</li>`).join('')}</ul><a class="lk" href="#svc">${en ? 'See this service →' : 'この事業を見る →'}</a></div><div class="one"><h3>${en ? 'The contact stays the same' : 'どの段階も、同じ窓口'}</h3><b>00-0000-0000</b><p>${en ? 'Weekdays 9:00–18:00 · number to be confirmed' : '平日 9:00–18:00 · 電話番号は仮'}</p><a class="btn" href="#ct">${en ? 'Ask by form' : 'フォームで相談する'}</a></div>`;
+  };
+  stops.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b) show(+b.id.slice(2)); });
+  stops.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); show((cur + d + S.length) % S.length); document.getElementById('st' + cur).focus();
+  });
+  document.addEventListener('langchange', () => show(cur));
+  show(1);
+
+  const C = [['木造2階建て住宅の新築', 'New two-storey timber house', '戸建住宅 · 延床 約110㎡ · 約6か月', 'Detached house · approx. 110 m² · approx. 6 months'], ['店舗前の植栽とサイン', 'Planting and signage for a shop', '店舗 · 約20㎡ · 約2週間', 'Shop · approx. 20 m² · approx. 2 weeks'], ['台風被害後の修繕と保険請求', 'Typhoon repairs and insurance claim', '戸建住宅 · 屋根・外壁 · 約1か月', 'Detached house · roof and walls · approx. 1 month']];
+  document.getElementById('cases').innerHTML = C.map((c, i) => `<div class="case"><div class="ph"><span class="tag" data-en="Illustrative">事例イメージ</span><span>4:3</span></div><span class="en">Case ${i + 1}</span><h3 data-en="${c[1]}">${c[0]}</h3><p data-en="${c[3]}">${c[2]}</p></div>`).join('');
+}
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

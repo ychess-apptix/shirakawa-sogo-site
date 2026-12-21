@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo comparison</title>
+<meta name="claude:search" content="A bilingual English and Japanese comparison of 40 logo concepts in two sets, one from the company name and one from its construction, landscape, survey, materials and insurance businesses, including a one-colour hard-hat test. Pick up to three marks to compare side by side at full size and favicon size, with pros, cons and scores, then scan all forty in a filterable grid and a scoring matrix. Looks like a clean brand-identity review board with blue, green and earth-tone marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision board for the client, calm, exact, bilingual
+   IDEA a brand-identity review sheet: specimens pinned side by side, scored and marked
+   PICTURE the compare tray: three marks drawn large on their tiles with favicons and score bars
+   COLOUR white ground, ink, company blue leads; green and earth from the tagline as support
+   TYPE Zen Kaku Gothic New display + Inter text
+   LAYOUT title and language switch across the top, compare tray full width, then the 20-card grid and the matrix; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e151d);--ink:light-dark(#141b22,#e6ecf2);--mut:light-dark(#56616d,#9ba7b3);--line:light-dark(#dce2e8,#26323e);--panel:light-dark(#f5f7f9,#141e28);--blue:light-dark(#1f4e8c,#86b3f0);--green:light-dark(#2f7a55,#7fcfa5);--red:light-dark(#a8322a,#ff8a80);--chip:light-dark(#e6edf6,#1b2b40)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:900}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-block:clamp(24px,3.6vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:2px solid var(--ink)}
+.toprow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.lede{color:var(--mut);margin-top:10px;max-width:68ch}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:8px 16px;min-height:40px;border-radius:999px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--blue);background:var(--chip);color:var(--blue);font-weight:600}
+.lbl{font-size:13px;color:var(--mut)}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.col{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.col.first{border:2px solid var(--blue)}
+.tile{display:flex;align-items:center;justify-content:center;gap:16px;padding:28px 16px;background:#f6f7f5;color:#16202b}
+.dark .tile{background:#111a24;color:#fff}
+.tile .jp{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;display:block;line-height:1.2}
+.tile .en{font-size:10px;letter-spacing:.2em;font-weight:600;opacity:.7;display:block;margin-top:4px}
+.fav{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.fav .w{background:#fff;border:1px solid var(--line);border-radius:4px;padding:4px;display:inline-flex}
+.fav .d{background:#111a24;border-radius:4px;padding:4px;display:inline-flex}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.head b{font-size:18px}
+.tot{font-weight:700;color:var(--blue);white-space:nowrap}
+.verd{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v-first{background:#1f4e8c;color:#fff}.v-short{background:var(--chip);color:var(--blue)}.v-strong{background:light-dark(#e4f1ea,#173226);color:var(--green)}.v-consider{background:var(--panel);color:var(--mut)}.v-no{background:light-dark(#fbeae8,#3a1d1b);color:var(--red)}
+.idea{font-size:15px}
+.pc b{font-size:13px;font-weight:700}
+.pc ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.pc li{margin-bottom:3px}
+.pro b{color:var(--green)}.con b{color:var(--red)}
+.meters{display:grid;gap:6px}
+.m{display:grid;grid-template-columns:minmax(5.5em,auto) minmax(0,1fr) 1.2em;gap:8px;align-items:center;font-size:13px}
+.m i{display:block;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.m i span{display:block;height:100%;background:var(--blue);border-radius:4px}
+.m em{font-style:normal;font-weight:700;text-align:right}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 12px;min-height:40px;font-size:14px}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.empty{border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;color:var(--mut);min-height:240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card.on{border:2px solid var(--blue)}
+.card .tile{padding:22px 12px}
+.card .body{gap:8px}
+.card .idea{font-size:14px;color:var(--mut)}
+.pick{border:1.5px solid var(--blue);color:var(--blue);background:var(--bg);border-radius:6px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px;margin-top:auto}
+.pick[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.pick:disabled{opacity:.45;cursor:not-allowed}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:640px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.hi{color:var(--blue);font-weight:700}td.lo{color:var(--red);font-weight:700}
+tr.sel td{background:var(--panel)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:16px;font-size:14px}
+.crumbs a{color:var(--blue);text-decoration:none;font-weight:600;padding:6px 0}
+.crumbs a:hover,.crumbs a:focus-visible{text-decoration:underline}
+footer a{color:var(--blue)}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){.tray{grid-template-columns:minmax(0,1fr)}.tray .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.tray .tile{grid-row:span 2}.tray .body{grid-column:2}.tray .fav{grid-column:2}}
+@media(max-width:600px){.tray .col{display:flex}.tile .jp{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.col{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Related pages">
+      <a href="https://claude.ai/artifact/CsVz8V7BAnV25um51KQXjn" data-k="back">← Corporate site content plan</a>
+      <a href="https://claude.ai/artifact/D6eNfNKWWTowNkcHK7pLQr" data-k="board">Logo proposal board</a>
+    </nav>
+    <div class="toprow">
+      <div>
+        <h1 data-k="title">Logo comparison: 40 concepts for 白川総合企画</h1>
+        <p class="lede" data-k="lede">Pick up to three marks to compare side by side. Each is scored 1–5 for clean, modern, small-size legibility and fit. Our recommendation, 02 S River Ribbon, is preselected with the two alternatives.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Language / 言語">
+        <button id="l-en" data-l="en" aria-pressed="true">EN</button>
+        <button id="l-ja" data-l="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="toprow">
+      <h2 data-k="cmpH">Side-by-side comparison</h2>
+      <div class="bar" style="margin-top:0">
+        <span class="lbl" data-k="bgL">Background</span>
+        <div class="seg" role="group" aria-label="Background">
+          <button id="bg-l" data-bg="l" aria-pressed="true" data-k="bgLight">Light</button>
+          <button id="bg-d" data-bg="d" aria-pressed="false" data-k="bgDark">Dark</button>
+        </div>
+        <button class="btn" id="reset" data-k="reset">Overall recommendation</button>
+        <button class="btn" id="ind" data-k="industry">Industry-led picks</button>
+      </div>
+    </div>
+    <div class="tray" id="tray"></div>
+  </div>
+</section>
+
+<section class="band" id="all" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="toprow">
+      <h2 data-k="allH">All 40 concepts</h2>
+      <div class="bar" style="margin-top:0">
+        <span class="lbl" data-k="sortL">Sort</span>
+        <div class="seg" role="group" aria-label="Sort">
+          <button id="s-num" data-s="num" aria-pressed="true" data-k="sNum">Number</button>
+          <button id="s-score" data-s="score" aria-pressed="false" data-k="sScore">Score</button>
+        </div>
+      </div>
+    </div>
+    <div class="bar"><div class="chips" id="sets"></div></div>
+    <div class="bar" style="margin-top:10px"><div class="chips" id="chips"></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="matrix">
+  <div class="wrap">
+    <h2 data-k="mxH">Scoring matrix</h2>
+    <p class="lede" data-k="mxL">Blue marks a 5, red a 2 or less. Shaded rows are in the comparison above.</p>
+    <div class="scroll"><table id="mx"></table></div>
+    <p class="note" data-k="note">Scores are the design team's assessment, for discussion. Before final selection: confirm the English spelling (SHIRAKAWA SOGO KIKAKU is assumed), check any existing brand colours, and run a trademark search on the chosen mark.</p>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><span data-k="foot">Prepared for 株式会社白川総合企画 from the site plan (v2 manuscript). Colours follow the tagline 建てる、彩る、支える.</span> <a href="https://claude.ai/artifact/CsVz8V7BAnV25um51KQXjn" data-k="back">← Corporate site content plan</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mono" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 -1 -1 3 0" result="a"/><feFlood flood-color="#1F4E8C"/><feComposite in2="a" operator="in"/></filter></svg>
+
+<script>
+{
+const B='#1F4E8C',G='#2F7A55',E='#A35F32',T='#2B8A99',Y='#D2A54A',K='#16202B';
+const st=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const fl=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const P=[[50,10],[89.9,39],[74.7,86],[25.3,86],[10.1,39]],C5=[B,G,T,E,Y];
+const pent=P.map((p,i)=>{const q=P[(i+1)%5];return `<path d="M50 52 L${p[0]} ${p[1]} L${q[0]} ${q[1]}Z" fill="${C5[i]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`}).join('');
+const petals=C5.map((c,i)=>`<ellipse cx="50" cy="29" rx="11" ry="21" fill="${c}" opacity=".88" transform="rotate(${i*72} 50 50)"/>`).join('');
+const cells={'0,0':B,'0,1':B,'1,1':G,'2,1':E,'2,2':E};
+let grid9='';for(let r=0;r<3;r++)for(let c=0;c<3;c++)grid9+=`<rect x="${14+c*26}" y="${14+r*26}" width="20" height="20" rx="3" fill="${cells[r+','+c]||'#DCE3EA'}"/>`;
+const S={
+1:st('M14 30 C32 18 48 42 66 30 S84 22 88 26',B,10)+st('M14 52 C32 40 48 64 66 52 S84 44 88 48',G,10)+st('M14 74 C32 62 48 86 66 74 S84 66 88 70',E,10),
+2:`<circle cx="50" cy="50" r="42" fill="${B}"/>`+st('M66 26 C42 24 32 40 50 50 S60 76 34 74','#fff',10),
+3:fl('M10 80 L50 14 L90 80Z',B)+st('M50 36 C43 50 58 60 50 80','#fff',7)+`<rect x="10" y="86" width="80" height="6" rx="3" fill="${G}"/>`,
+4:`<rect x="8" y="8" width="84" height="84" rx="18" fill="${B}"/><text x="50" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="68" fill="#fff">S</text>`+`<path d="M2 54 C22 44 40 64 56 52 S82 42 98 50" stroke="${B}" stroke-width="6" fill="none"/>`,
+5:`<rect x="8" y="30" width="20" height="52" rx="3" fill="${B}"/>`+fl('M50 82 C38 64 40 40 60 26 C66 48 62 68 50 82Z',G)+st('M68 76 A13 13 0 0 0 94 76',E,7)+`<circle cx="81" cy="56" r="7" fill="${E}"/>`,
+6:`<rect x="12" y="64" width="76" height="16" rx="3" fill="${E}"/><rect x="24" y="43" width="52" height="16" rx="3" fill="${G}"/><rect x="36" y="22" width="28" height="16" rx="3" fill="${B}"/>`,
+7:st('M14 52 L50 22 L86 52',B,10)+st('M14 74 C27 64 38 82 50 74 S73 64 86 74',G,8),
+8:st('M14 70 A36 36 0 0 1 86 70',B,9)+`<rect x="6" y="68" width="88" height="7" rx="2" fill="${K}"/>`+st('M14 88 C28 81 38 95 50 88 S72 81 86 88',G,5),
+9:pent,10:petals,11:grid9,
+12:`<clipPath id="c12"><circle cx="50" cy="50" r="40"/></clipPath><g clip-path="url(#c12)"><rect width="100" height="100" fill="${B}"/><path d="M0 58 C20 50 34 66 52 58 S82 50 100 56 V100 H0Z" fill="${G}"/>`+st('M0 58 C20 50 34 66 52 58 S82 50 100 56','#fff',4)+'</g>',
+13:st('M44 24 H28 A12 12 0 0 0 28 48 H36 A12 12 0 0 1 36 72 H16',B,9)+st('M60 22 V76',G,9)+st('M60 52 L84 24',G,9)+st('M67 45 L86 76',G,9),
+14:fl('M28 50 C28 28 48 16 74 16 C74 40 56 50 28 50Z',G)+fl('M72 50 C72 72 52 84 26 84 C26 60 44 50 72 50Z',B),
+15:fl('M8 30 H24 L32 82 H8Z','#D5DDE6')+fl('M92 30 H76 L68 82 H92Z','#D5DDE6')+fl('M30 16 H70 L61 84 H39Z',B)+st('M50 16 C44 36 56 52 50 84','#fff',5),
+16:`<circle cx="50" cy="50" r="32" stroke="${B}" stroke-width="7" fill="none"/>`+st('M50 6 V30 M50 70 V94 M6 50 H30 M70 50 H94',B,6)+`<circle cx="50" cy="50" r="9" fill="${G}"/>`,
+17:st('M54 12 L46 26',B,8)+`<rect x="24" y="30" width="52" height="56" rx="3" stroke="${B}" stroke-width="8" fill="none"/>`+st('M24 58 H76',B,8)+st('M24 86 H76',G,8),
+18:`<rect x="12" y="8" width="76" height="84" rx="14" fill="${B}"/><text x="50" y="46" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="34" fill="#fff">白</text><text x="50" y="82" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="34" fill="#fff">川</text>`,
+19:fl('M50 10 L84 22 V48 C84 70 70 84 50 92 C30 84 16 70 16 48 V22Z',B)+st('M62 32 C44 32 38 42 50 50 S56 68 38 68','#fff',7),
+20:`<circle cx="50" cy="50" r="40" stroke="${B}" stroke-width="3.5" fill="none"/><circle cx="53" cy="53" r="29" stroke="${B}" stroke-width="3.5" fill="none"/><circle cx="56" cy="55" r="18" stroke="${G}" stroke-width="3.5" fill="none"/><circle cx="58" cy="56" r="8" fill="${G}"/>`,
+21:`<rect x="18" y="14" width="64" height="12" rx="2" fill="${B}"/><rect x="18" y="74" width="64" height="12" rx="2" fill="${B}"/>`+st('M60 26 C40 26 40 50 50 50 S60 74 40 74',G,9),
+22:st('M80 56 V20 H20 V80 H56',B,9)+st('M56 80 V56',G,5)+`<path d="M56 56 A24 24 0 0 1 80 80" stroke="${G}" stroke-width="3" fill="none" stroke-dasharray="4 4"/>`,
+23:`<rect x="8" y="34" width="84" height="32" rx="16" fill="${B}"/><rect x="28" y="41" width="44" height="18" rx="9" fill="#fff"/><circle cx="50" cy="50" r="6.5" fill="${G}"/>`+st('M40 43 V57 M60 43 V57',B,2),
+24:st('M12 76 L50 22 L88 76 Z',B,7)+st('M31 76 L40 49 L50 76 L60 49 L69 76',B,5),
+25:`<rect x="10" y="10" width="80" height="80" rx="16" fill="${E}"/><circle cx="54" cy="56" r="30" stroke="#fff" stroke-width="4" fill="none"/><circle cx="55" cy="57" r="19" stroke="#fff" stroke-width="4" fill="none"/><circle cx="56" cy="58" r="8" fill="#fff"/>`,
+26:`<ellipse cx="56" cy="54" rx="40" ry="32" stroke="${G}" stroke-width="3" fill="none"/><ellipse cx="56" cy="54" rx="29" ry="23" stroke="${G}" stroke-width="3" fill="none"/>`+st('M6 18 H40 M6 90 H52',G,3)+`<ellipse cx="56" cy="54" rx="16" ry="12" fill="${B}"/>`,
+27:`<rect x="10" y="10" width="38" height="38" rx="3" fill="#E7ECF1"/><rect x="52" y="10" width="38" height="38" rx="3" fill="#E7ECF1"/><rect x="10" y="52" width="38" height="38" rx="3" fill="#E7ECF1"/><rect x="52" y="52" width="38" height="38" rx="3" fill="#E7ECF1"/><circle cx="50" cy="50" r="28" fill="${B}"/><path d="M50 50 L50 22 A28 28 0 0 1 78 50 Z" fill="${G}"/>`+st('M50 6 V94 M6 50 H94','#fff',4),
+28:`<rect x="18" y="18" width="64" height="64" rx="4" stroke="${B}" stroke-width="7" fill="none"/>`+st('M50 18 V82 M18 50 H82',B,6)+fl('M56 44 C56 32 64 24 76 24 C76 36 68 44 56 44Z',G),
+29:st('M20 78 L80 70 L46 20 Z',B,4)+`<circle cx="20" cy="78" r="8" fill="${B}"/><circle cx="80" cy="70" r="8" fill="${B}"/><circle cx="46" cy="20" r="9" fill="${G}"/>`,
+30:st('M20 30 H80',G,6)+st('M50 8 V42',B,4)+fl('M50 40 L65 62 L50 92 L35 62Z',B),
+31:fl('M50 94 C30 68 18 56 18 40 A32 32 0 0 1 82 40 C82 56 70 68 50 94Z',B)+fl('M35 46 L50 31 L65 46 V62 H35Z','#fff')+`<rect x="46" y="51" width="8" height="11" fill="${G}"/>`,
+32:`<circle cx="50" cy="50" r="40" stroke="${B}" stroke-width="5" fill="none"/>`+fl('M50 14 L64 68 L50 57 L36 68Z',B)+fl('M50 14 L64 68 L50 57Z',G),
+33:fl('M10 54 C14 30 32 16 50 16 C68 16 86 30 90 54 C84 48 76 48 70 54 C64 48 56 48 50 54 C44 48 36 48 30 54 C24 48 16 48 10 54Z',B)+`<rect x="34" y="60" width="32" height="26" fill="${E}"/><rect x="46" y="70" width="8" height="16" fill="#fff"/>`,
+34:`<circle cx="38" cy="50" r="24" stroke="${B}" stroke-width="9" fill="none"/><circle cx="62" cy="50" r="24" stroke="${E}" stroke-width="9" fill="none"/>`,
+35:st('M16 50 L50 20 L84 50 V84 H16Z',B,8)+st('M34 58 L46 70 L68 46',G,9),
+36:`<rect x="14" y="14" width="72" height="72" rx="3" fill="${B}"/>`+st('M30 70 V30 H70','#fff',6)+`<rect x="56" y="56" width="14" height="14" fill="${G}"/>`,
+37:`<circle cx="50" cy="50" r="44" fill="${B}"/><circle cx="50" cy="50" r="37" stroke="#fff" stroke-width="2" fill="none"/><text x="50" y="57" text-anchor="middle" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="26" fill="#fff">白川</text>`+st('M32 70 C39 66 44 74 50 70 S61 66 68 70','#fff',3),
+38:`<rect x="6" y="34" width="88" height="32" rx="4" fill="${B}"/><rect x="6" y="34" width="14" height="32" rx="3" fill="${G}"/>`+st('M20 54 C34 44 46 62 62 50 S84 44 94 48','#fff',5),
+39:fl('M50 8 L86.4 29 L86.4 71 L50 92 L13.6 71 L13.6 29Z',B)+`<circle cx="50" cy="50" r="21" fill="#fff"/>`+st('M58 41 C50 36 41 41 46 48 S58 54 49 61',G,5),
+40:st('M28 20 C28 50 24 70 14 84',B,10)+st('M52 28 V72',G,10)+st('M78 18 V86',E,10)
+};
+const GR={river:{en:'白川 · white river',ja:'白川・白い川'},verbs:{en:'Three verbs',ja:'3つの動詞'},five:{en:'Five businesses',ja:'5つの事業'},mono:{en:'Monograms',ja:'モノグラム'},trust:{en:'Japanese trust marks',ja:'和の信頼マーク'},build:{en:'Construction & civil',ja:'建築・土木'},green:{en:'Landscape & materials',ja:'造園・建材'},land:{en:'Survey & land',ja:'測量・土地'},cover:{en:'Insurance & support',ja:'保険・アフター'},site:{en:'On site',ja:'現場での使用'}};
+const SETS={A:{en:'Set A · name & tagline (01–20)',ja:'A案 · 社名とタグライン(01–20)'},B:{en:'Set B · industry-led (21–40)',ja:'B案 · 業種から発想(21–40)'}};
+const VD={first:{en:'First choice',ja:'第一推奨'},short:{en:'Shortlist',ja:'候補'},strong:{en:'Strong',ja:'有力'},consider:{en:'Consider',ja:'検討'},no:{en:'Not recommended',ja:'非推奨'}};
+const L=[
+[1,'river',[5,4,4,5],'short',{n:'Three Streams',i:'Three rivers in the three tagline colours: 建てる, 彩る and 支える flowing as one 白川.',p:['Tells the brand story at a glance','The colours become the website’s service colour system','Calm, clean and easy to animate on the site'],c:['Wavy lines are a common “water / eco” motif','Needs all three colours; weaker in one colour']},{n:'三本の流れ',i:'「建てる・彩る・支える」の3色の流れが、ひとつの白川になる。',p:['ブランドストーリーが一目で伝わる','3色がそのままサイトの事業別カラーになる','落ち着いて清潔、サイト上でアニメーションにしやすい'],c:['波線は「水・エコ」系でよくあるモチーフ','3色が前提で、単色では弱くなる']}],
+[2,'river',[5,5,5,4],'first',{n:'S River Ribbon',i:'A white river runs through a deep-blue disc and forms the S of Shirakawa.',p:['Strongest favicon of all twenty: one shape, high contrast','Name, initial and river in a single stroke','Works in one colour, reversed, on signage and on hard hats'],c:['Doesn’t show the three verbs or five businesses','Circular S marks exist elsewhere; needs a trademark check']},{n:'Sリバー・リボン',i:'深い青の円を白い川が流れ、ShirakawaのSを描く。',p:['20案中もっともファビコンに強い(単一形状・高コントラスト)','社名・頭文字・川をひと筆で表現','単色・反転・看板・ヘルメットにも使える'],c:['3つの動詞や5事業は表現しない','円形のSマークは他にもあり、商標調査が必要']}],
+[3,'river',[4,3,4,4],'consider',{n:'Mountain Spring',i:'A white river springs from a mountain above a green ground line: land, water and growth.',p:['Links survey, civil works and landscape naturally','Stable triangle reads as solid and trustworthy','Simple enough for a 16 px favicon'],c:['Mountain marks are common (outdoor, regional brands)','Feels more traditional than forward-looking']},{n:'山と源流',i:'山から白い川が湧き出し、緑の大地へ。土地・水・成長。',p:['測量・土木・造園を自然につなぐ','安定した三角形が堅実さと信頼を示す','16pxのファビコンでも成立する'],c:['山のマークはアウトドアや地域ブランドに多い','先進性より伝統的な印象']}],
+[4,'river',[4,5,4,3],'consider',{n:'Cut-Through S',i:'A bold S in an app-style tile, cut by a flowing line. The same cut can run through the wordmark.',p:['Looks like a tech or app brand: very forward-looking','The tile is ready-made for favicon and app icons','The cut is easy to repeat in signage and slides'],c:['Says little about construction or landscape','The thin cut disappears below about 24 px']},{n:'カットスルーS',i:'アプリ風タイルの太いSを、流れる線が切る。同じ切れ込みをロゴタイプにも展開できる。',p:['テック・アプリ系の先進的な印象','タイル形状がそのままファビコン・アプリアイコンになる','切れ込みを看板や資料に展開しやすい'],c:['建設・造園らしさは伝わりにくい','細い切れ込みは約24px以下で消える']}],
+[5,'verbs',[4,4,3,5],'consider',{n:'Pillar, Leaf, Hand',i:'One shape per verb: a blue pillar (建てる), a green leaf (彩る) and an earth-toned hand cradling a person (支える).',p:['Reads the tagline literally, left to right','Each shape can mark its own service page','Friendly and human, good for recruiting'],c:['Three separate shapes look busy at favicon size','Less unified than a single mark']},{n:'柱・葉・手',i:'動詞ごとにひとつの形。青い柱(建てる)、緑の葉(彩る)、人を包むアース色の手(支える)。',p:['タグラインを左から右へそのまま読める','各形状を各サービスページの目印にできる','親しみやすく人間的で、採用にも好適'],c:['3つの形が分かれ、ファビコンでは煩雑','単一マークより統一感に欠ける']}],
+[6,'verbs',[5,3,5,4],'consider',{n:'Stacked Blocks',i:'Three bars stacked into a stepped pyramid: support at the base, growth in the middle, building at the top.',p:['Very clean; perfectly legible at 16 px','Shows the three verbs as one structure','Easy to build into a website grid and icons'],c:['Stacked bars are a generic “building / growth” icon','Plain; may feel more corporate than forward-looking']},{n:'積層ブロック',i:'3本のバーが段状に積み上がる。土台に「支える」、中段に「彩る」、頂上に「建てる」。',p:['非常に清潔で、16pxでも完全に判読できる','3つの動詞をひとつの構造で示す','サイトのグリッドやアイコンに展開しやすい'],c:['積み上げバーは「建設・成長」の汎用アイコン','シンプルすぎて、先進性より企業的な印象']}],
+[7,'verbs',[4,3,4,4],'consider',{n:'Roof & River',i:'A roof line over a flowing river: homes and buildings beside the 白川.',p:['Instantly says housing and construction','Two strokes; works in one colour','Clear for older customers and local partners'],c:['Roof chevrons are the most common real-estate logo','Leans to housing only; hides survey and insurance']},{n:'屋根と川',i:'流れる川の上に屋根のライン。白川のほとりの住まいと建物。',p:['住宅・建築であることが一目でわかる','2本の線だけで、単色にも強い','年配の顧客や地元の取引先にも明快'],c:['屋根の山形は不動産ロゴの定番','住宅寄りで、測量や保険が見えない']}],
+[8,'verbs',[4,3,3,4],'no',{n:'Arch Bridge',i:'An arch carries a deck over a river: building that supports people, 建てる and 支える in one form.',p:['Bridge = civil engineering and “connecting people”','Strong symbol of support for the insurance side','Elegant in a wide signboard layout'],c:['Deck and river get muddy below 32 px','Bridge marks are common among civil contractors']},{n:'アーチ橋',i:'アーチが川に橋を架ける。人を支える建設、「建てる」と「支える」をひとつの形に。',p:['橋=土木、そして「人をつなぐ」','保険事業の「支える」象徴としても強い','横長の看板レイアウトで美しい'],c:['32px以下で橋桁と川がつぶれる','橋のマークは土木会社に多い']}],
+[9,'five',[4,4,4,5],'consider',{n:'Pentagon Five',i:'A pentagon cut into five segments, one per business, held together as one company.',p:['Shows all five businesses: the 総合 in the name','Each segment colour can code its service page','Geometric, stable and modern'],c:['Five colours need care in print and one-colour use','Segmented polygons recall charts or data brands']},{n:'ペンタゴン・ファイブ',i:'五角形を5つに分割。1事業に1区画、ひとつの会社としてまとまる。',p:['5事業すべてを表現する=社名の「総合」','各区画の色でサービスページを色分けできる','幾何学的で安定感があり、現代的'],c:['5色は印刷・単色展開に配慮が必要','分割した多角形はグラフやデータ系ブランドを連想させる']}],
+[10,'five',[3,4,3,3],'no',{n:'Five Petals',i:'Five petals turning around one centre: five businesses growing from the same root.',p:['Soft and approachable, good for landscape and homes','Overlaps create a lively, contemporary feel','Distinctive in a colour layout'],c:['Reads as a flower, cosmetics or wellness brand','Overlaps and five colours blur at small sizes','Hard to reproduce in one colour']},{n:'五枚の花弁',i:'ひとつの中心を回る5枚の花弁。同じ根から育つ5つの事業。',p:['柔らかく親しみやすく、造園・住宅に合う','重なりが生き生きとした現代的な印象をつくる','カラーレイアウトで個性が出る'],c:['花・化粧品・ウェルネス系に見える','重なりと5色が小サイズでにじむ','単色での再現が難しい']}],
+[11,'five',[5,5,4,4],'strong',{n:'Grid Plot',i:'A 3×3 site grid with a path of coloured plots: a plan drawing, a land parcel and a route from building to support.',p:['Feels like a planning or tech firm: 企画 in the name','Pixel-crisp at any size, great favicon','The grid extends into the website layout'],c:['Abstract: the story needs a line of explanation','Grey cells can look unfinished on dark backgrounds']},{n:'グリッド・プロット',i:'3×3の敷地グリッドに、色付きの区画が道をつくる。図面・土地区画・「建てる」から「支える」への道筋。',p:['企画会社・テック企業のような印象(社名の「企画」)','どのサイズでもくっきり、優れたファビコン','グリッドをサイトのレイアウトに展開できる'],c:['抽象的で、ストーリーに一言説明が要る','暗い背景ではグレーの区画が未完成に見える']}],
+[12,'five',[4,4,4,4],'consider',{n:'Circle Horizon',i:'A blue sky disc meets green ground along a white river line: one complete landscape.',p:['Balanced and calm; strong at every size','Sky, land and water cover survey, landscape and building','Simple to print in two colours'],c:['Close to many energy and environment logos','Story is general rather than specific to Shirakawa']},{n:'サークル・ホライズン',i:'青い空の円と緑の大地が、白い川のラインで出会う。ひとつの風景。',p:['バランスが良く落ち着き、全サイズで強い','空・大地・水で測量・造園・建築を表す','2色印刷が簡単'],c:['エネルギー・環境系のロゴに似たものが多い','白川ならではというより一般的なストーリー']}],
+[13,'mono',[4,5,3,3],'consider',{n:'SK Ligature',i:'A geometric S and K drawn from the same stroke width: Shirakawa Kikaku as a monogram.',p:['Sharp, modern and typographic','Initials are easy to trademark','Pairs well with an Inter-style wordmark'],c:['Initials alone tell no story','Two letters crowd the space at 16 px','“SK” is used by many other companies']},{n:'SKリガチャー',i:'同じ線幅で描いた幾何学的なSとK。白川企画のモノグラム。',p:['シャープで現代的、タイポグラフィ的','頭文字は商標登録しやすい','Inter系のロゴタイプと好相性'],c:['頭文字だけではストーリーが伝わらない','16pxでは2文字が窮屈','「SK」は他社でも多用されている']}],
+[14,'mono',[5,4,5,4],'short',{n:'Leaf S',i:'Two leaves, one green and one blue, turn into an S: landscape and building growing together.',p:['Friendly and clean, with an obvious S','Two solid shapes: excellent favicon','Bridges nature (彩る) and structure (建てる)'],c:['Leaf marks are common in eco and agri brands','Doesn’t express the insurance business']},{n:'リーフS',i:'緑と青、2枚の葉がSになる。造園と建築がともに育つ。',p:['親しみやすく清潔、Sが明快','2つの塊だけで優れたファビコン','自然(彩る)と構造(建てる)の橋渡し'],c:['葉のマークはエコ・農業系に多い','保険事業は表現しない']}],
+[15,'mono',[4,4,4,4],'consider',{n:'Keystone',i:'The keystone of an arch, split by a white river: the stone that holds everything else up.',p:['Stands for foundation and dependability','Unusual among local builders','Solid shape, good at small sizes'],c:['The keystone idea needs explaining to most people','Side stones add detail that adds little']},{n:'キーストーン',i:'白い川で割れたアーチの要石。すべてを支える石。',p:['基盤と信頼性を象徴する','地域の建設会社では珍しい','堅牢な形で小サイズにも強い'],c:['要石の意味は、ほとんどの人に説明が要る','両側の石は情報量のわりに効果が薄い']}],
+[16,'mono',[4,4,4,3],'consider',{n:'Survey Mark',i:'A surveyor’s benchmark crosshair with a green centre point: precision at the core of every project.',p:['Speaks directly to 測量 and to accuracy','Clean, technical and contemporary','Strong as a pin icon on maps'],c:['Looks like a target or a GPS app','Covers survey; the other four businesses less so']},{n:'測量マーク',i:'測量の基準点を示す十字線と緑の中心点。すべての仕事の核にある精度。',p:['測量と正確さを直接伝える','清潔で技術的、現代的','地図上のピンアイコンとして強い'],c:['的やGPSアプリに見える','測量以外の4事業は表現しにくい']}],
+[17,'trust',[5,4,5,4],'strong',{n:'白 Frame',i:'The kanji 白 rebuilt from even strokes, with a green base stroke as the ground.',p:['Unmistakably Japanese and unique to the name','Bold square form: superb favicon and seal','Clean enough to feel modern'],c:['Kanji meaning is lost on overseas audiences','Can read as a text character rather than a symbol']},{n:'白フレーム',i:'均一な線で組み直した漢字「白」。緑の底辺が大地を表す。',p:['日本らしく、社名ならではの唯一性','力強い正方形で、ファビコン・印章に最適','現代的に感じられる清潔さ'],c:['海外の人には漢字の意味が伝わらない','シンボルではなく文字として読まれることがある']}],
+[18,'trust',[3,2,5,3],'no',{n:'Hanko Seal',i:'白川 set vertically in a rounded seal, like a company 社印.',p:['Traditional trust; feels established','Very legible at small sizes','Works as a stamp on documents and invoices'],c:['Traditional rather than forward-looking: misses the brief','Many Japanese firms use seal-style marks','Kanji only, no symbol to build a system on']},{n:'角印',i:'「白川」を縦組みにした角丸の印。社印のように。',p:['伝統的な信頼感、老舗の印象','小サイズでも非常に判読しやすい','書類や請求書の印としても使える'],c:['先進性より伝統的で、ブリーフから外れる','印鑑風のマークは日本企業に多い','漢字のみで、展開できるシンボルがない']}],
+[19,'trust',[3,2,5,3],'no',{n:'Shield River',i:'A protective shield with a white S-river inside: safety and assurance for every customer.',p:['Strong fit for the insurance agency','Clear, solid shape at small sizes','Signals safety on construction sites'],c:['Shields feel conservative and security-industry','Overplays insurance for a builder-led company']},{n:'シールド・リバー',i:'白いSの川を抱く盾。すべての顧客に安全と安心を。',p:['保険代理店事業に強く合う','明快で、小サイズにも強い','建設現場の安全を想起させる'],c:['盾は保守的で、警備業界的','建設主体の会社としては保険を強調しすぎる']}],
+[20,'trust',[4,5,2,4],'consider',{n:'Contour Lines',i:'Topographic contour rings rising to a green summit: survey, landscape and land in one image.',p:['Distinctive and contemporary, data-map style','Speaks to survey, ground and landscape work','Beautiful large: signage, vehicle wraps, covers'],c:['Thin lines vanish at favicon size','Needs a simplified small-size version']},{n:'等高線',i:'緑の頂へ向かう等高線のリング。測量・造園・土地をひとつの絵に。',p:['個性的で現代的、データマップ風','測量・地盤・造園の仕事を語る','大きく使うと美しい(看板・車両ラッピング・表紙)'],c:['ファビコンサイズでは細線が消える','小サイズ用の簡略版が必要']}],
+[21,'build',[4,4,4,5],'strong',{n:'H-Beam S',i:'An H-steel section whose web bends into an S: the structural member every building and bridge stands on.',p:['Speaks to construction and civil works at once','Engineers and contractors read it instantly','Bold flanges hold up on hard hats and vehicles'],c:['Steel suggests heavy industry more than homes','The curved web is an odd detail for a real beam']},{n:'H鋼S',i:'ウェブ部分がSに曲がったH形鋼の断面。建物も橋も支える構造材。',p:['建築と土木の両方を一度に伝える','技術者や施工会社にすぐ伝わる','太いフランジはヘルメットや車両でも崩れない'],c:['鉄骨は住宅より重工業の印象が強い','曲がったウェブは実際の鋼材としては不自然']}],
+[22,'build',[4,4,3,5],'consider',{n:'Floor Plan',i:'The corner of an architectural plan with a door swing: the drawing every project starts from.',p:['Uses the real symbols of a 設計図','Shows design and supervision, not only building','Pairs naturally with plans, estimates and proposals'],c:['The dashed door arc is lost below 32 px','Reads as “architect’s office” more than general contractor']},{n:'平面図',i:'扉の開き勝手を描いた平面図の角。すべての仕事が始まる図面。',p:['設計図の実際の記号を使っている','施工だけでなく設計・監理も示せる','図面・見積書・提案書と自然になじむ'],c:['点線の扉の軌跡は32px以下で消える','総合建設より「設計事務所」に見える']}],
+[23,'build',[5,4,4,5],'strong',{n:'Spirit Level',i:'A level’s vial with the bubble dead centre: accurate, fair work on every site.',p:['Precision and honesty in one familiar tool','Used across building, civil, landscape and survey','Solid capsule: strong on helmets and favicons'],c:['Tool icons can look like a hardware shop','The thin tick marks drop out when small']},{n:'水平器',i:'気泡がぴたりと中央にある水平器。どの現場でも正確で誠実な仕事を。',p:['正確さと誠実さを、身近な道具ひとつで表す','建築・土木・造園・測量のすべてで使われる','カプセル形でヘルメットやファビコンにも強い'],c:['道具のアイコンはホームセンター風に見えることがある','細い目盛りは小サイズで消える']}],
+[24,'build',[4,3,4,4],'consider',{n:'Truss',i:'A roof truss in clean lines: many members working together to carry a load.',p:['Stands for teamwork and structural strength','Doubles as a roof, a bridge and a capital A','One colour, easy to stencil or embroider'],c:['Common among builders and steel fabricators','Line pattern gets busy at 16 px']},{n:'トラス',i:'すっきりとした線で描いた屋根トラス。多くの部材が力を合わせて荷重を支える。',p:['チームワークと構造の強さを象徴','屋根・橋・Aの字の3通りに読める','単色で、型抜きや刺繍にも向く'],c:['建設会社や鉄骨業者に多いモチーフ','線の多さが16pxでは煩雑']}],
+[25,'green',[4,4,4,4],'consider',{n:'Tree Rings',i:'Growth rings in a wood-toned tile: timber, landscape and years of steady growth.',p:['Warm, natural material: good for homes and gardens','Tile shape works as favicon and app icon','Off-centre rings feel crafted, not clip-art'],c:['Leans to timber and furniture brands','Earth tone alone sits away from the blue brand colour']},{n:'年輪',i:'木の色のタイルに年輪。木材・造園、そして着実に重ねる年月。',p:['温かみのある自然素材で、住宅や庭に合う','タイル形状はファビコン・アプリアイコンにも使える','中心をずらした年輪が手仕事らしさを出す'],c:['木材・家具ブランドに寄りがち','アース色だけでは青のブランドカラーと離れる']}],
+[26,'green',[4,4,2,4],'no',{n:'Stone Garden',i:'Raked rings around a stone, as in a 枯山水 garden: landscape craft with a Japanese eye.',p:['Distinctly Japanese landscape design','Calm and premium, good for 造園 brochures','Beautiful at large sizes on signs and covers'],c:['Fine raked lines vanish at small sizes','Says “garden” only; hides construction and insurance']},{n:'石庭',i:'枯山水のように、石のまわりに砂紋の輪。和の視点を持つ造園の技。',p:['日本らしい造園デザインがはっきり伝わる','落ち着いた上質感で、造園のパンフレットに合う','看板や表紙など大きく使うと美しい'],c:['細い砂紋は小サイズで消える','「庭」だけを語り、建築や保険が見えない']}],
+[27,'green',[5,5,5,3],'strong',{n:'Tile Pattern',i:'Four tiles carry one circle, a quarter of it green: building materials and home products made into a pattern.',p:['Crisp geometry: clean, modern, excellent favicon','Tiles nod to the materials and housing-products business','Repeats as a pattern for walls, vehicles and the website'],c:['Four parts, while the company has five businesses','The materials story needs a caption']},{n:'タイルパターン',i:'4枚のタイルでひとつの円をつくり、その4分の1が緑。建材と住宅関連商品をパターンにした。',p:['くっきりした幾何学で、清潔・先進的・ファビコンに最適','タイルが建材・住宅関連商品販売を想起させる','パターンとして壁面・車両・サイトに展開できる'],c:['4分割だが、事業は5つ','建材のストーリーには説明が要る']}],
+[28,'green',[4,4,4,5],'strong',{n:'Window & Leaf',i:'A four-pane window with a leaf in one pane: a home and its greenery, built and cared for by one company.',p:['Instantly reads as housing plus landscape','Friendly for homeowners, the main customers','Strong square outline at small sizes'],c:['Window icons are common in home-renovation logos','Leaf detail is small inside one pane']},{n:'窓と葉',i:'4枚の窓ガラスのひとつに葉。住まいと緑を、ひとつの会社がつくり、守る。',p:['住宅と造園が一目で伝わる','主な顧客である施主に親しみやすい','正方形の輪郭が小サイズでも強い'],c:['窓のアイコンはリフォーム会社のロゴに多い','葉が1枚のガラスの中で小さい']}],
+[29,'land',[4,5,3,4],'consider',{n:'Triangulation',i:'Three survey points joined into a triangle, one marked green: measuring the land before anything is built.',p:['Direct reference to 測量 and 三角点','Network look feels technical and modern','Simple to animate as points connecting'],c:['Can look like a tech or blockchain logo','Thin lines weaken below 24 px']},{n:'三角測量',i:'3つの測点を結んだ三角形、ひとつが緑。建てる前に土地を測る。',p:['測量と三角点を直接表す','ネットワーク風で技術的・現代的','点が結ばれるアニメーションにしやすい'],c:['テック企業やブロックチェーン系に見えることがある','細い線は24px以下で弱くなる']}],
+[30,'land',[4,3,4,4],'consider',{n:'Plumb Bob',i:'A plumb bob hangs true under a green level line: upright, honest work.',p:['An old builder’s symbol of integrity','Vertical and horizontal: level and plumb','Simple silhouette, good in one colour'],c:['Unfamiliar to most homeowners','Feels traditional rather than forward-looking']},{n:'下げ振り',i:'緑の水平線の下で、下げ振りがまっすぐに垂れる。正直でまっすぐな仕事。',p:['誠実さを表す、職人に古くからある象徴','垂直と水平=「水平・垂直」の正確さ','シンプルなシルエットで単色に強い'],c:['多くの施主にはなじみがない','先進性より伝統的な印象']}],
+[31,'land',[4,3,5,4],'consider',{n:'Site Pin',i:'A map pin with a house cut out: your site, your home, located and looked after.',p:['Instantly clear to any customer','Bold pin shape: excellent at 16 px','Works on maps, Google Business and site signs'],c:['Pin-and-house is a very common real-estate mark','Looks like a property portal more than a builder']},{n:'現場ピン',i:'家の形を抜いた地図ピン。あなたの土地と住まいを、見つけて守る。',p:['どの顧客にもすぐ伝わる','太いピン形状で16pxでも優秀','地図・Googleビジネス・現場看板で使える'],c:['ピンと家は不動産で非常に多いマーク','施工会社より不動産ポータルに見える']}],
+[32,'land',[5,4,5,5],'short',{n:'North Arrow',i:'The north arrow (方位記号) printed on every plan and survey drawing, half blue and half green.',p:['A symbol every drawing carries: insider and exact','Means direction and guidance, a good promise to clients','Bold, simple silhouette: perfect favicon and helmet mark'],c:['Compass marks are used by consultancies too','Needs the wordmark to say what the company does']},{n:'方位記号',i:'図面や測量図に必ず入る方位記号。半分を青、半分を緑に。',p:['どの図面にもある記号で、専門性と正確さを示す','「方向を示す・導く」という顧客への約束になる','太くシンプルなシルエットで、ファビコンとヘルメットに最適'],c:['方位マークはコンサル会社なども使う','事業内容はロゴタイプで補う必要がある']}],
+[33,'cover',[3,2,4,4],'no',{n:'Umbrella Roof',i:'An umbrella canopy over a house: insurance protecting the homes the company builds.',p:['Insurance and housing in one picture','Easy for any customer to understand','Warm, protective feeling'],c:['The umbrella is the most common insurance symbol','Looks dated; misses the forward-looking brief']},{n:'傘と家',i:'家を覆う傘。自社が建てた家を、保険で守る。',p:['保険と住宅をひとつの絵で表す','どの顧客にもわかりやすい','温かく守られた印象'],c:['傘は保険で最もありふれた記号','古い印象で、先進的という条件から外れる']}],
+[34,'cover',[4,3,4,3],'no',{n:'Linked Rings',i:'Two linked rings in blue and earth: a lasting partnership after the work is done.',p:['Expresses after-service and long relationships','Simple and balanced','Easy in one colour'],c:['Generic: used by every kind of partnership brand','No link to building, land or the name']},{n:'つながる輪',i:'青とアース色の2つの輪がつながる。工事が終わってからも続く関係。',p:['アフターサービスと長いお付き合いを表す','シンプルでバランスが良い','単色でも簡単に使える'],c:['汎用的で、あらゆる提携ブランドに使われている','建築・土地・社名とのつながりがない']}],
+[35,'cover',[4,3,4,4],'consider',{n:'Checked Home',i:'A house outline with a green check: inspected, insured, peace of mind.',p:['Clear promise of inspection and 安心','Links building, after-sales and insurance','Strong outline at small sizes'],c:['Check marks feel like a task app or certification','House-plus-check is a common inspection logo']},{n:'チェックハウス',i:'家の輪郭に緑のチェック。点検済み、保険も安心。',p:['点検と安心をはっきり約束する','建築・アフター・保険をつなぐ','輪郭が強く、小サイズでも見える'],c:['チェックはタスクアプリや認証マークに見える','家とチェックは点検業者に多いロゴ']}],
+[36,'cover',[5,4,5,5],'short',{n:'Cornerstone',i:'The corner of a 定礎 cornerstone plate: the first stone laid, the one the whole building rests on.',p:['Insider detail from Japanese buildings: foundation and trust','Solid square: superb on hard hats, stamps and favicons','Covers 建てる and 支える in one quiet form'],c:['Its meaning needs one line of explanation','Square marks can feel plain without the wordmark']},{n:'定礎',i:'定礎板の角。最初に据えられ、建物全体を支える石。',p:['日本の建物ならではの専門的な細部:基礎と信頼','どっしりした正方形で、ヘルメット・印・ファビコンに最適','「建てる」と「支える」を静かなひとつの形に'],c:['意味を伝えるには一言の説明が要る','ロゴタイプなしでは正方形が素っ気なく見えることがある']}],
+[37,'site',[4,3,4,5],'consider',{n:'Helmet Badge',i:'A round emblem with 白川 and a river line, sized for hard hats, uniforms and vehicle doors.',p:['Made for the places a builder’s logo actually goes','Name is readable on site from a distance','Easy to embroider or print in one colour'],c:['Emblems with kanji feel traditional','The ring and wave are too fine for a favicon']},{n:'ヘルメットバッジ',i:'「白川」と川のラインを入れた丸いエンブレム。ヘルメット・作業服・車両ドアに合わせたサイズ感。',p:['施工会社のロゴが実際に使われる場所のために設計','現場で遠くからでも社名が読める','刺繍や単色印刷が簡単'],c:['漢字のエンブレムは伝統的な印象','リングと波線はファビコンには細すぎる']}],
+[38,'site',[4,4,2,4],'no',{n:'Signboard Band',i:'A long blue band with a white river, designed for 工事看板, fences and vehicle sides.',p:['Fills wide formats: site hoardings, vans, fences','The band becomes a recognisable site livery','Modern and clean at large sizes'],c:['Almost unreadable as a square favicon','Needs a second, compact mark for small uses']},{n:'看板バンド',i:'白い川が流れる横長の青い帯。工事看板・仮囲い・車両側面のために設計。',p:['横長の媒体(仮囲い・車両・フェンス)を埋められる','帯がそのまま現場のコーポレートカラーになる','大きく使うと現代的で清潔'],c:['正方形のファビコンではほぼ読めない','小さな用途には別のコンパクトなマークが必要']}],
+[39,'site',[4,4,4,4],'consider',{n:'Hex Bolt',i:'A hex nut holding a green S: the fixings that hold every project together.',p:['Links materials sales and construction','Hexagon is strong and machined-looking','Good silhouette for helmets and stickers'],c:['Bolt and gear marks feel industrial and dated','Close to many hardware and machinery brands']},{n:'六角ボルト',i:'緑のSを抱く六角ナット。すべての仕事をしっかり締める金物。',p:['建材販売と建設をつなぐ','六角形は力強く、精密な印象','ヘルメットやステッカーに良いシルエット'],c:['ボルトや歯車は工業的で古い印象','工具・機械メーカーのブランドに近い']}],
+[40,'site',[5,5,4,5],'short',{n:'川 Three Verbs',i:'The kanji 川 drawn as three strokes in the tagline colours: 建てる, 彩る and 支える are the river.',p:['Name, tagline and colour system in one character','Unique: no other company can own this mark','Clean strokes stencil well on helmets and signs'],c:['Kanji meaning is lost on overseas readers','Needs all three colours for the full story']},{n:'川 三つの動詞',i:'漢字「川」の3画をタグラインの3色で描く。「建てる・彩る・支える」が川になる。',p:['社名・タグライン・配色をひと文字に','唯一性が高く、他社には持てないマーク','すっきりした線でヘルメットや看板の型抜きに強い'],c:['海外の人には漢字の意味が伝わらない','ストーリー全体には3色すべてが必要']}]
+].map(([n,g,s,v,en,ja])=>({n,g,s,v,en,ja,set:n<=20?'A':'B',t:s.reduce((a,b)=>a+b,0)}));
+const TX={
+en:{back:'← Corporate site content plan',board:'Logo proposal board',title:'Logo comparison: 20 concepts for 白川総合企画',lede:'Pick up to three marks to compare side by side. Each is scored 1–5 for clean, modern, small-size legibility and fit. Our recommendation, 02 S River Ribbon, is preselected with the two alternatives.',cmpH:'Side-by-side comparison',bgL:'Background',bgLight:'Light',bgDark:'Dark',reset:'Reset to recommendation',allH:'All 20 concepts',sortL:'Sort',sNum:'Number',sScore:'Score',mxH:'Scoring matrix',mxL:'Blue marks a 5, red a 2 or less. Shaded rows are in the comparison above.',note:'Scores are the design team’s assessment, for discussion. Before final selection: confirm the English spelling (SHIRAKAWA SOGO KIKAKU is assumed), check any existing brand colours, and run a trademark search on the chosen mark.',foot:'Prepared for 株式会社白川総合企画 from the site plan (v2 manuscript). Colours follow the tagline 建てる、彩る、支える.',all:'All',pros:'Pros',cons:'Cons',fav:'Favicon',cr:['Clean','Modern','Small size','Fit'],add:'Compare',added:'In comparison',full:'3 selected',rm:'Remove',copy:'Copy SVG',copied:'SVG copied',nocopy:'Copy is blocked here',empty:'Choose another concept below to compare.',no:'No.',concept:'Concept',group:'Group',total:'Total',verdict:'Verdict'},
+ja:{back:'← コーポレートサイト制作計画',board:'ロゴ提案ボード',title:'ロゴ比較:白川総合企画 ロゴ案20点',lede:'最大3案を選んで並べて比較できます。各案を「清潔感・先進性・小サイズでの視認性・適合性」の4項目で1〜5点評価しています。推奨案「02 Sリバー・リボン」と代替案2点を最初から表示しています。',cmpH:'並べて比較',bgL:'背景',bgLight:'明るい',bgDark:'暗い',reset:'推奨案に戻す',allH:'全20案',sortL:'並び順',sNum:'番号順',sScore:'評価順',mxH:'評価マトリクス',mxL:'青は5点、赤は2点以下。網掛けの行は上の比較に表示中の案です。',note:'評価はデザインチームによる検討用の目安です。最終決定の前に、英語表記の確認(SHIRAKAWA SOGO KIKAKUを仮置き)、既存のブランドカラーの有無の確認、選定案の商標調査を行ってください。',foot:'株式会社白川総合企画 サイト制作計画(原稿v2)をもとに作成。配色はタグライン「建てる、彩る、支える」に基づきます。',all:'すべて',pros:'メリット',cons:'デメリット',fav:'ファビコン',cr:['清潔感','先進性','小サイズ','適合性'],add:'比較に追加',added:'比較中',full:'3案選択済み',rm:'外す',copy:'SVGをコピー',copied:'SVGをコピーしました',nocopy:'この画面ではコピーできません',empty:'下の一覧から比較する案を選んでください。',no:'No.',concept:'案',group:'グループ',total:'合計',verdict:'判定'}
+};
+Object.assign(TX.en,{title:'Logo comparison: 40 concepts for 白川総合企画',lede:'Set A (01–20) starts from the name and tagline. Set B (21–40) starts from the company’s five industries and from where a builder’s logo really goes: hard hats, site signboards, vehicles and documents. Pick up to three to compare; each is scored 1–5 for clean, modern, small-size legibility and fit.',allH:'All 40 concepts',reset:'Overall recommendation',industry:'Industry-led picks',hat:'Hard hat, one colour',allSets:'Both sets',note:'Scores are the design team’s assessment, for discussion. In set B, “fit” also weighs one-colour use on hard hats, signboards and documents. Before final selection: confirm the English spelling (SHIRAKAWA SOGO KIKAKU is assumed), check any existing brand colours, and run a trademark search on the chosen mark.'});
+Object.assign(TX.ja,{title:'ロゴ比較:白川総合企画 ロゴ案40点',lede:'A案(01–20)は社名とタグラインから、B案(21–40)は5つの事業と、施工会社のロゴが実際に使われる場所(ヘルメット・工事看板・車両・書類)から発想しました。最大3案を選んで比較できます。各案を「清潔感・先進性・小サイズでの視認性・適合性」の4項目で1〜5点評価しています。',allH:'全40案',reset:'総合推奨案',industry:'業種発想の推奨案',hat:'ヘルメット(単色)',allSets:'両方',note:'評価はデザインチームによる検討用の目安です。B案の「適合性」は、ヘルメット・工事看板・書類での単色使用も加味しています。最終決定の前に、英語表記の確認(SHIRAKAWA SOGO KIKAKUを仮置き)、既存のブランドカラーの有無の確認、選定案の商標調査を行ってください。'});
+const REC=[2,1,14],IND=[36,32,40];
+let lang='en',sel=REC.slice(),bg='l',sort='num',flt='all',setF='all';
+try{const s=JSON.parse(localStorage.getItem('skLogoCmp')||'{}');if(s.lang)lang=s.lang;if(Array.isArray(s.sel))sel=s.sel.filter(n=>n>=1&&n<=40).slice(0,3);if(s.bg)bg=s.bg}catch(e){}
+const hat=l=>`<svg viewBox="0 0 120 84" width="92" height="64" aria-hidden="true"><path d="M12 66 C12 32 34 12 60 12 C86 12 108 32 108 66 Z" fill="#fff" stroke="#9aa6b2" stroke-width="2"/><path d="M4 66 H116 V72 C116 74 114 76 112 76 H8 C6 76 4 74 4 72 Z" fill="#fff" stroke="#9aa6b2" stroke-width="2"/><path d="M60 12 V66" stroke="#e3e8ed" stroke-width="3"/><g transform="translate(41 24) scale(.38)" filter="url(#mono)">${S[l.n]}</g></svg>`;
+const save=()=>{try{localStorage.setItem('skLogoCmp',JSON.stringify({lang,sel,bg}))}catch(e){}};
+const by=n=>L.find(x=>x.n===n);
+const nn=n=>String(n).padStart(2,'0');
+const mark=(l,px,lab)=>`<svg viewBox="0 0 100 100" width="${px}" height="${px}" ${lab?`role="img" aria-label="${lab}"`:'aria-hidden="true"'}>${S[l.n]}</svg>`;
+const lock=(l,px)=>`<div class="tile">${mark(l,px,nn(l.n)+' '+l[lang].n)}<div><span class="jp">白川総合企画</span><span class="en">SHIRAKAWA SOGO KIKAKU</span></div></div>`;
+const meters=l=>`<div class="meters">${l.s.map((v,i)=>`<div class="m"><span>${TX[lang].cr[i]}</span><i><span style="width:${v*20}%"></span></i><em>${v}</em></div>`).join('')}</div>`;
+const verd=l=>`<span class="verd v-${l.v}">${VD[l.v][lang]}</span>`;
+const svgText=l=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${S[l.n]}</svg>`;
+const $=id=>document.getElementById(id);
+function tray(){
+  const t=TX[lang];
+  let h=sel.map(n=>{const l=by(n),d=l[lang];return `<article class="col${l.v==='first'?' first':''}">${lock(l,104)}<div class="fav"><span>${t.fav}</span><span class="w">${mark(l,32)}</span><span class="w">${mark(l,16)}</span><span class="d">${mark(l,32)}</span></div><div class="fav"><span>${t.hat}</span>${hat(l)}</div><div class="body"><div class="head"><b>${nn(l.n)} · ${d.n}</b><span class="tot">${l.t}/20</span></div><div>${verd(l)} <span class="lbl">${GR[l.g][lang]}</span></div><p class="idea">${d.i}</p><div class="pc pro"><b>${t.pros}</b><ul>${d.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="pc con"><b>${t.cons}</b><ul>${d.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>${meters(l)}<div class="acts"><button class="btn" data-copy="${l.n}">${t.copy}</button><button class="btn" data-rm="${l.n}">${t.rm}</button></div></div></article>`}).join('');
+  for(let i=sel.length;i<3;i++)h+=`<div class="empty">${t.empty}</div>`;
+  $('tray').innerHTML=h;
+}
+function chips(){
+  const t=TX[lang];
+  const gs=Object.keys(GR).filter(k=>setF==='all'||L.some(l=>l.g===k&&l.set===setF));
+  if(flt!=='all'&&!gs.includes(flt))flt='all';
+  $('sets').innerHTML=[['all',t.allSets],['A',SETS.A[lang]],['B',SETS.B[lang]]].map(([k,v])=>`<button data-set="${k}" aria-pressed="${setF===k}">${v}</button>`).join('');
+  $('chips').innerHTML=[['all',t.all],...gs.map(k=>[k,GR[k][lang]])].map(([k,v])=>`<button data-f="${k}" aria-pressed="${flt===k}">${v}</button>`).join('');
+}
+function cards(){
+  const t=TX[lang];
+  let xs=L.filter(l=>(setF==='all'||l.set===setF)&&(flt==='all'||l.g===flt));
+  if(sort==='score')xs=xs.slice().sort((a,b)=>b.t-a.t||a.n-b.n);
+  $('grid').innerHTML=xs.map(l=>{const d=l[lang],on=sel.includes(l.n),full=!on&&sel.length>=3;return `<article class="card${on?' on':''}">${lock(l,72)}<div class="body"><div class="head"><b>${nn(l.n)} · ${d.n}</b><span class="tot">${l.t}/20</span></div><div>${verd(l)}</div><p class="idea">${d.i}</p><div class="pc pro"><b>${t.pros}</b><ul>${d.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="pc con"><b>${t.cons}</b><ul>${d.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>${meters(l)}<button class="pick" data-pick="${l.n}" aria-pressed="${on}" ${full?'disabled':''}>${on?t.added:full?t.full:t.add}</button></div></article>`}).join('');
+}
+function matrix(){
+  const t=TX[lang];
+  $('mx').innerHTML=`<thead><tr><th>${t.no}</th><th>${t.concept}</th><th>${t.group}</th>${t.cr.map(c=>`<th class="n">${c}</th>`).join('')}<th class="n">${t.total}</th><th>${t.verdict}</th></tr></thead><tbody>${L.map(l=>`<tr class="${sel.includes(l.n)?'sel':''}"><td>${nn(l.n)}</td><td><span style="display:inline-flex;align-items:center;gap:8px">${mark(l,24)}<b style="font-weight:${l.t>=18?700:500}">${l[lang].n}</b></span></td><td>${GR[l.g][lang]}</td>${l.s.map(v=>`<td class="n ${v===5?'hi':v<=2?'lo':''}">${v}</td>`).join('')}<td class="n"><b>${l.t}</b></td><td>${verd(l)}</td></tr>`).join('')}</tbody>`;
+}
+function texts(){
+  document.documentElement.lang=lang;
+  document.title=lang==='ja'?'ロゴ比較':'Logo comparison';
+  for(const el of document.querySelectorAll('[data-k]')){const v=TX[lang][el.dataset.k];if(typeof v==='string')el.textContent=v}
+  for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===lang);
+  for(const b of document.querySelectorAll('[data-bg]'))b.setAttribute('aria-pressed',b.dataset.bg===bg);
+  for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===sort);
+  $('compare').classList.toggle('dark',bg==='d');
+  $('all').classList.toggle('dark',bg==='d');
+}
+function all(){texts();tray();chips();cards();matrix();save()}
+let tt;
+function toast(m){const el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1800)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.l){lang=d.l;all()}
+  else if(d.bg){bg=d.bg;all()}
+  else if(d.s){sort=d.s;texts();cards()}
+  else if(d.f){flt=d.f;chips();cards()}
+  else if(d.pick){const n=+d.pick;sel=sel.includes(n)?sel.filter(x=>x!==n):sel.length<3?[...sel,n]:sel;all()}
+  else if(d.rm){sel=sel.filter(x=>x!==+d.rm);all()}
+  else if(d.copy){const l=by(+d.copy);try{navigator.clipboard.writeText(svgText(l)).then(()=>toast(TX[lang].copied),()=>toast(TX[lang].nocopy))}catch(err){toast(TX[lang].nocopy)}}
+  else if(d.set){setF=d.set;chips();cards()}
+  else if(b.id==='reset'){sel=REC.slice();all()}
+  else if(b.id==='ind'){sel=IND.slice();all()}
+});
+all();
+}
+</script>
+</body>
+</html>

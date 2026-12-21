@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白川総合企画 ロゴ案(和の色)</title>
+<meta name="claude:search" content="A logo selection page for a Japanese building company: twenty simple marks drawn in traditional Japanese colours such as indigo, vermilion, evergreen and red ochre, each shown large and at 32 and 16 pixels with its idea. Viewers keep the marks they like, add comments and a direction, and generate the next pass, which replaces only the marks not kept; passes sit side by side by slot. Bilingual Japanese and English; works like a design review board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a design review handed to the client: calm, exact, Japanese first
+   IDEA   a sample book of traditional colours (色見本帳) with marks pinned to it, reviewed in passes
+   PICTURE the twenty marks themselves, large on white tiles, with their colour chips
+   COLOUR 生成 paper ground, 濡羽 ink, 藍 for structure, 常磐 for keep; logos carry the 伝統色
+   TYPE   Zen Kaku Gothic New headings + Noto Sans JP; square tiles, flat, one comparison table */
+:root{color-scheme:light;--bg:#FBFAF5;--card:#FFFFFF;--ink:#28292E;--mut:#5E5F64;--line:#E3E0D8;--ai:#165E83;--kon:#223A70;--keep:#007B43;--shu:#EB6101}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+body.en .j,body:not(.en) .e{display:none}
+h1,h2{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--kon);color:#fff;padding:clamp(24px,4vw,44px) 0 28px}
+header a{color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;font-size:14px}
+#lang{display:flex;border:1px solid rgba(255,255,255,.5)}
+#lang button{all:unset;cursor:pointer;min-height:40px;min-width:56px;text-align:center;font-weight:700;font-size:14px;color:#fff;padding:0 12px}
+#lang button[aria-pressed=true]{background:#fff;color:var(--kon)}
+#lang button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+header h1{font-size:clamp(28px,4vw,42px);font-weight:900;line-height:1.2;letter-spacing:.02em}
+header p{max-width:62em;margin:12px 0 0;color:#E4E9F2}
+.pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:22px}
+.pal{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:10px 12px}
+.pal b{display:block;font-size:14px}
+.pal small{display:block;font-size:12px;color:#C9D2E2;margin-bottom:6px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.2}
+.chip i{width:16px;height:16px;flex:none;border:1px solid rgba(0,0,0,.12)}
+main{padding:24px 0 56px}
+.panel{background:var(--card);border:1px solid var(--line);padding:16px 18px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:end}
+.panel label{display:block;font-weight:700;margin-bottom:6px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:8px 10px;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+.gen{all:unset;cursor:pointer;background:var(--keep);color:#fff;font-weight:700;min-height:48px;padding:0 22px;text-align:center}
+.gen[disabled]{background:#9AA59F;cursor:default}
+.gen:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+#status{grid-column:1/-1;margin:0;font-size:14px;color:var(--mut)}
+.cmp{display:flex;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px;font-size:14px;align-items:center}
+.cmp label{display:flex;gap:8px;align-items:center;font-weight:700}
+.cmp select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cmp .rk{margin-left:auto;color:var(--mut)}
+.tw{overflow-x:auto;padding-bottom:6px}
+table.pt{border-collapse:separate;border-spacing:10px;margin:-10px}
+.pt thead th{text-align:left;font-size:15px;padding:0 4px;vertical-align:bottom}
+.pt thead small{display:block;font-weight:400;color:var(--mut);font-size:13px;max-width:34em}
+.rn{width:44px;font:700 15px/1 "Zen Kaku Gothic New",sans-serif;color:var(--mut);text-align:center;vertical-align:top;padding-top:16px}
+.cell{background:var(--card);border:1px solid var(--line);padding:0;vertical-align:top;width:360px}
+.cell.kept{border:2px solid var(--keep)}
+.cell.rec{border:2px solid var(--ai)}
+.cell.empty{background:transparent;border:1px dashed var(--line)}
+.tile{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative}
+.tile svg.big{width:58%;height:auto;max-height:86%}
+.badge{position:absolute;right:10px;top:10px;background:var(--ai);color:#fff;font-size:12px;font-weight:700;padding:2px 8px}
+.txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.txt b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:18px;line-height:1.35}
+.txt small{color:var(--mut);font-size:13px}
+.txt p{margin:0;font-size:14px;line-height:1.65}
+.from{font-size:12px;font-weight:700;color:var(--keep)}
+.cchips{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.cchips .chip i{width:14px;height:14px}
+.foot2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.sm{display:flex;align-items:center;gap:10px}
+.sm .d{background:var(--ink);padding:4px;display:inline-grid}
+.keep{all:unset;cursor:pointer;min-height:40px;min-width:88px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;padding:0 12px}
+.keep[aria-pressed=true]{background:var(--keep);border-color:var(--keep);color:#fff}
+.keep:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.note-in{font-size:14px;min-height:40px}
+.na{color:var(--mut);font-size:13px}
+.note{max-width:62em;color:var(--mut);font-size:14px;margin-top:28px}
+@media(max-width:600px){.panel{grid-template-columns:minmax(0,1fr)}.gen{width:100%}.cell{width:300px}.cmp .rk{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a href="https://claude.ai/artifact/SnCB6pHiQcQWgv7wU8mFe8"><span class="j">← これまでのロゴ比較(60案)</span><span class="e">← Earlier logo comparison (60 concepts)</span></a>
+      <div id="lang" role="group" aria-label="Language"><button id="bj" aria-pressed="true" lang="ja">日本語</button><button id="be" aria-pressed="false" lang="en">EN</button></div>
+    </div>
+    <h1><span class="j">株式会社白川総合企画 ロゴ案 ― 和の色で</span><span class="e">白川総合企画 logo concepts in traditional Japanese colours</span></h1>
+    <p><span class="j">すべて新しい20案を、日本の伝統色だけで描きました。発想はBRAND.mdの核「住まいの一生を、一社で」「一つの窓口、一つの責任」「建てる、彩る、支える」。気に入った案の「残す」を押し、コメントと方向性を書いて生成すると、残さなかった枠をClaudeが新しい案で埋め、次のパスを作ります。同じ番号の行で各パスを見比べられます。</span><span class="e">Twenty all-new marks, drawn only in traditional Japanese colours, from the BRAND.md core: one company for the whole life of a home, one contact and one responsibility, and 建てる、彩る、支える. Press Keep on the ones you like, add comments and a direction, and generate: Claude fills every slot you didn't keep and makes the next pass. Each row compares the same slot across passes.</span></p>
+    <div class="pals" id="pals"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <label for="dir"><span class="j">次のパスの方向性(Claudeへの指示)</span><span class="e">Direction for the next pass (instructions to Claude)</span></label>
+        <textarea id="dir" rows="3" placeholder="例:藍の案をもっと。家紋のような円形を探りたい。朱は一点だけに。 / e.g. more indigo, explore crest-like circles, vermilion as a single accent"></textarea>
+      </div>
+      <button class="gen" id="gen" type="button"></button>
+      <p id="status" aria-live="polite"></p>
+    </div>
+    <div class="cmp">
+      <label><span class="j">左の列</span><span class="e">Left column</span><select id="selL"></select></label>
+      <label><span class="j">右の列</span><span class="e">Right column</span><select id="selR"></select></label>
+      <span class="rk"><span class="j">青枠=推奨 · 緑枠=残す</span><span class="e">Blue frame = our pick · green frame = kept</span></span>
+    </div>
+  </div>
+  <div class="wrap"><div class="tw" id="grid"></div></div>
+  <div class="wrap note">
+    <p><span class="j">これらはコンセプト段階のスケッチです。方向性が決まり次第、形状の精度調整、ワードマーク「白川総合企画 / SHIRAKAWA SOGO KIKAKU」との組み合わせ、単色・反転版、ファビコン、使用ガイドまでを作成します。伝統色の値は一般的な色名辞典の値で、印刷時はDIC・PANTONEへの置き換えが必要です。採用前に専門家による商標調査をおすすめします。</span><span class="e">These are concept sketches. Once a direction is chosen, the full kit follows: refined geometry, lockups with 白川総合企画 / SHIRAKAWA SOGO KIKAKU, one-colour and reversed versions, favicon and a usage guide. The traditional colour values are the common dictionary values; print needs DIC or PANTONE matches. A professional trademark search is recommended before adoption.</span></p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+{
+  const C = {tetsukon:'#17184B',kon:'#223A70',ai:'#165E83',kame:'#A2D7DD',nureba:'#28292E',shu:'#EB6101',chitose:'#316745',tokiwa:'#007B43',wakatake:'#68BE8D',moegi:'#AACF53',bengara:'#8F2E14',kakishibu:'#9F563A',odo:'#C39143'};
+  const CN = {tetsukon:['鉄紺','Tetsukon'],kon:['紺','Kon'],ai:['藍','Ai'],kame:['瓶覗','Kamenozoki'],nureba:['濡羽','Nureba'],shu:['朱','Shu'],chitose:['千歳緑','Chitose-midori'],tokiwa:['常磐','Tokiwa'],wakatake:['若竹','Wakatake'],moegi:['萌黄','Moegi'],bengara:['弁柄','Bengara'],kakishibu:['柿渋','Kakishibu'],odo:['黄土','Ōdo']};
+  const PAL = [
+    ['藍と紺','Indigo','建てる:構造と信頼','Build: structure and trust',['tetsukon','kon','ai','kame']],
+    ['墨と朱','Ink and vermilion','印・墨付け:責任と正確さ','Seal and marking: responsibility, exactness',['nureba','shu']],
+    ['常磐と若竹','Evergreen and bamboo','彩る:庭と育つ住まい','Enrich: gardens, a home that grows',['chitose','tokiwa','wakatake','moegi']],
+    ['弁柄と黄土','Red and yellow ochre','支える:土・木・守り','Support: earth, timber, protection',['bengara','kakishibu','odo']]
+  ];
+  const r = (x,y,w,h,c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C[c]}"/>`;
+  const pg = (pts,c) => `<polygon points="${pts}" fill="${C[c]}"/>`;
+  const L = [
+    ['川ブロック','Kawa block','ネガティブスペース','Negative space','紺の四角い建物に、白い「川」が抜けている。社名と建築を一つの塊に。','A solid kon block with 川 cut out of it: the name and the building as one mass.',['kon'],
+      r(56,56,144,144,'kon')+r(84,96,16,72,'__w')+r(120,88,16,84,'__w')+r(156,76,16,108,'__w')],
+    ['三彩の階','Three-colour steps','構成','Construction','弁柄・常磐・藍の3段。支える土台に、彩り、建てる。タグラインが階段になる。','Bengara, tokiwa and ai as three steps: support at the base, then enrich, then build.',['bengara','tokiwa','ai'],
+      r(40,152,64,64,'bengara')+r(96,96,64,64,'tokiwa')+r(152,40,64,64,'ai')],
+    ['朱印「白」','Vermilion seal 白','エンブレム','Emblem','朱の角印に幾何学の「白」。名前を押して責任を持つ、日本の約束のかたち。','A square vermilion seal with a geometric 白: the Japanese way of putting your name to a promise.',['shu'],
+      r(48,48,160,160,'shu')+pg('124,60 142,60 130,88 112,88','__w')+`<path d="M84 92 H172 V196 H84Z M100 108 V136 H156 V108Z M100 152 V180 H156 V152Z" fill="#fff" fill-rule="evenodd"/>`],
+    ['曲尺','Sashigane','シンボル','Symbol','大工の曲尺(さしがね)と朱の墨付け。すべての仕事は正確な一点から始まる。','A carpenter\'s square and a vermilion mark: every job starts from one exact point.',['nureba','shu'],
+      `<path d="M64 40 H96 V184 H204 V216 H64Z" fill="${C.nureba}"/>`+r(80,60,16,6,'__w')+r(80,92,16,6,'__w')+r(80,124,16,6,'__w')+r(80,156,16,6,'__w')+r(160,140,28,28,'shu')],
+    ['丸に三本柱','Crest of three pillars','家紋','Crest','家紋のかたちに三本の柱。代々受け継がれる家と、長く続く関係。','A family-crest circle holding three pillars: homes passed down, relationships that last.',['ai'],
+      `<circle cx="128" cy="128" r="88" fill="none" stroke="${C.ai}" stroke-width="16"/>`+r(90,88,18,80,'ai')+r(119,76,18,104,'ai')+r(148,88,18,80,'ai')],
+    ['麻の葉','Asanoha','文様','Pattern','子の健やかな成長を願う麻の葉文様。住まいとそこに暮らす家族を守り、育てる。','The asanoha pattern, worn for healthy growth: protecting and growing the home and the family in it.',['tokiwa'],
+      ['103,84.7 128,32 153,84.7','153,84.7 211.1,80 178,128','178,128 211.1,176 153,171.3','153,171.3 128,224 103,171.3','103,171.3 44.9,176 78,128','78,128 44.9,80 103,84.7'].map(p=>`<polygon points="128,128 ${p}" fill="${C.tokiwa}" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>`).join('')],
+    ['青海波の川','Seigaiha river','文様','Pattern','青海波の扇が「白川」の流れに。穏やかな波が末永い平安を表す。','A seigaiha fan as the white river: calm waves wishing lasting peace.',['ai','kame'],
+      [92,66,40].map(q=>`<path d="M${128-q} 172 A${q} ${q} 0 0 1 ${128+q} 172" fill="none" stroke="${C.ai}" stroke-width="14"/>`).join('')+`<path d="M114 172 A14 14 0 0 1 142 172Z" fill="${C.ai}"/>`+r(32,186,192,14,'kame')],
+    ['市松の家','Ichimatsu house','シンボル','Symbol','途切れず続く市松模様で家を組む。積み重ねる仕事と、続いていく暮らし。','A home built from the endless ichimatsu check: work that adds up, life that carries on.',['kon','kame'],
+      pg('128,48 204,112 52,112','kon')+r(80,124,48,48,'kon')+r(128,124,48,48,'kame')+r(80,172,48,48,'kame')+r(128,172,48,48,'kon')],
+    ['土蔵','Dozō storehouse','シンボル','Symbol','大切なものを火や災いから守ってきた白壁の土蔵。住まいと暮らしを「支える」守りの印。','The white-walled storehouse that kept valuables safe from fire: the 支える promise to protect the home.',['bengara','odo'],
+      pg('48,96 128,44 208,96','bengara')+r(60,96,136,12,'bengara')+`<rect x="77" y="113" width="102" height="94" fill="none" stroke="${C.bengara}" stroke-width="10"/>`+r(112,150,32,52,'odo')+r(146,124,18,18,'bengara')],
+    ['枡','Masu','シンボル','Symbol','正確に量る木の枡。「ます」は「増す」に通じ、確かな仕事と繁栄を表す。','A wooden measuring box: masu sounds like 増す, to increase. Exact measure and prosperity.',['kakishibu','odo'],
+      `<path d="M52 52 H204 V204 H52Z M76 76 V180 H180 V76Z" fill="${C.kakishibu}" fill-rule="evenodd"/>`+r(100,100,56,56,'odo')],
+    ['日に川','白 with a river','漢字','Kanji','「白」の中の横画が川の流れに。白と川で、白川。','The middle stroke of 白 becomes a river: 白 and 川 in one character.',['ai'],
+      pg('124,40 144,40 130,72 110,72','ai')+`<path d="M64 80 H192 V216 H64Z M84 100 V196 H172 V100Z" fill="${C.ai}" fill-rule="evenodd"/><path d="M84 148 C106 132 128 164 150 148 S166 138 172 140" fill="none" stroke="${C.ai}" stroke-width="16"/>`],
+    ['礎','Foundation stones','構成','Construction','墨の礎石の上に朱の住まい。見えない土台に責任を持つ会社。','A vermilion home on ink foundation stones: a company responsible for what you can\'t see.',['nureba','shu'],
+      r(44,168,168,36,'nureba')+r(76,124,104,36,'nureba')+r(104,80,48,36,'shu')],
+    ['木組み','Kigumi joint','構成','Construction','二つの木が釘を使わず組み合う継手。別々の仕事が、一社で一つになる。','Two timbers locked without nails: separate trades joined into one company.',['kakishibu','odo'],
+      `<path d="M56 56 H156 V96 H96 V200 H56Z" fill="${C.kakishibu}"/><path d="M200 200 H100 V160 H160 V56 H200Z" fill="${C.odo}"/>`],
+    ['藍の暖簾','Indigo noren','シンボル','Symbol','藍染の暖簾。くぐれば一つの窓口。三枚の布の隙間は「川」にもなる。','An indigo shop curtain: step through and you reach one contact. The gaps between panels read as 川.',['nureba','ai'],
+      r(40,48,176,12,'nureba')+r(48,68,48,132,'ai')+r(104,68,48,132,'ai')+r(160,68,48,132,'ai')+`<circle cx="128" cy="116" r="14" fill="#fff"/>`],
+    ['障子の灯','Shoji light','シンボル','Symbol','障子の真ん中に一つだけ灯る朱。いつでも同じ窓口が、中にいる。','One vermilion pane lit in the centre of a shoji: the same contact is always in.',['nureba','shu'],
+      `<rect x="56" y="56" width="144" height="144" fill="none" stroke="${C.nureba}" stroke-width="12"/><path d="M104 56 V200 M152 56 V200 M56 104 H200 M56 152 H200" stroke="${C.nureba}" stroke-width="8"/>`+r(108,108,40,40,'shu')],
+    ['一つ屋根','Under one roof','構成','Construction','濡羽の屋根の下に朱の「一」。一つ屋根の下に、一社・一つの責任。','A vermilion 一 under an ink roof: one company, one responsibility, under one roof.',['nureba','shu'],
+      `<path d="M40 136 L128 64 L216 136" fill="none" stroke="${C.nureba}" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>`+r(72,164,112,28,'shu')],
+    ['縁','En (bond)','抽象','Abstract','常磐の円が住まいを囲む「ご縁」。引き渡しの後も続く関係。','An evergreen ring around the home: en, the bond that continues after handover.',['tokiwa','chitose'],
+      `<circle cx="128" cy="128" r="84" fill="none" stroke="${C.tokiwa}" stroke-width="16"/>`+r(96,96,64,64,'chitose')],
+    ['地縄','Jinawa','シンボル','Symbol','着工前に土地へ張る地縄と四隅の杭。まず土地を知り、正確に始める。','The ground rope and corner stakes set before building: know the land first, start exactly.',['ai','bengara'],
+      `<rect x="60" y="60" width="136" height="136" fill="none" stroke="${C.ai}" stroke-width="6"/>`+r(50,50,20,20,'bengara')+r(186,50,20,20,'bengara')+r(50,186,20,20,'bengara')+r(186,186,20,20,'bengara')],
+    ['芽吹き','Mebuki','シンボル','Symbol','建てた土台から芽吹く若葉。建てる、そして彩る。住まいは育っていく。','Leaves sprouting from the foundation: build, then enrich. A home keeps growing.',['chitose','tokiwa','moegi'],
+      r(56,176,144,24,'chitose')+`<path d="M128 176 C128 120 168 96 200 96 C200 140 168 168 128 176Z" fill="${C.tokiwa}"/><path d="M128 176 C120 140 96 124 68 124 C72 156 96 172 128 176Z" fill="${C.moegi}"/>`],
+    ['大黒柱','Daikokubashira','構成','Construction','家を支える大黒柱と梁、弁柄の礎石。一家の柱のように頼られる会社。','The main pillar and beam of a Japanese house on a bengara base: the company a family leans on.',['kon','bengara'],
+      r(52,56,152,28,'kon')+r(112,84,32,116,'kon')+r(88,200,80,16,'bengara')]
+  ].map(x => ({ja:x[0],en:x[1],tj:x[2],te:x[3],rj:x[4],re:x[5],cols:x[6],svg:x[7].replace(/fill="undefined"/g,'fill="#fff"')}));
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const t = (j, e) => `<span class="j">${j}</span><span class="e">${e}</span>`;
+  const tt = (j, e) => t(esc(j), esc(e));
+  const two = n => String(n).padStart(2, '0');
+  const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const chip = k => `<span class="chip"><i style="background:${C[k]}"></i>${t(CN[k][0], CN[k][1])}</span>`;
+  document.getElementById('pals').innerHTML = PAL.map(p => `<div class="pal"><b>${t(p[0], p[1])}</b><small>${t(p[2], p[3])}</small><div class="chips">${p[4].map(chip).join('')}</div></div>`).join('');
+
+  const TRUST = new Set(L.map(x => x.svg));
+  const P1 = {id: 'p1', n: 1, created: '2026-12-14', direction: '', items: L.map((x, i) => ({id: 'p1-' + two(i + 1), ...x, rec: [0, 12, 15].includes(i)}))};
+  let passes = [P1], picks = {}, db = null, sample = null, busy = false;
+  const grid = document.getElementById('grid'), gen = document.getElementById('gen'), status = document.getElementById('status'), dir = document.getElementById('dir');
+  const say = (j, e) => { status.innerHTML = t(esc(j), esc(e)); };
+  const key = (p, it) => `${p.id}_${it.id}`;
+  const latest = () => passes.at(-1);
+
+  const svgCfg = {USE_PROFILES: {svg: true}, FORBID_TAGS: ['style', 'image', 'a', 'foreignObject', 'use', 'script', 'animate', 'set', 'text'], FORBID_ATTR: ['style', 'href', 'xlink:href', 'class', 'id']};
+  const wrap = inner => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">${inner}</svg>`;
+  const art = (it, size) => {
+    let s = TRUST.has(it.svg) ? wrap(it.svg) : (window.DOMPurify ? DOMPurify.sanitize(wrap(it.svg || ''), svgCfg) : '');
+    if (!s || !s.includes('<svg')) return size ? '' : `<span class="na">${t('プレビューを表示できません', 'Preview unavailable')}</span>`;
+    return size ? s.replace('<svg', `<svg width="${size}" height="${size}" aria-hidden="true"`) : s.replace('<svg', `<svg class="big" role="img" aria-label="${esc(it.en)}"`);
+  };
+  const cchips = it => Array.isArray(it.cols) && it.cols.length ? `<div class="cchips">${it.cols.filter(k => C[k]).map(chip).join('')}</div>` : '';
+
+  const card = (p, it) => {
+    if (!it || it.empty) return `<td class="cell empty"></td>`;
+    const k = key(p, it), pk = picks[k] || {}, kept = !!pk.keep, live = p === latest();
+    return `<td class="cell${kept ? ' kept' : ''}${it.rec && !kept ? ' rec' : ''}" data-k="${esc(k)}"><div class="tile">${art(it)}${it.rec ? `<span class="badge">${t('推奨', 'Pick')}</span>` : ''}</div><div class="txt">${it.origin ? `<div class="from">${t('継続:' + esc(it.origin), 'Kept from ' + esc(it.origin))}</div>` : ''}<b>${tt(it.ja, it.en)}</b><small>${tt(it.tj, it.te)}</small><p>${tt(it.rj, it.re)}</p>${cchips(it)}<div class="foot2"><span class="sm">${art(it, 32)}${art(it, 16)}<span class="d">${art(it, 24)}</span></span>${live ? `<button type="button" class="keep" aria-pressed="${kept}">${kept ? t('✓ 残す', '✓ Keep') : t('残す', 'Keep')}</button>` : ''}</div>${live ? `<textarea class="note-in" rows="1" aria-label="コメント / Comment" placeholder="コメント(任意) / Comment (optional)">${esc(pk.note || '')}</textarea>` : (pk.note ? `<small>${t('コメント:', 'Comment: ')}${esc(pk.note)}</small>` : '')}</div></td>`;
+  };
+
+  const renderControls = () => {
+    const p = latest(), kept = p.items.filter(it => !it.empty && picks[key(p, it)]?.keep).length, need = p.items.length - kept;
+    gen.innerHTML = t(`パス ${p.n + 1} を生成(新規 ${need} 案)`, `Generate Pass ${p.n + 1} (${need} new)`);
+    gen.disabled = busy || !sample || need === 0;
+    if (busy) return;
+    if (!sample) say('この表示ではClaudeに依頼できません。残す案とコメントは保存されるので、チャットでClaudeに「次のパスを作って」と依頼してください。', "This view can't ask Claude. Your keeps and comments are saved: ask Claude in chat to make the next pass.");
+    else if (need === 0) say('20案すべてを残しています。入れ替える案の「残す」を外してください。', 'All 20 are kept. Unkeep the ones you want replaced.');
+    else say(`残す ${kept} 案 · 新規 ${need} 案を生成します。`, `Keeping ${kept} · ${need} new concepts will be generated.`);
+  };
+  const selL = document.getElementById('selL'), selR = document.getElementById('selR');
+  let left = null, right = null, follow = true;
+  const byId = id => passes.find(p => p.id === id);
+  const render = () => {
+    if (follow || !byId(right)) { right = latest().id; left = (passes.at(-2) || latest()).id; }
+    if (!byId(left)) left = passes[0].id;
+    const opts = passes.map(p => `<option value="${esc(p.id)}">パス ${p.n} · Pass ${p.n}${p === latest() ? ' ★' : ''}</option>`).join('');
+    selL.innerHTML = opts; selR.innerHTML = opts; selL.value = left; selR.value = right;
+    const cols = left === right ? [byId(left)] : [byId(left), byId(right)];
+    const rows = Math.max(...cols.map(p => p.items.length));
+    let h = `<table class="pt"><thead><tr><th class="rn">No.</th>${cols.map(p => `<th>${t('パス ' + p.n, 'Pass ' + p.n)}${p.direction ? `<small>${t('方向性:', 'Direction: ')}${esc(p.direction)}</small>` : ''}</th>`).join('')}</tr></thead><tbody>`;
+    for (let i = 0; i < rows; i++) h += `<tr><th class="rn" scope="row">${two(i + 1)}</th>${cols.map(p => card(p, p.items[i])).join('')}</tr>`;
+    grid.innerHTML = h + '</tbody></table>';
+    renderControls();
+  };
+  const patchPicks = () => {
+    for (const el of grid.querySelectorAll('[data-k]')) {
+      const pk = picks[el.dataset.k] || {}, kept = !!pk.keep, b = el.querySelector('.keep'), ta = el.querySelector('.note-in');
+      el.classList.toggle('kept', kept);
+      if (b) { b.setAttribute('aria-pressed', kept); b.innerHTML = kept ? t('✓ 残す', '✓ Keep') : t('残す', 'Keep'); }
+      if (ta && document.activeElement !== ta && ta.value !== (pk.note || '')) ta.value = pk.note || '';
+    }
+    renderControls();
+  };
+
+  const queue = {};
+  const save = k => {
+    const v = {...(picks[k] || {}), at: stamp()};
+    if (!db) { try { localStorage.setItem('skj-picks', JSON.stringify(picks)); } catch (e) {} return; }
+    queue[k] = (queue[k] || Promise.resolve()).then(() => db.doc('picks/' + k).set(v)).catch(() => say('保存できませんでした。もう一度お試しください。', "Couldn't save. Please try again."));
+  };
+  const timers = {};
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.keep'); if (!b) return;
+    const k = b.closest('[data-k]').dataset.k;
+    picks[k] = {...(picks[k] || {}), keep: !picks[k]?.keep};
+    patchPicks(); save(k);
+  });
+  grid.addEventListener('input', e => {
+    if (!e.target.classList.contains('note-in')) return;
+    const k = e.target.closest('[data-k]').dataset.k;
+    picks[k] = {...(picks[k] || {}), note: e.target.value.slice(0, 500)};
+    clearTimeout(timers[k]); timers[k] = setTimeout(() => save(k), 700);
+  });
+  const pick = () => { left = selL.value; right = selR.value; follow = right === latest().id && left === (passes.at(-2) || latest()).id; render(); };
+  selL.addEventListener('change', pick);
+  selR.addEventListener('change', pick);
+  try { dir.value = localStorage.getItem('skj-dir') || ''; } catch (e) {}
+  dir.addEventListener('input', () => { try { localStorage.setItem('skj-dir', dir.value); } catch (e) {} });
+
+  const palText = PAL.map(p => `${p[1]} (${p[0]}, ${p[3]}): ${p[4].map(k => `${CN[k][1]} ${CN[k][0]} ${C[k]}`).join(', ')}`).join('\n');
+  const brief = `You are a senior Japanese identity designer creating logo concepts for 株式会社白川総合企画 (Shirakawa Sogo Kikaku), a small company in Azabudai, Tokyo. Core business: building and civil construction (design, build, supervision), with four home-related businesses around it: survey and geotechnical investigation, landscape and exterior work, building materials and home products, and an insurance agency. Brand (from BRAND.md): "One company for the whole life of a home" (住まいの一生を、一社で); "one contact, one responsibility" (一つの窓口、一つの責任); tagline 建てる、彩る、支える (build, enrich, support); personality steady, exact, plain-spoken, accountable, warm; visual territory: a careful builder's site-office table, drawing sets, posted credentials. 白川 means "white river". Avoid: house-maker clichés, hands holding a house, umbrellas, keys, generic leaves, swooshes, globes, gears.
+Use ONLY traditional Japanese colours (伝統色), 1 to 3 per mark, plus white #ffffff:
+${palText}`;
+  const line = (p, it) => { const pk = picks[key(p, it)] || {}; return `- ${it.en} (${it.ja}): ${it.re}${pk.note ? ` | client comment: ${pk.note}` : ''}`; };
+
+  const run = async () => {
+    const p = latest(), isKept = it => !it.empty && picks[key(p, it)]?.keep, keepIt = p.items.filter(isKept), drop = p.items.filter(it => !it.empty && !isKept(it)), need = p.items.length - keepIt.length;
+    if (!sample || !need || busy) return;
+    const direction = dir.value.trim().slice(0, 1000);
+    const older = passes.slice(0, -1).flatMap(q => q.items.filter(it => !it.empty).map(it => it.en));
+    const prompt = `${brief}
+
+Pass ${p.n} concepts the client is KEEPING (learn from what they liked, do not repeat them):
+${keepIt.map(it => line(p, it)).join('\n') || '- none'}
+
+Pass ${p.n} concepts the client did NOT keep (avoid these ideas; respect any comments):
+${drop.map(it => line(p, it)).join('\n') || '- none'}
+${older.length ? `\nEarlier passes also showed: ${[...new Set(older)].join(', ')}. Do not repeat them.\n` : ''}
+Client direction for the next pass: ${direction ? `"${direction}"` : 'none given; keep exploring fresh, distinct directions.'}
+
+Design exactly ${need} NEW logo concepts, distinct from each other and from everything above. Each: simple yet impactful, one clear idea tied to this company, readable at 16 px and in one colour, square-cornered geometry preferred, no text drawn with <text> (build any kanji from shapes).
+SVG rules: inner markup only for viewBox "0 0 256 256" (no <svg> wrapper), only g, path, rect, circle, ellipse, line, polyline, polygon, with attributes such as d, x, y, width, height, rx, cx, cy, r, points, fill, stroke, stroke-width, stroke-linecap, stroke-linejoin, transform, fill-rule, opacity. Mark inside 28 to 228, optically centred, exact geometry, under 1500 characters. Use only the colour values listed above or #ffffff.
+"colours" lists the colour keys you used, from: ${Object.keys(C).join(', ')}.
+Reply with JSON only, no prose: {"concepts":[{"ja":"短い名前","en":"Short name","typeJa":"シンボル","typeEn":"Symbol","reasonJa":"会社の考えに結びつく一行の理由","reasonEn":"One-line reason tied to the company","colours":["ai"],"svg":"<rect x=\\"56\\" y=\\"56\\" width=\\"144\\" height=\\"144\\" fill=\\"#165E83\\"/>"}]}`;
+    busy = true; renderControls();
+    say(`Claudeが新しい ${need} 案をデザインしています…`, `Claude is designing ${need} new concepts…`);
+    try {
+      const res = await sample(prompt, {modelTier: 'complex', cache: false, onText: ({text}) => say(`Claudeがデザイン中… ${text.length.toLocaleString()} 文字受信`, `Claude is designing… ${text.length.toLocaleString()} characters received`)});
+      const raw = res.text || '', a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+      const got = (JSON.parse(raw.slice(a, b + 1)).concepts || []).filter(c => c && typeof c.svg === 'string' && c.svg.length < 6000).slice(0, need);
+      if (!got.length) throw {message: 'no concepts'};
+      const n = p.n + 1, id = 'p' + n, s = v => String(v ?? '').slice(0, 200);
+      let gi = 0;
+      const items = p.items.map((it, i) => {
+        const slot = `${id}-${two(i + 1)}`;
+        if (isKept(it)) return {...it, id: slot, rec: false, origin: it.origin || `Pass ${p.n} #${two(i + 1)}`};
+        const c = got[gi++];
+        return c ? {id: slot, ja: s(c.ja), en: s(c.en), tj: s(c.typeJa), te: s(c.typeEn), rj: s(c.reasonJa), re: s(c.reasonEn), cols: Array.isArray(c.colours) ? c.colours.map(String).filter(k => C[k]).slice(0, 4) : [], svg: c.svg} : {id: slot, empty: true};
+      });
+      const doc = {id, n, created: stamp(), direction, items};
+      if (db) await db.doc('passes/' + id).set(doc);
+      if (!passes.some(q => q.id === id)) passes.push(doc);
+      for (const it of items) if (it.origin) { const ok = `${p.id}_${p.items[items.indexOf(it)].id}`; picks[`${id}_${it.id}`] = {keep: true, note: picks[ok]?.note || ''}; save(`${id}_${it.id}`); }
+      follow = true; dir.value = ''; try { localStorage.removeItem('skj-dir'); } catch (e) {}
+      busy = false; render();
+      say(`パス ${n} を作成しました(新規 ${got.length} 案${got.length < need ? `、${need - got.length} 案は不足` : ''})。`, `Pass ${n} is ready (${got.length} new${got.length < need ? `, ${need - got.length} short` : ''}).`);
+    } catch (e) {
+      busy = false;
+      if (e && e.code === 'not_granted') { sample = null; renderControls(); }
+      else if (e && e.code === 'rate_limited') { renderControls(); say('混み合っています。少し待ってからもう一度お試しください。', 'Claude is busy. Wait a moment and try again.'); }
+      else { renderControls(); say('生成に失敗しました。もう一度お試しください。', 'Generation failed. Please try again.'); }
+    }
+  };
+  gen.addEventListener('click', run);
+
+  render();
+  const local = () => { try { picks = JSON.parse(localStorage.getItem('skj-picks') || '{}') || {}; } catch (e) {} patchPicks(); };
+  local();
+  const boot = () => {
+    if (!window.claude?.use) return;
+    claude.use('sample').then(s => { sample = s; renderControls(); });
+    claude.use('db').then(d => {
+      db = d;
+      if (!db) return;
+      db.collection('passes').onSnapshot(snap => {
+        const more = snap.docs.map(x => x.data()).filter(x => x && Array.isArray(x.items) && x.n > 1).sort((x, y) => x.n - y.n);
+        passes = [P1, ...more];
+        if (!grid.contains(document.activeElement)) render(); else renderControls();
+      }, () => {});
+      db.collection('picks').onSnapshot(snap => {
+        const next = {};
+        for (const x of snap.docs) next[x.id] = {...x.data()};
+        for (const k in timers) if (picks[k] && document.activeElement?.closest?.('[data-k]')?.dataset.k === k) next[k] = {...(next[k] || {}), note: picks[k].note};
+        picks = next; patchPicks();
+      }, () => {});
+    });
+  };
+  if (window.claude?.use) boot(); else window.addEventListener('load', boot, {once: true});
+
+  const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const bj = document.getElementById('bj'), be = document.getElementById('be');
+  const setLang = l => {
+    document.body.classList.toggle('en', l === 'en');
+    document.documentElement.lang = l;
+    bj.setAttribute('aria-pressed', l === 'ja');
+    be.setAttribute('aria-pressed', l === 'en');
+    document.title = l === 'en' ? 'Shirakawa logo concepts, Japanese colours' : '白川総合企画 ロゴ案(和の色)';
+    store.set('skj-lang', l);
+  };
+  bj.addEventListener('click', () => setLang('ja'));
+  be.addEventListener('click', () => setLang('en'));
+  setLang(store.get('skj-lang') === 'en' ? 'en' : 'ja');
+}
+</script>
+</body>
+</html>

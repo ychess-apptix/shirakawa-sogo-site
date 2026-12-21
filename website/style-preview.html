@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白川総合企画 style preview</title>
+<meta name="claude:search" content="A style preview of a Japanese construction company's corporate website, built from its DESIGN.md. It shows a mock home page with a line-drawn house elevation, service cards, a service-page excerpt whose accent colour can be switched, a contact form and the colour and type reference. Clean white pages, structural blue, drawing-set line art; a website mock-up and design system specimen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, exact, polite Japanese; evidence beside every claim (DESIGN.md)
+   IDEA   the drawing set handed over at a first meeting: clean sheets, title blocks, credentials printed
+   PICTURE a line-drawn elevation of one home on its land: soil core, structure, garden, the five verbs marked on it
+   COLOUR white sheet, ink, structural blue; green and earth only on their own service pages
+   TYPE   Zen Kaku Gothic New headings + Noto Sans JP text; 1200px container, square corners, flat */
+:root{color-scheme:light;--p:#1F4E8C;--g:#2F7A55;--e:#A35F32;--ink:#16202B;--mut:#56616D;--neu:#F4F6F8;--sf:#FFFFFF;--line:#D5DCE3;--pc:#E8EFF8;--err:#B42318;--verb:var(--p);--verbt:#E8EFF8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sf);color:var(--ink);font:16px/1.85 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:0;letter-spacing:.02em;text-wrap:balance}
+a{color:var(--p)}
+.wrap{max-width:75rem;margin:0 auto;padding:0 20px}
+.band{padding:clamp(56px,7vw,96px) 0}
+.alt{background:var(--neu)}
+.note{background:var(--ink);color:#fff;font-size:13px;line-height:1.6;padding:8px 0}
+.note .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.note a{color:#fff}
+/* header */
+header.site{border-bottom:1px solid var(--line);background:var(--sf)}
+header.site .wrap{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;min-height:76px;padding-block:10px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark .slot{width:40px;height:40px;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:10px;line-height:1.2;color:var(--mut);text-align:center}
+.mark b{display:block;font:900 22px/1.1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em}
+.mark small{display:block;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--mut)}
+nav.gn{display:flex;gap:4px 22px;flex-wrap:wrap;flex:1;font-size:15px}
+nav.gn a{color:var(--ink);text-decoration:none;padding:6px 0}
+nav.gn a:hover{color:var(--p)}
+.tel{font-size:13px;line-height:1.3;color:var(--mut)}
+.tel b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:2px;font:700 16px/1.3 "Zen Kaku Gothic New",sans-serif;text-decoration:none;border:1.5px solid var(--p);background:var(--p);color:#fff;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.sec{background:var(--sf);color:var(--p)}
+.btn.sec:hover{background:var(--pc);color:var(--p);border-color:var(--p)}
+.btn.inv{background:#fff;color:var(--p);border-color:#fff}
+.btn.inv:hover{background:var(--pc)}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.cta :focus-visible{outline-color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-block:clamp(40px,6vw,80px)}
+.lab{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);line-height:1.4;margin-bottom:6px}
+.hero h1{font-size:clamp(34px,4.6vw,44px);font-weight:900;line-height:1.3}
+.hero h1 span{display:block}
+.lede{font-size:18px;line-height:1.9;max-width:40rem;margin:20px 0 28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.sheet{border:1.5px solid var(--ink);background:var(--sf);position:relative;aspect-ratio:16/11}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%}
+/* section heads */
+.sh{margin-bottom:32px;max-width:40rem}
+.sh h2{font-size:clamp(24px,3vw,32px);line-height:1.4}
+.sh p{margin:12px 0 0}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px}
+.card{background:var(--sf);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--p)}
+.tag{align-self:flex-start;color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;line-height:1;padding:6px 8px}
+.card h3{font-size:20px;line-height:1.5}
+.card p{margin:0;font-size:15px;line-height:1.8;color:var(--mut)}
+/* service excerpt */
+.verbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px;font-size:14px;color:var(--mut)}
+.verbs button{font:700 14px/1 "Noto Sans JP",sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:2px;cursor:pointer}
+.verbs button[aria-pressed=true]{border-color:var(--verb);color:var(--verb);background:var(--verbt)}
+.policy{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px;max-width:40rem}
+.policy .pl{font:700 28px/1.3 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em}
+.policy .pl i{font-style:normal;color:var(--verb);padding:0 .3em}
+.policy p{margin:10px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px;margin-top:56px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.case{border:1px solid var(--line);background:var(--sf)}
+.ph{position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--neu) 0 10px,#fff 10px 20px);display:grid;place-items:center;color:var(--mut);font-size:13px}
+.ph .ill{position:absolute;top:0;left:0;background:var(--neu);color:var(--mut);font-size:13px;line-height:1.6;padding:4px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case .bd{padding:20px 24px 24px}
+.case .no{font-size:24px;font-weight:700;line-height:1.2;color:var(--verb);font-variant-numeric:tabular-nums}
+.case h3{font-size:18px;line-height:1.5;margin:6px 0 10px}
+.case dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;font-size:13px;line-height:1.6}
+.case dt{color:var(--mut)}.case dd{margin:0}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.flow li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.flow .n{width:48px;height:48px;border-radius:50%;background:var(--verbt);color:var(--verb);display:grid;place-items:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.flow b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:17px;line-height:1.5}
+.flow span{font-size:15px;line-height:1.7;color:var(--mut)}
+.faq{border-top:1px solid var(--line)}
+.faq button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:16px;width:100%;padding:16px 0;cursor:pointer;font:700 18px/1.5 "Zen Kaku Gothic New",sans-serif;min-height:44px}
+.faq button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.faq button i{font-style:normal;color:var(--verb);font-size:22px;line-height:1;flex:none}
+.faq .a{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.faq .a p{margin:0}
+.faq .a small{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
+.faq .item{border-bottom:1px solid var(--line)}
+.faq .item .a{border:0}
+/* credentials + cta */
+.cred{background:var(--neu);padding:24px;font-size:13px;line-height:1.7;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 32px;margin-bottom:0}
+.cred div{border-top:1px solid var(--line);padding-top:8px}
+.cred dt{color:var(--mut)}.cred dd{margin:0;font-weight:700}
+.cred .tbd{color:var(--mut);font-weight:400}
+.cta{background:var(--p);color:#fff;padding:64px 0}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:center}
+.cta h2{font-size:clamp(24px,3vw,32px);line-height:1.4}
+.cta p{margin:8px 0 0}
+.cta .num{font:700 clamp(26px,3.4vw,34px)/1.2 "Noto Sans JP",sans-serif;white-space:nowrap;user-select:all}
+.cta .hrs{font-size:13px;opacity:.9}
+/* form */
+form{max-width:40rem;display:grid;gap:22px}
+.f label{display:block;font-weight:700;margin-bottom:6px}
+.f label em{font-style:normal;font-size:13px;color:var(--err);margin-left:8px}
+.f input,.f select,.f textarea{width:100%;font:16px/1.6 "Noto Sans JP",sans-serif;padding:12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+.f textarea{min-height:120px;resize:vertical}
+.f [aria-invalid=true]{border-color:var(--err)}
+.f .help{font-size:13px;color:var(--mut);margin-top:4px}
+.f .er{font-size:13px;color:var(--err);margin-top:4px}
+.ok{background:var(--pc);color:var(--p);padding:14px 16px;font-size:15px}
+/* footer */
+footer{background:var(--ink);color:#fff;padding:48px 0;font-size:13px;line-height:1.8}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer b{font:900 20px/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em}
+footer ul{list-style:none;margin:0;padding:0}
+footer a{color:#fff}
+/* reference */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.sw div{border:1px solid var(--line);background:#fff}
+.sw i{display:block;height:72px}
+.sw p{margin:0;padding:10px 12px;font-size:13px;line-height:1.6}
+.sw p b{display:block;font-size:15px}
+.ty{border-top:1px solid var(--line)}
+.ty div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ty small{font-size:13px;color:var(--mut);line-height:1.5}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.cta .wrap{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.band{padding:64px 0}nav.gn{order:3;flex-basis:100%;gap:2px 16px;font-size:14px}.ty div{grid-template-columns:minmax(0,1fr);gap:4px}.hdr-btn{display:none}}
+@media(prefers-reduced-motion:no-preference){.hero .sheet{animation:fade .6s ease-out both}@keyframes fade{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="note"><div class="wrap"><span>Style preview of <b>website/DESIGN.md</b>. Palette and typefaces are proposed, not yet approved by the client.</span><span>Sample content · no logo approved yet</span></div></div>
+
+<header class="site"><div class="wrap">
+  <a class="mark" href="#top" aria-label="白川総合企画 ホーム"><span class="slot" aria-hidden="true">mark<br>TBD</span><span><b>白川総合企画</b><small>SHIRAKAWA SOGO KIKAKU</small></span></a>
+  <nav class="gn" aria-label="グローバルナビ"><a href="#svc">サービス</a><a href="#detail">施工事例</a><a href="#cred">企業概要</a><a href="#contact">採用情報</a></nav>
+  <div class="tel">お電話でのご相談<b>00-0000-0000</b>平日 9:00-18:00</div>
+  <a class="btn hdr-btn" href="#contact">お問合せ</a>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <span class="lab">One company for the whole home</span>
+    <h1><span>建てる、</span><span>彩る、</span><span>支える</span></h1>
+    <p class="lede">土地を調べ、建て、庭と外まわりを整え、資材や設備を届け、保険で守る。ふつうは何社にも分かれる仕事を、ひとつの窓口で引き受けます。</p>
+    <div class="acts"><a class="btn" href="#contact">無料で相談する</a><a class="btn sec" href="#svc">サービスを見る</a></div>
+  </div>
+  <div class="sheet" role="img" aria-label="一軒の住まいの立面図。地盤調査、建物、外構、資材、保険の5つの事業が図面上に示されている。">
+    <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" font-family="Noto Sans JP, sans-serif">
+      <defs>
+        <pattern id="soil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#A35F32" stroke-opacity=".35" stroke-width="2"/></pattern>
+      </defs>
+      <!-- sheet frame -->
+      <rect x="14" y="14" width="612" height="412" fill="none" stroke="#D5DCE3"/>
+      <!-- north arrow -->
+      <g transform="translate(58 66)" stroke="#16202B" stroke-width="1.5" fill="none"><circle r="20"/><path d="M0 -17 L8 12 L0 6 L-8 12 Z" fill="#16202B"/></g>
+      <text x="58" y="104" font-size="12" text-anchor="middle" fill="#16202B">N</text>
+      <!-- dimension line -->
+      <g stroke="#56616D" stroke-width="1"><line x1="190" y1="70" x2="430" y2="70"/><line x1="190" y1="62" x2="190" y2="78"/><line x1="430" y1="62" x2="430" y2="78"/></g>
+      <text x="310" y="62" font-size="12" text-anchor="middle" fill="#56616D">9,100</text>
+      <!-- ground + soil -->
+      <rect x="14" y="320" width="612" height="72" fill="url(#soil)"/>
+      <line x1="14" y1="320" x2="626" y2="320" stroke="#16202B" stroke-width="2"/>
+      <text x="600" y="312" font-size="11" text-anchor="end" fill="#56616D">GL±0</text>
+      <!-- soil core (know) -->
+      <rect x="110" y="300" width="14" height="92" fill="#fff" stroke="#A35F32" stroke-width="1.5"/>
+      <g stroke="#A35F32" stroke-width="1"><line x1="110" y1="330" x2="124" y2="330"/><line x1="110" y1="352" x2="124" y2="352"/><line x1="110" y1="374" x2="124" y2="374"/></g>
+      <!-- house (build) -->
+      <g stroke="#1F4E8C" stroke-width="2.5" fill="none" stroke-linejoin="miter">
+        <rect x="190" y="306" width="240" height="14" fill="#E8EFF8"/>
+        <rect x="204" y="190" width="212" height="116" fill="#fff"/>
+        <path d="M180 196 L310 104 L440 196"/>
+        <rect x="228" y="222" width="54" height="44" stroke-width="2"/>
+        <line x1="255" y1="222" x2="255" y2="266" stroke-width="1.5"/>
+        <rect x="336" y="232" width="50" height="74" stroke-width="2"/>
+      </g>
+      <line x1="310" y1="104" x2="310" y2="190" stroke="#1F4E8C" stroke-width="1" stroke-dasharray="4 4"/>
+      <!-- garden (enrich) -->
+      <g stroke="#2F7A55" stroke-width="2.5" fill="#fff"><line x1="520" y1="320" x2="520" y2="262"/><circle cx="520" cy="236" r="34"/><circle cx="500" cy="250" r="20"/></g>
+      <g stroke="#2F7A55" stroke-width="1.5"><line x1="450" y1="320" x2="600" y2="320"/><line x1="458" y1="320" x2="458" y2="298"/><line x1="474" y1="320" x2="474" y2="298"/><line x1="580" y1="320" x2="580" y2="298"/><line x1="596" y1="320" x2="596" y2="298"/><line x1="452" y1="304" x2="482" y2="304"/><line x1="576" y1="304" x2="602" y2="304"/></g>
+      <!-- verb markers -->
+      <g font-size="15" font-weight="700" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif">
+        <line x1="117" y1="300" x2="117" y2="268" stroke="#A35F32"/><circle cx="117" cy="252" r="16" fill="#fff" stroke="#A35F32" stroke-width="1.5"/><text x="117" y="257" fill="#A35F32">知</text>
+        <circle cx="310" cy="152" r="16" fill="#1F4E8C"/><text x="310" y="157" fill="#fff">建</text>
+        <line x1="554" y1="226" x2="574" y2="196" stroke="#2F7A55"/><circle cx="584" cy="182" r="16" fill="#2F7A55"/><text x="584" y="187" fill="#fff">彩</text>
+        <circle cx="361" cy="268" r="14" fill="#fff" stroke="#2F7A55" stroke-width="1.5"/><text x="361" y="273" font-size="13" fill="#2F7A55">選</text>
+        <circle cx="168" cy="186" r="16" fill="#A35F32"/><text x="168" y="191" fill="#fff">支</text>
+        <line x1="178" y1="198" x2="196" y2="226" stroke="#A35F32"/>
+      </g>
+      <!-- title block -->
+      <g font-size="11" fill="#16202B">
+        <rect x="430" y="392" width="196" height="34" fill="#fff" stroke="#16202B"/>
+        <line x1="530" y1="392" x2="530" y2="426" stroke="#16202B"/>
+        <text x="440" y="413">白川総合企画</text><text x="540" y="413" fill="#56616D">立面図 S=1:100</text>
+      </g>
+      <g font-size="11" fill="#56616D"><text x="30" y="413">知 地盤 · 建 建物 · 彩 外構 · 選 設備 · 支 保険</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band alt" id="svc"><div class="wrap">
+  <div class="sh"><span class="lab">Service</span><h2>5つの事業を、ひとつの窓口で</h2><p>3つの色は「建てる・彩る・支える」の3つの動詞に対応し、それぞれの事業ページでだけ使います。</p></div>
+  <div class="svc" id="cards"></div>
+</div></section>
+
+<section class="band" id="detail"><div class="wrap">
+  <div class="verbs" role="group" aria-label="サービスページの色を切り替え"><span>Service page accent:</span><button data-v="b" aria-pressed="true">建てる · 建築・土木</button><button data-v="g" aria-pressed="false">彩る · 造園・外構</button><button data-v="e" aria-pressed="false">支える · 保険代理店</button></div>
+  <span class="lab">Our Policy</span>
+  <div class="policy"><div class="pl" id="pl">Build<i>&lt;</i>Create</div><p id="pp">建てることは手段です。私たちが大切にするのは、地盤から引き渡しの後まで、住まいの一生を考えて形にすることです。</p></div>
+  <span class="lab">Project Work</span><h2 style="font-size:clamp(22px,2.6vw,28px);line-height:1.4;margin-bottom:24px">施工事例</h2>
+  <div class="cases" id="cases"></div>
+  <div class="two">
+    <div><span class="lab">Service Flow</span><h2 style="font-size:24px;line-height:1.4;margin-bottom:16px">ご相談から引き渡しまで</h2><ol class="flow" id="flow"></ol></div>
+    <div><span class="lab">Q&amp;A</span><h2 style="font-size:24px;line-height:1.4;margin-bottom:16px">よくあるご質問</h2><div class="faq" id="faq"></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="cred" style="padding-bottom:48px"><div class="wrap">
+  <div class="sh" style="margin-bottom:20px"><span class="lab">Company</span><h2>許認可・登録</h2></div>
+  <dl class="cred">
+    <div><dt>建設業許可</dt><dd class="tbd">許可番号:確認中</dd></div>
+    <div><dt>建築士事務所登録</dt><dd class="tbd">登録番号:確認中</dd></div>
+    <div><dt>保険代理店</dt><dd class="tbd">取扱保険会社・登録番号:確認中</dd></div>
+    <div><dt>所在地</dt><dd>東京都港区麻布台三丁目5番5号 飯倉ヒルズ608号室</dd></div>
+    <div><dt>代表者</dt><dd>代表取締役 関根 弘貴</dd></div>
+  </dl>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div><h2>建てた会社だから、守り方がわかる。</h2><p>土地のこと、建物のこと、保険のこと。まずはひとつの窓口にご相談ください。</p></div>
+  <div><div class="num">00-0000-0000</div><div class="hrs">平日 9:00-18:00(電話番号は仮)</div><div style="margin-top:14px"><a class="btn inv" href="#contact">フォームで相談する</a></div></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="sh"><span class="lab">Contact</span><h2>お問合せ</h2><p>送信ボタンを押すと、エラー表示のスタイルを確認できます(実際には送信されません)。</p></div>
+  <form id="fm" novalidate>
+    <div class="f"><label for="kind">ご相談の種類<em>必須</em></label><select id="kind"><option>建築・土木</option><option>造園・外構</option><option>測量・地質調査</option><option>建築資材・住宅関連商品</option><option>保険</option></select></div>
+    <div class="f"><label for="nm">お名前<em>必須</em></label><input id="nm" autocomplete="name" aria-describedby="nm-e"><div class="er" id="nm-e" hidden>お名前を入力してください。</div></div>
+    <div class="f"><label for="ml">メールアドレス<em>必須</em></label><input id="ml" type="email" autocomplete="email" aria-describedby="ml-h ml-e"><div class="help" id="ml-h">確認のご連絡に使います。</div><div class="er" id="ml-e" hidden>メールアドレスの形式で入力してください(例:name@example.jp)。</div></div>
+    <div class="f"><label for="msg">ご相談内容</label><textarea id="msg"></textarea></div>
+    <div><button class="btn" type="submit">内容を確認する</button></div>
+    <div class="ok" id="ok" hidden role="status">入力内容に問題はありません。これはプレビューのため、送信はされていません。</div>
+  </form>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="sh"><span class="lab">Reference</span><h2>色と書体</h2><p>白い紙面と構造の青。緑と土色はそれぞれの事業ページだけに使います。数値はDESIGN.mdと同じです。</p></div>
+  <div class="sw" id="sw"></div>
+  <div class="ty" style="margin-top:40px" id="ty"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>白川総合企画</b><p style="margin:10px 0 0">株式会社白川総合企画<br>東京都港区麻布台三丁目5番5号 飯倉ヒルズ608号室<br>TEL 00-0000-0000(仮)</p></div>
+  <div><ul><li><a href="#svc">サービス</a></li><li><a href="#cred">企業概要</a></li><li><a href="#contact">採用情報</a></li><li><a href="#contact">お問合せ</a></li><li><a href="#top">プライバシーポリシー</a></li></ul></div>
+  <div>建設業許可:確認中<br>建築士事務所登録:確認中<br>保険代理店登録:確認中</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C={b:["#1F4E8C","#E8EFF8"],g:["#2F7A55","#E6F1EB"],e:["#A35F32","#F5ECE5"]};
+const svc=[["b","BUILD","建築・土木事業","設計・施工・監理を一貫して。住宅から店舗・事務所まで。"],["b","BUILD","測量・地質調査事業","土地の形と地盤を知ることから。データは基礎設計へ。"],["g","ENRICH","造園・外構事業","庭と外まわりで、住まいを仕上げ、育てていく。"],["g","ENRICH","建築資材・住宅関連商品販売事業","資材から設備・家具まで。工務店さまへの卸も。"],["e","SUPPORT","保険代理店事業","建てた会社だから、火災・地震の備えを具体的に。"]];
+$('cards').innerHTML=svc.map(s=>`<a class="card" href="#detail" data-v="${s[0]}"><span class="tag" style="background:${C[s[0]][0]}">${s[1]}</span><h3>${s[2]}</h3><p>${s[3]}</p></a>`).join('');
+const pages={
+ b:{pl:["Build","Create"],pp:"建てることは手段です。私たちが大切にするのは、地盤から引き渡しの後まで、住まいの一生を考えて形にすることです。",cases:[["木造2階建て住宅の新築","戸建住宅","延床 約110㎡","約6か月"],["店舗の内装改修","店舗","約60㎡","約2か月"],["事務所の耐震補強","事務所","約200㎡","約3か月"]],flow:[["ご相談・現地確認","土地と建物の状態を確かめます。"],["地盤調査・プラン","調査データをもとに基礎と間取りを考えます。"],["お見積り・ご契約","税込/税別と内訳を明記します。"],["施工・引き渡し","工事中も同じ窓口がご連絡します。"]]},
+ g:{pl:["Plant","Grow"],pp:"植えて終わりにはしません。季節ごとの手入れまで含めて、庭と外まわりを住まいと一緒に育てます。",cases:[["戸建住宅の庭とアプローチ","戸建住宅","約45㎡","約1か月"],["店舗前の植栽とサイン","店舗","約20㎡","約2週間"],["駐車場と目隠しフェンス","戸建住宅","約30㎡","約3週間"]],flow:[["ご相談・現地確認","日当たりと土の状態を見ます。"],["プランと植栽計画","手入れのしやすさまで考えます。"],["お見積り・ご契約","税込/税別と内訳を明記します。"],["施工・アフター","季節の手入れもご相談ください。"]]},
+ e:{pl:["Data","Trust"],pp:"保険は数字だけで選ぶものではありません。建てた会社として建物を知っているから、必要な補償を具体的にご説明できます。",cases:[["新築時の火災保険の設計","戸建住宅","補償内容の見直し","約2週間"],["台風被害後の修繕と保険請求","戸建住宅","屋根・外壁","約1か月"],["店舗の保険見直し","店舗","補償の整理","約2週間"]],flow:[["ご相談","今の補償内容を伺います。"],["建物の確認","構造と設備から必要な補償を整理します。"],["ご提案","取扱保険会社の商品からご説明します。"],["ご契約・見直し","事故の際は修繕まで同じ窓口で。"]]}
+};
+const faq=[["見積りは無料ですか?","はい、ご相談と現地確認、お見積りは無料です。","価格の目安は確認後に掲載します(税込/税別と適用日を併記)。"],["土地探しの段階でも相談できますか?","はい。測量・地質調査から入ることで、建てられる建物や基礎の考え方を早めにお伝えできます。",""],["引き渡し後の修繕も頼めますか?","はい。建てた会社が同じ窓口で対応します。保険の請求が必要な場合もご案内します。",""]];
+const setV=v=>{const [c,t]=C[v],p=pages[v],r=document.documentElement.style;r.setProperty('--verb',c);r.setProperty('--verbt',t);
+ for(const b of document.querySelectorAll('.verbs button'))b.setAttribute('aria-pressed',String(b.dataset.v===v));
+ $('pl').innerHTML=`${p.pl[0]}<i>&lt;</i>${p.pl[1]}`;$('pp').textContent=p.pp;
+ $('cases').innerHTML=p.cases.map((k,i)=>`<article class="case"><div class="ph">写真枠 4:3<span class="ill">事例イメージ</span></div><div class="bd"><div class="no">CASE ${String(i+1).padStart(2,'0')}</div><h3>${k[0]}</h3><dl><dt>種別</dt><dd>${k[1]}</dd><dt>規模</dt><dd>${k[2]}</dd><dt>期間</dt><dd>${k[3]}</dd></dl></div></article>`).join('');
+ $('flow').innerHTML=p.flow.map((f,i)=>`<li><span class="n">${i+1}</span><div><b>${f[0]}</b><span>${f[1]}</span></div></li>`).join('');};
+for(const b of document.querySelectorAll('.verbs button'))b.addEventListener('click',()=>setV(b.dataset.v));
+for(const a of document.querySelectorAll('.card'))a.addEventListener('click',()=>setV(a.dataset.v));
+$('faq').innerHTML=faq.map((q,i)=>`<div class="item"><button aria-expanded="${i===0}" aria-controls="fa${i}" id="fq${i}">${q[0]}<i aria-hidden="true">${i===0?'−':'+'}</i></button><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}" ${i===0?'':'hidden'}><p>${q[1]}</p>${q[2]?`<small>${q[2]}</small>`:''}</div></div>`).join('');
+$('faq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.querySelector('i').textContent=o?'+':'−';$(b.getAttribute('aria-controls')).hidden=o;});
+$('fm').addEventListener('submit',e=>{e.preventDefault();let bad=null;
+ const chk=(id,ok)=>{const el=$(id);el.setAttribute('aria-invalid',String(!ok));$(id+'-e').hidden=ok;if(!ok&&!bad)bad=el;};
+ chk('nm',$('nm').value.trim()!=='');chk('ml',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('ml').value.trim()));
+ $('ok').hidden=!!bad;if(bad)bad.focus();});
+const sw=[["primary","#1F4E8C","Structural Blue · 建てる","Mirrored · 白文字 8.31:1"],["secondary","#2F7A55","Planted Green · 彩る","Mirrored · 白文字 5.20:1"],["tertiary","#A35F32","Earth · 支える","Mirrored · 白文字 4.95:1"],["on-surface","#16202B","本文・見出し・フッター","Derived · 白地 16.46:1"],["on-surface-muted","#56616D","英字ラベル・注記","Derived · 白地 6.31:1"],["neutral","#F4F6F8","交互セクション・許認可欄","Derived"],["outline","#D5DCE3","罫線・入力欄の枠","Derived"],["primary-container","#E8EFF8","ステップ番号の地","Derived · 青文字 7.18:1"],["error","#B42318","フォームのエラーのみ","Derived · 白地 6.57:1"]];
+$('sw').innerHTML=sw.map(s=>`<div><i style="background:${s[1]}"></i><p><b>${s[0]}</b>${s[1]} · ${s[2]}<br><span style="color:var(--mut)">${s[3]}</span></p></div>`).join('');
+const ty=[["display · Zen Kaku 900 / 44px","font:900 clamp(28px,4vw,44px)/1.3 'Zen Kaku Gothic New';letter-spacing:.02em","建てる、彩る、支える"],["headline-lg · 700 / 32px","font:700 clamp(22px,3vw,32px)/1.4 'Zen Kaku Gothic New';letter-spacing:.02em","5つの事業を、ひとつの窓口で"],["policy · 700 / 28px","font:700 28px/1.3 'Zen Kaku Gothic New';letter-spacing:.04em","Data &lt; Trust"],["headline-md · 700 / 20px","font:700 20px/1.5 'Zen Kaku Gothic New'","ご相談から引き渡しまで"],["body-lg · Noto Sans JP 18px","font:400 18px/1.9 'Noto Sans JP'","地盤データを基礎設計に使います。"],["body-md · 16px / 1.85","font:400 16px/1.85 'Noto Sans JP'","引き渡しの後も、同じ窓口がご連絡します。本文は16px以上、1行35〜40字程度。"],["label-en · 700 / 13px","font:700 13px/1.4 'Noto Sans JP';letter-spacing:.12em;text-transform:uppercase;color:#56616D","Service Flow"],["caption · 13px","font:400 13px/1.6 'Noto Sans JP';color:#56616D","価格の目安(税込・適用日を併記)"]];
+$('ty').innerHTML=ty.map(t=>`<div><small>${t[0]}</small><span style="${t[1]}">${t[2]}</span></div>`).join('');
+setV('b');
+}
+</script>
+</body>
+</html>

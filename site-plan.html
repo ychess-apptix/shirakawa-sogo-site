@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白川総合企画 site plan</title>
+<meta name="claude:search" content="A bilingual Japanese and English build plan for a 13-page corporate website for a construction, landscaping, surveying, materials and insurance company. It opens with a summary of what the company is, then a sitemap drawn like a drawing sheet, a page inventory, a redline list of issues to resolve before launch, templates, technical approach and a phased schedule. A language switch flips every section between JP and EN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a project document for the web team and client, calm and exact, in two languages
+   IDEA a checked drawing set: title block, site plan sheet, and redline markups for what must change
+   PICTURE the company's five businesses drawn as one line along a home's life, then the sitemap as a plan sheet
+   COLOUR white paper, ink, drafting blue for structure, redline red for issues; night = dark sheet
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT title block across the top with key figures, company summary, sitemap full width; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151c);--ink:light-dark(#141b22,#e4eaf0);--mut:light-dark(#56616d,#9aa6b2);--line:light-dark(#d5dce3,#2a3541);--blue:light-dark(#1b5cb0,#79acff);--bluet:light-dark(#eaf1fb,#162338);--red:light-dark(#c8322a,#ff7468);--redt:light-dark(#fcecea,#33191a);--amb:light-dark(#9a6200,#f0b552);--ambt:light-dark(#fbf2df,#2d2412);--panel:light-dark(#f6f8fa,#151d26)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-lang=ja] .en{display:none}
+:root[data-lang=en] .ja{display:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.25;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:900}
+h2{font-size:clamp(23px,2.8vw,32px);font-weight:700;margin-bottom:8px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);margin-bottom:20px}
+.sheet{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.tblock{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:2px solid var(--ink);background:var(--bg)}
+.tblock>div{padding:20px 24px}
+.tblock .meta{border-left:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.meta div{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.meta div:nth-child(2n){border-right:0}
+.meta b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Zen Kaku Gothic New",sans-serif;color:var(--blue)}
+.meta span{font-size:13px;color:var(--mut)}
+.meta .r b{color:var(--red)}
+.nb{display:inline-block}
+.verdict{font-size:17px;margin:14px 0 0}
+.src{font-size:13px;color:var(--mut);margin-top:10px}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;flex:none}
+.lang button{font:700 14px/1 "Noto Sans JP",sans-serif;padding:0 14px;min-height:40px;min-width:52px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.tophead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+nav.bar{display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;flex:1}
+nav .scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:4px}
+nav .scroll a:hover,nav .scroll a:focus-visible{border-color:var(--blue);color:var(--blue)}
+@media(min-width:900px){nav.bar{position:sticky;top:0;z-index:5}}
+/* company */
+.life{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 26px;position:relative}
+.life::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:3px;background:var(--ink)}
+.stn{position:relative;padding:0 10px;text-align:center}
+.stn .dot{width:70px;height:70px;margin:0 auto 10px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);display:grid;place-items:center;font:900 22px/1 "Zen Kaku Gothic New",sans-serif}
+.stn.core .dot{background:var(--blue);border-color:var(--blue);color:#fff;width:84px;height:84px;margin-top:-7px;margin-bottom:3px;font-size:26px}
+.stn h3{font-size:16px;margin-bottom:4px}
+.stn p{font-size:14px;color:var(--mut);margin:0 auto}
+.stn .core-l{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:2px}
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.facts{width:100%;font-size:15px}
+.facts th{width:8.5em;color:var(--mut);font-weight:500;white-space:nowrap}
+.pts{margin:0;padding-left:1.2em}
+.pts li{margin-bottom:8px}
+.note{border-left:3px solid var(--blue);background:var(--bluet);padding:12px 16px;margin-top:18px;font-size:15px}
+@media(max-width:760px){.life{grid-template-columns:minmax(0,1fr);gap:14px}.life::before{left:34px;right:auto;top:10px;bottom:10px;width:3px;height:auto}.stn{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;text-align:left;padding:0;align-items:center}.stn .dot,.stn.core .dot{margin:0 auto}.stn p{margin:0}.co{grid-template-columns:minmax(0,1fr)}}
+/* sitemap */
+.plan{margin-top:24px;border:2px solid var(--ink);background:var(--bg);padding:22px}
+.root{display:flex;justify-content:center}
+.node{border:1.5px solid var(--ink);background:var(--bg);padding:8px 10px;font-size:14px;line-height:1.35;position:relative}
+.node small{display:block;font-size:13px;color:var(--mut)}
+.node .t{position:absolute;top:-10px;right:6px;font:700 12px/1 "Noto Sans JP",sans-serif;padding:3px 5px;color:#fff;border-radius:3px}
+.root .node{font-weight:700;padding:10px 26px;font-size:16px}
+.trunk{height:18px;width:2px;background:var(--ink);margin:0 auto}
+.cols{display:grid;grid-template-columns:1fr 1.25fr .8fr .8fr .9fr;border-top:2px solid var(--ink);gap:0 14px;margin:0 6%}
+.col{position:relative;padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.col::before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:var(--ink)}
+.col>.node{font-weight:700;text-align:center}
+.kids{display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--blue);margin-left:12px;padding-left:12px}
+.kids .node{border-color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:3px;flex:none}
+.tA{background:#1b5cb0}.tB{background:#0f7a6b}.tC{background:#6b3fb5}.tD{background:#475563}.tE{background:#b2541b}.tF{background:#7a7f86}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink);margin:0 0 0 14px;gap:14px;padding-left:14px}.col{padding-top:0}.col::before{top:18px;left:-14px;width:14px;height:2px}.col>.node{text-align:left}.trunk{margin:0 0 0 14px}.root{justify-content:flex-start}}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.sev{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.s1{background:var(--redt);color:var(--red);border:1px solid var(--red)}
+.s2{background:var(--ambt);color:var(--amb);border:1px solid var(--amb)}
+.s3{background:var(--bluet);color:var(--blue);border:1px solid var(--blue)}
+.redline td:first-child{border-left:3px solid var(--red)}
+.redline tr.m td:first-child{border-left-color:var(--amb)}
+.redline tr.k td:first-child{border-left-color:var(--blue)}
+.who{white-space:nowrap;font-size:14px;color:var(--mut)}
+/* templates */
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:start}
+.wire{border:2px solid var(--ink);padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.wire div{border:1.5px dashed var(--blue);padding:7px 10px;font-size:14px;line-height:1.35;display:flex;justify-content:space-between;gap:10px}
+.wire div em{font-style:normal;color:var(--mut);font-size:13px;white-space:nowrap}
+.wire .hero{background:var(--bluet);padding:22px 10px;border-style:solid}
+.wire .cta{border-style:solid;border-color:var(--ink);background:var(--panel)}
+.tlist{display:grid;gap:14px}
+.tlist div{border-top:1px solid var(--line);padding-top:12px}
+.tlist p{font-size:15px;margin:4px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{border:1px solid var(--line);background:var(--panel);padding:18px 20px;border-radius:4px}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:1.2em;font-size:15px}
+.card li{margin-bottom:4px}
+.sw{display:flex;gap:8px;margin:6px 0 12px}
+.sw i{flex:1;height:44px;border-radius:3px;display:flex;align-items:flex-end;padding:4px 6px;font:500 12px/1 "Noto Sans JP";color:#fff;font-style:normal}
+/* timeline */
+.tlrow{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tlrow b{font-size:15px}
+.tlrow small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.track{position:relative;height:30px;background:var(--panel);border-radius:3px}
+.bar{position:absolute;top:4px;bottom:4px;background:var(--blue);border-radius:3px;color:#fff;font-size:12px;line-height:22px;padding:0 6px;white-space:nowrap;overflow:hidden}
+.bar.c{background:var(--red)}
+.bar.l{background:var(--ink);color:var(--bg)}
+.ticks{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:14px;font-size:13px;color:var(--mut);margin-top:18px}
+.ticks div:last-child{display:flex;justify-content:space-between}
+.check{list-style:none;padding:0;margin:0;columns:2 340px;column-gap:32px}
+.check li{break-inside:avoid;padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+.check li::before{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border:2px solid var(--ink);border-radius:2px}
+.alt{background:var(--panel)}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.tblock,.tpl{grid-template-columns:minmax(0,1fr)}.tblock .meta{border-left:0;border-top:2px solid var(--ink)}.tlrow,.ticks{grid-template-columns:minmax(0,1fr)}.ticks div:first-child{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px}.stack td::before{content:attr(data-l);color:var(--mut);flex:none;width:6.5em}.redline td:first-child{border-left:0}}
+@media(prefers-reduced-motion:no-preference){.node{transition:transform .15s}.node:hover{transform:translateY(-2px)}}
+</style>
+<script>
+try{const s=localStorage.getItem('sp-lang');if(s==='en'||s==='ja'){document.documentElement.dataset.lang=s;document.documentElement.lang=s}}catch(e){}
+new MutationObserver(()=>{const en=document.documentElement.dataset.lang==='en';for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];const v=h?.querySelector(en?'.en':'.ja')?.textContent??h?.textContent??'';if(c.dataset.l!==v)c.dataset.l=v}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-lang']});
+</script>
+</head>
+<body>
+
+<header class="band sheet">
+ <div class="wrap">
+  <div class="tblock">
+   <div>
+    <div class="tophead">
+     <h1><span class="nb">白川総合企画</span> <span class="nb">コーポレートサイト</span><br><span class="ja">制作計画書</span><span class="en">Site build plan</span></h1>
+     <div class="lang" role="group" aria-label="Language"><button type="button" id="b-ja" data-l="ja">日本語</button><button type="button" id="b-en" data-l="en">EN</button></div>
+    </div>
+    <p class="verdict"><span class="ja">原稿は全13ページ分が書き上がっており、このまま制作に入れます。5つのサービスページは同じレイアウトを共有します。残る課題は法務・事実確認です。許認可・登録番号、保険代理店としての表示、事例と価格の確認を、デザイン着手前に解決しておけば公開日に影響しません。</span><span class="en">The manuscript is ready to build from: all 13 pages are fully written. Five of them are service pages that share one layout. What still needs sorting is legal and factual: licence and registration numbers, the insurance-agency notices, and confirming the example projects and prices. These should be resolved before design starts, so they don't hold up launch.</span></p>
+    <p class="src"><span class="ja">出典:「株式会社白川総合企画_ホームページコンテンツ原稿_v2」(表紙 2026年9月 第2版/ファイル日付 2026-12-10)。本計画書作成日 2026-12-10。</span><span class="en">Source: 「株式会社白川総合企画_ホームページコンテンツ原稿_v2」 (cover dated 2026年9月 第2版; file dated 2026-12-10). Plan drafted 2026-12-10.</span></p>
+   </div>
+   <div class="meta">
+    <div><b>13</b><span class="ja">サイトマップのページ数</span><span class="en">pages in the sitemap</span></div>
+    <div><b>6</b><span class="ja">必要なテンプレート数</span><span class="en">page templates needed</span></div>
+    <div><b>52</b><span class="ja">写真の配置箇所</span><span class="en">photo slots to fill</span></div>
+    <div><b>30</b><span class="ja">Q&amp;A 項目</span><span class="en">Q&amp;A entries</span></div>
+    <div><b>15</b><span class="ja">施工事例 + 社員コメント10件</span><span class="en">case studies + 10 staff quotes</span></div>
+    <div class="r"><b>7</b><span class="ja">公開前に解決必須の項目</span><span class="en">blockers before launch</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+ <div class="scroll">
+  <a href="#company"><span class="ja">会社の概要</span><span class="en">The company</span></a>
+  <a href="#sitemap"><span class="ja">サイトマップ</span><span class="en">Sitemap</span></a>
+  <a href="#inventory"><span class="ja">ページ一覧</span><span class="en">Page inventory</span></a>
+  <a href="#redline"><span class="ja">課題(赤入れ)</span><span class="en">Redline: issues</span></a>
+  <a href="#templates"><span class="ja">テンプレート</span><span class="en">Templates</span></a>
+  <a href="#design"><span class="ja">デザイン方針</span><span class="en">Design direction</span></a>
+  <a href="#tech"><span class="ja">構築・技術</span><span class="en">Build &amp; tech</span></a>
+  <a href="#schedule"><span class="ja">スケジュール</span><span class="en">Schedule</span></a>
+  <a href="#client"><span class="ja">クライアント確認事項</span><span class="en">Client checklist</span></a>
+ </div>
+</nav>
+
+<section class="band" id="company">
+ <div class="wrap">
+  <h2><span class="ja">会社の性格:土地・建物・庭・設備・保険を、ひとつの窓口で</span><span class="en">The company: one point of contact for land, building, garden, fittings and insurance</span></h2>
+  <p class="lede"><span class="ja">白川総合企画は、建築・土木(請負・施工、設計・監理)を中核とし、その周りに住まいにかかわる4つの事業を束ねた、東京・麻布台の少数精鋭の「総合企画会社」です。売りは技術の専門性そのものより、住まいのライフサイクル全体に一社で責任を持つ「ワンストップ」体制にあります。</span><span class="en">Shirakawa Sogo Kikaku is a small "comprehensive planning" company in Azabudai, Tokyo. Building and civil construction (contracting, design and supervision) is the core, with four home-related businesses grouped around it. Its pitch is less any single specialism than a one-stop setup: one company responsible for the whole life of a home.</span></p>
+  <div class="life" id="life"></div>
+  <div class="co">
+   <div>
+    <h3 style="margin-bottom:8px"><span class="ja">強みと立ち位置</span><span class="en">Strengths and positioning</span></h3>
+    <ul class="pts" id="pts"></ul>
+    <div class="note"><span class="ja"><b>サイトにとっての意味:</b>2026年5月に本店移転と代表交代を行ったばかりで、沿革は3行、事例は匿名です。信頼はロゴや言葉ではなく、許認可番号、実在の写真、明朗な価格目安で示す必要があります。保険と医療機器は中核から遠いため、「住まいと暮らしを支える」文脈に置いて伝えます。</span><span class="en"><b>What this means for the site:</b> the company moved its head office and changed representative in May 2026, its history runs to three lines, and its case studies are anonymous. Trust has to come from licence numbers, real photos and clear price guides rather than slogans. Insurance and medical devices sit furthest from the core, so present them as part of supporting the home and daily life.</span></div>
+   </div>
+   <div class="scroll">
+    <table class="facts" id="facts"></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="sitemap">
+ <div class="wrap">
+  <h2><span class="ja">サイトマップ:全13ページ・2階層、更新が必要なページはなし</span><span class="en">Sitemap: 13 pages, two levels deep, no page that needs ongoing updates</span></h2>
+  <p class="lede"><span class="ja">原稿のサイトマップとグローバルナビに準拠。ご指定によりお知らせ欄は設けません。不動産・古物・飲食の事業目的は意図的に掲載対象外です。各ページに使用テンプレートを記載しています。</span><span class="en">Follows the manuscript's sitemap and global nav. No News section, at the client's request. The real-estate, second-hand goods and restaurant business purposes are deliberately left off the site. Each page is tagged with the template it uses.</span></p>
+  <div class="plan">
+   <div class="root"><div class="node">トップページ <small>/</small><span class="t tA">A</span></div></div>
+   <div class="trunk"></div>
+   <div class="cols" id="cols"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+ </div>
+</section>
+
+<section class="band" id="inventory">
+ <div class="wrap">
+  <h2><span class="ja">ページ一覧:コンテンツの大半は5つのサービスページ</span><span class="en">Page inventory: the five service pages make up most of the content</span></h2>
+  <p class="lede"><span class="ja">原稿から集計。写真枠は「写真・イメージ画像挿入」の数です。52枠のうち30枠、Q&amp;A・事例・社員コメントのすべてがサービスページにあります。</span><span class="en">Counted from the manuscript. Photo slots are the 「写真・イメージ画像挿入」 markers. The five service pages hold 30 of the 52 photo slots, plus every Q&amp;A, case study and staff quote.</span></p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th><span class="ja">ページ</span><span class="en">Page</span></th><th><span class="ja">URL(案)</span><span class="en">URL (proposed)</span></th><th><span class="ja">テンプレート</span><span class="en">Template</span></th><th><span class="ja">主なセクション</span><span class="en">Main sections</span></th><th><span class="ja">写真</span><span class="en">Photos</span></th><th>Q&amp;A</th><th><span class="ja">事例</span><span class="en">Cases</span></th></tr></thead>
+    <tbody id="inv"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="redline">
+ <div class="wrap">
+  <h2><span class="ja">赤入れ:公開前必須7件、原稿修正8件、推奨4件</span><span class="en">Redline: 7 blockers, 8 content fixes, 4 recommendations</span></h2>
+  <p class="lede"><span class="ja">「公開前必須」は、このままでは公開できない法定表示・事実関係の項目です。「原稿修正」は原稿内の不整合、「推奨」は改善提案です。法務事項はクライアント、および必要に応じて行政書士・保険会社・顧問の確認を前提とします。本書は論点の指摘であり、法的助言ではありません。</span><span class="en">Blockers are legal-notice and factual items that can't go live as written. Content fixes are inconsistencies in the manuscript. Recommendations would improve the site but don't block it. The legal points should be confirmed with the client and, where needed, their 行政書士, insurer or legal adviser. This plan flags them; it isn't legal advice.</span></p>
+  <div class="scroll">
+   <table class="stack redline">
+    <thead><tr><th>#</th><th><span class="ja">重要度</span><span class="en">Severity</span></th><th><span class="ja">該当箇所</span><span class="en">Where</span></th><th><span class="ja">課題</span><span class="en">Issue</span></th><th><span class="ja">対応</span><span class="en">Action</span></th><th><span class="ja">担当</span><span class="en">Owner</span></th></tr></thead>
+    <tbody id="red"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="templates">
+ <div class="wrap">
+  <h2><span class="ja">テンプレート:サービス詳細の1レイアウトで5ページをカバー</span><span class="en">Templates: one service-page layout covers five pages</span></h2>
+  <p class="lede"><span class="ja">原稿の全サービスページは同じセクション順のため、コンポーネント化したテンプレートCひとつで制作の大半を担えます。「A &lt; B」型のポリシー見出し(Build &lt; Create、Data &lt; Trust など)は全サービスページで繰り返されるため、共通のデザイン要素にします。</span><span class="en">The manuscript uses the same section order on every service page, so a single component-based template (C) carries most of the build. The "A &lt; B" policy heading (Build &lt; Create, Data &lt; Trust, and so on) repeats on every service page, so it should become a recurring design element.</span></p>
+  <div class="tpl">
+   <div class="wire" id="wire" aria-label="Template C wireframe"></div>
+   <div class="tlist" id="tlist"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="design">
+ <div class="wrap">
+  <h2><span class="ja">デザイン方針:「建てる、彩る、支える」を軸にする</span><span class="en">Design direction: build the identity on 「建てる、彩る、支える」</span></h2>
+  <p class="lede"><span class="ja">このタグラインはトップ、サービス一覧、会社概要、採用の各ページに登場し、3つの動詞で5事業をきれいに整理できるため、配色とナビゲーションの軸にします。参考サイト(pri-management.com)はページ構成の参考にとどめ、ビジュアルはオリジナルで制作します。</span><span class="en">The tagline appears on the home page, the service list, the company overview and the recruit page. Its three verbs neatly cover the five businesses, so they can anchor the colour system and the navigation. The reference site (pri-management.com) is only a guide for page structure. The visual design should be original.</span></p>
+  <div class="grid3" id="dcards"></div>
+ </div>
+</section>
+
+<section class="band" id="tech">
+ <div class="wrap">
+  <h2><span class="ja">構築・技術:静的サイト+外部フォームで十分</span><span class="en">Build &amp; tech: a static site with a hosted contact form is enough</span></h2>
+  <p class="lede"><span class="ja">お知らせ欄などの頻繁に変わるコンテンツがないため、CMSはコストに見合いません。全コンテンツを構造化テキストとしてリポジトリで管理し、修正は制作側で行います。</span><span class="en">The site has no news section and no other content that changes often, so a CMS would add cost without benefit. All content can live as structured text files in the repository, and edits go through the web team.</span></p>
+  <div class="grid3" id="tech-cards"></div>
+ </div>
+</section>
+
+<section class="band alt" id="schedule">
+ <div class="wrap">
+  <h2><span class="ja">スケジュール:12月25日までに確認事項が揃えば2027年2月下旬公開</span><span class="en">Schedule: launch in late February 2027 if open items close by 25 December</span></h2>
+  <p class="lede"><span class="ja">年末年始休暇を見込んだ案です。クライアント確認が遅れた場合は、以降の工程が同じ日数だけ後ろにずれます。</span><span class="en">A proposed timeline that allows for the year-end break. If the client confirmations slip, everything after them moves back by the same amount.</span></p>
+  <div class="ticks"><div></div><div id="ticks"></div></div>
+  <div id="tl"></div>
+ </div>
+</section>
+
+<section class="band" id="client">
+ <div class="wrap">
+  <h2><span class="ja">クライアント確認事項:キックオフ時に送付</span><span class="en">Client checklist: send this with the kickoff mail</span></h2>
+  <p class="lede"><span class="ja">制作に必要な白川総合企画様からのご提供・ご確認事項を、上記の赤入れから抜き出しました。</span><span class="en">Everything the build needs from 白川総合企画, collected from the redline above.</span></p>
+  <ul class="check" id="chk"></ul>
+ </div>
+</section>
+
+<footer class="band alt"><div class="wrap"><span class="ja">v2原稿をもとに作成。ページ数・写真枠・Q&amp;A・事例数は原稿から直接集計しています。スケジュールと配色は提案です。</span><span class="en">Plan prepared from the v2 manuscript. Page counts, photo slots, Q&amp;A and case counts were taken directly from the document. The schedule and design palette are proposals.</span></div></footer>
+
+<script>
+{
+const L=(j,e)=>`<span class="ja">${j}</span><span class="en">${e}</span>`;
+const $=id=>document.getElementById(id);
+
+/* language switch */
+const setLang=l=>{const r=document.documentElement;r.dataset.lang=l;r.lang=l;for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));try{localStorage.setItem('sp-lang',l)}catch(e){}};
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>setLang(b.dataset.l));
+setLang(document.documentElement.dataset.lang||'ja');
+
+/* company */
+const life=[
+ ["知","測量・地質調査","Survey & geotech","土地の形状と地盤を知る","Know the land and the ground",0],
+ ["建","建築・土木","Construction","設計・施工・監理を一貫で","Design, build and supervise in one",1],
+ ["彩","造園・外構","Landscape & exterior","庭と外まわりで彩る","Finish the home with garden and exterior",0],
+ ["選","資材・住宅関連商品","Materials & products","資材から家具・家電まで届ける","Supply materials, fittings and furniture",0],
+ ["支","保険代理店","Insurance agency","火災・地震・生命保険で支える","Protect it with fire, quake and life cover",0]
+];
+$('life').innerHTML=life.map(s=>`<div class="stn${s[5]?' core':''}"><div class="dot">${s[0]}</div><div>${s[5]?`<span class="core-l">${L('中核事業','Core business')}</span>`:''}<h3>${L(s[1],s[2])}</h3><p>${L(s[3],s[4])}</p></div></div>`).join('');
+const pts=[
+ ["<b>一つの窓口・一つの責任:</b>通常は複数社に分かれる調査・設計・施工・外構・設備・保険を一社で担い、責任の所在を明確にする。","<b>One contact, one responsibility:</b> survey, design, building, exterior, fittings and insurance, usually split across several firms, all come from one company."],
+ ["<b>社内で情報がつながる:</b>地盤データが基礎設計に、施工の知見が商品選定や火災保険の補償額設定に直結する。","<b>Information flows in-house:</b> ground data feeds the foundation design; building know-how drives product choice and fire-insurance cover amounts."],
+ ["<b>引き渡し後も続く関係:</b>庭の維持管理、設備の追加、保険の見直し・事故時の修繕までが一本の線でつながる。","<b>The relationship continues after handover:</b> garden upkeep, new fittings, insurance reviews and post-accident repairs all run through the same company."],
+ ["<b>顧客層は3つ:</b>戸建・リフォームの個人施主、店舗・事務所などの事業者、資材を仕入れる工務店・施工業者(B2B)。","<b>Three kinds of customer:</b> homeowners building or renovating, businesses such as shops and offices, and builders buying materials (B2B)."],
+ ["<b>少数精鋭のフラットな組織:</b>採用ページでは裁量の大きさと、多能工として「住まいの総合力」を身につけられる点を訴求。","<b>Small, flat team:</b> the recruit page sells real responsibility and the chance to learn every side of the housing business."]
+];
+$('pts').innerHTML=pts.map(p=>`<li>${L(...p)}</li>`).join('');
+const facts=[
+ ["会社名","Name","株式会社白川総合企画","Shirakawa Sogo Kikaku Co., Ltd."],
+ ["設立","Founded","平成28年(2016年)5月11日","11 May 2016"],
+ ["資本金","Capital","500万円","¥5 million"],
+ ["本社","Head office","東京都港区麻布台三丁目5番5号 飯倉ヒルズ608号室(2026年5月移転)","Iikura Hills 608, 3-5-5 Azabudai, Minato-ku, Tokyo (moved May 2026)"],
+ ["代表者","Representative","代表取締役 関根 弘貴(2026年5月就任)","関根 弘貴, Representative Director (since May 2026)"],
+ ["業種","Industry","建設業(建築・土木・造園・測量)、卸売・小売業、保険代理業","Construction (building, civil, landscape, survey), wholesale/retail, insurance agency"],
+ ["合言葉","Tagline","建てる、彩る、支える","Build, enrich, support (建てる、彩る、支える)"],
+ ["サイト対象外","Not on the site","不動産、古物売買、飲食店業(登記上の目的だが非掲載)","Real estate, second-hand goods, restaurants (registered purposes, deliberately omitted)"]
+];
+$('facts').innerHTML=facts.map(f=>`<tr><th>${L(f[0],f[1])}</th><td>${L(f[2],f[3])}</td></tr>`).join('');
+
+/* sitemap */
+const T={A:["tA","ホーム","Home"],B:["tB","一覧","Index / list"],C:["tC","サービス詳細","Service detail"],D:["tD","企業コンテンツ","Corporate content"],E:["tE","フォーム","Form"],F:["tF","規約文","Legal text"]};
+const tag=k=>`<span class="tag ${T[k][0]}">${k} ${L(T[k][1],T[k][2])}</span>`;
+const cols=[
+ ["企業概要","/company/","D",[["事業部","/company/division/","D"],["トップメッセージ","/company/message/","D"],["会社概要","/company/overview/","D"]]],
+ ["サービス","/service/","B",[["建築・土木事業","/service/construction/","C"],["造園・外構事業","/service/landscape/","C"],["測量・地質調査事業","/service/survey/","C"],["建築資材・住宅関連商品販売事業","/service/products/","C"],["保険代理店事業","/service/insurance/","C"]]],
+ ["採用情報","/recruit/","D",[]],
+ ["お問合せ","/contact/","E",[["送信完了","/contact/thanks/","E"]]],
+ ["プライバシーポリシー","/privacy/","F",[]]
+];
+const node=(n,u,t)=>`<div class="node">${n}<small>${u}</small><span class="t ${T[t][0]}">${t}</span></div>`;
+$('cols').innerHTML=cols.map(([n,u,t,k])=>`<div class="col">${node(n,u,t)}${k.length?`<div class="kids">${k.map(x=>node(...x)).join('')}</div>`:''}</div>`).join('');
+$('legend').innerHTML=Object.entries(T).map(([k,v])=>`<span><i class="${v[0]}"></i>${k} ${L(v[1],v[2])}</span>`).join('')+`<span>${L('原稿では「企業概要」自体のページがありません。メニューを事業部へリンクするか、短い一覧ページを追加します(赤入れ #13)。','企業概要 has no page of its own in the manuscript: the menu label links to 事業部, or a short landing page is added (see redline #13).')}</span>`;
+
+/* inventory */
+const tpl='サービス詳細テンプレート一式|Full service template';
+const inv=[
+ ["トップページ","/","A","MV・Who We Are・サービス・企業情報・採用・お問合せ|MV · Who We Are · Service · Company · Recruit · Contact",5,0,0],
+ ["事業部","/company/division/","D","メッセージ・5事業部ブロック(キャッチコピー付)|Message · 5 division blocks with catch copy",6,0,0],
+ ["トップメッセージ","/company/message/","D","ご挨拶・沿革(3項目)|Greeting · history (3 entries)",1,0,0],
+ ["会社概要","/company/overview/","D","会社概要表(9行)・地図|Company table (9 rows) · map",1,0,0],
+ ["サービス一覧","/service/","B","リード・5サービスカード|Lead · 5 service cards",6,0,0],
+ ["建築・土木事業","/service/construction/","C",tpl,6,6,3],
+ ["造園・外構事業","/service/landscape/","C",tpl,6,6,3],
+ ["測量・地質調査事業","/service/survey/","C",tpl,6,6,3],
+ ["建築資材・住宅関連商品販売事業","/service/products/","C",tpl,6,6,3],
+ ["保険代理店事業","/service/insurance/","C","サービス詳細一式+保険の法定表示|Full service template + insurance notices",6,6,3],
+ ["採用情報","/recruit/","D","Why Shirakawa・募集要項2件・Benefit・Entry|Why Shirakawa · 2 job tables · Benefit · Entry",2,0,0],
+ ["お問合せ","/contact/","E","リード・電話・9項目フォーム・同意|Lead · TEL · 9-field form · consent",1,0,0],
+ ["プライバシーポリシー","/privacy/","F","8条・お問合せ窓口|8 articles · contact window",0,0,0]
+];
+const sp=s=>L(...s.split('|'));
+const sum=i=>inv.reduce((a,r)=>a+r[i],0);
+$('inv').innerHTML=inv.map(r=>`<tr><td><b>${r[0]}</b></td><td><code>${r[1]}</code></td><td>${tag(r[2])}</td><td>${sp(r[3])}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td><td class="n">${r[6]}</td></tr>`).join('')+`<tr><td><b>${L('合計','Total')}</b></td><td></td><td></td><td>${L('13ページ','13 pages')}</td><td class="n"><b>${sum(4)}</b></td><td class="n"><b>${sum(5)}</b></td><td class="n"><b>${sum(6)}</b></td></tr>`;
+
+/* redline: [sev, where ja|en, issue ja|en, action ja|en, owner ja|en] */
+const S={1:["s1","公開前必須","Blocker"],2:["s2","原稿修正","Content fix"],3:["s3","推奨","Recommend"]};
+const red=[
+ [1,"会社概要・建築・土木|会社概要 · 建築・土木","建設業許可の記載がない。建築・土木・大工・内装・塗装工事を請け負っており、顧客は許可と番号を確認する。|No 建設業許可 shown. The company contracts building, civil, carpentry, interior and painting work, and customers check for the licence and its number.","許可の有無、許可行政庁・番号・業種を確認し、会社概要とフッターに記載。許可がない場合は、許可不要な範囲の表現に限定する。|Confirm whether a 建設業許可 is held: the licensing authority, number and trades covered. Add it to 会社概要 and the footer. If no licence is held, limit the wording to work that doesn't require one.","クライアント|Client"],
+ [1,"会社概要・建築・土木|会社概要 · 建築・土木","報酬を得て設計・監理を行うには建築士事務所登録(建築士法)が必要だが、どこにも記載がない。|設計・監理 for a fee requires 建築士事務所登録 (建築士法). No registration is mentioned anywhere.","一級/二級建築士事務所の登録番号を記載。未登録の場合は、提携設計事務所を通じた対応である旨に書き換える。|Add the 一級/二級建築士事務所 registration number. If the company isn't registered, reword design and 監理 as handled through a partner office.","クライアント|Client"],
+ [1,"保険代理店事業|保険代理店事業","取扱保険会社の記載がなく、Q&Aは「お問合せ時にご案内」のみ。勧誘方針や代理店情報もない。|The insurance page doesn't name the insurers the agency represents. Its Q&A says only 「お問合せ時にご案内」. The page also has no 勧誘方針 or agency details.","取扱保険会社、乗合/専属の別、代理店登録情報、勧誘方針(金融サービス提供法)を掲載。ページ全体を保険会社の募集文書審査に提出する。|Add the 取扱保険会社 list, whether the agency is 乗合 or 専属, the 代理店登録 details and the 勧誘方針 (required under 金融サービス提供法). Submit the page to the insurers for their review of solicitation material (募集文書審査).","クライアント+保険会社|Client + insurer"],
+ [1,"保険代理店事業 Q&A|保険代理店事業 Q&A","保険料の具体的な目安(火災保険 年間数万円、地震保険30〜50%、生命保険 月々数千円)を掲載しており、通常は保険会社の事前承認が必要。|The Q&A quotes premium figures (火災保険 年間数万円, 地震保険 30–50%, 生命保険 月々数千円) that insurers usually need to approve first.","保険会社の審査を受けて登録番号を付すか、具体的な数値を削除する。|Have the insurers review this text and add their approval number (登録番号), or remove the specific figures.","クライアント+保険会社|Client + insurer"],
+ [1,"販売事業・会社概要|販売事業 · 会社概要","医療機器の販売を掲載。管理医療機器は販売業届出(薬機法)、高度管理医療機器は許可が必要。|The site says the company sells 医療機器. Selling 管理医療機器 requires notifying the authorities (販売業届出 under 薬機法), and 高度管理医療機器 requires a licence.","実際の取扱区分と届出/許可の状況を確認。一般の健康用品のみなら「健康関連商品」と表記する。|Confirm which category the company actually sells and its 届出/許可 status. If it only sells general health products, use 「健康関連商品」 instead.","クライアント|Client"],
+ [1,"プロジェクトワーク・エキスパートの声|Project Work · Expert Voice","事例15件と社員コメント10件(イニシャルのみ)が一般的な書き方で、実在案件・実在社員ではない可能性がある。|15 case studies and 10 staff quotes (initials only) are written in a general way. They may be illustrations rather than real projects and people.","各事例が実在すること、社員の掲載同意を確認。想定事例の場合は「事例イメージ」と明記するか削除し、誤認を防ぐ。|Confirm each case is real and the staff have agreed to be quoted. Illustrative cases must be labelled as such (e.g. 「事例イメージ」) or removed, so the site doesn't mislead visitors.","クライアント|Client"],
+ [1,"採用情報|採用情報","給与・休日・試用期間・社会保険の記載がない。2024年4月以降は業務内容・就業場所の変更の範囲の明示も必要(職業安定法)。|The job tables don't include salary, holidays, trial period or social insurance. Since April 2024, Japanese job adverts must also state the scope for changes to duties and work location (職業安定法).","給与レンジ、勤務日・休日、試用期間、加入保険、業務・就業場所の変更の範囲、受動喫煙対策を追記。|Add a salary range, working days and holidays, trial period, insurance, the 変更の範囲 for duties and location, and the smoking policy.","クライアント|Client"],
+ [2,"フッター・会社概要・採用・お問合せ・プライバシー|Footer · 会社概要 · 採用 · お問合せ · プライバシー","電話番号が仮番号(00-0000-0000)のまま5か所。|The phone number is a placeholder (00-0000-0000) in 5 places.","正式番号を入手し、共通設定1か所で管理して一括反映する。|Get the real number and keep it in one shared setting so it's changed in a single place.","クライアント→制作|Client → Web"],
+ [2,"お問合せ・プライバシー|お問合せ · プライバシー","受付時間の表記不一致。メモは「全ページ9:00-18:00で統一」、お問合せ・プライバシーは「平日 9:00-18:00」。|Office hours don't match. The memo says 「全ページ9:00-18:00で統一」, but the contact and privacy pages say 「平日 9:00-18:00」.","平日のみかを決め、全ページ同じ表記にする。|Decide whether the hours are weekdays only, then use the same wording everywhere.","クライアント|Client"],
+ [2,"プライバシーポリシー|プライバシーポリシー","改正個人情報保護法で公表が求められる事項(代表者氏名、安全管理措置、開示等請求の手続、苦情窓口)が不足。保険代理店として扱う機微情報にも触れていない。|The policy is missing items the amended 個人情報保護法 requires to be published: the representative's name, the 安全管理措置 taken, the procedure for 開示等請求 and a complaints contact. It also doesn't cover sensitive data handled as an insurance agency.","ポリシーを拡充し改定日を追記。保険会社のひな形と照合する。|Expand the policy and add a 改定日. Review it with the insurers' templates.","クライアント+制作|Client + Web"],
+ [2,"トップページとナビ|トップページ vs nav","トップの見出しは「企業情報 Company」、メニュー・フッターは「企業概要」。|The home page heading says 「企業情報 Company」, but the menu and footer say 「企業概要」.","どちらかに統一(一般的なのは「企業情報」)。|Pick one label (企業情報 is the more common term) and use it everywhere.","制作|Web"],
+ [2,"事業部とサービス一覧|事業部 vs サービス一覧","5事業の説明文が両ページでほぼ同一。読み手が混乱し、検索エンジン上も重複コンテンツになる。|The descriptions of the five businesses on these two pages are almost word for word the same. That confuses readers and counts as duplicate content for search engines.","事業部は「人と組織」(体制・専門性・部門連携)を語るページにし、各ブロックからサービスページへリンク。サービス説明はサービス側のみに置く。|Make 事業部 about the people and organisation (team, skills, how the divisions work together) and link each block to its service page. Keep the service descriptions only under サービス.","制作+クライアント|Web + Client"],
+ [2,"ナビゲーション|Navigation","「企業概要」はメニュー見出しだが、原稿に専用ページがない。|企業概要 is a menu heading, but the manuscript gives it no page of its own.","メニューを事業部へリンクするか、3枚のカードを並べた /company/ ページを追加(推奨は後者)。|Either link the menu label to 事業部, or add a short /company/ landing page with three cards. The landing page is recommended.","制作|Web"],
+ [2,"建築・土木のキャッチコピー|建築・土木 catch copy","事業部ページとサービスページでキャッチコピーが異なる(「確かな品質の建物づくりをワンストップで」と「想いをかたちにする、確かな建物づくり」)。|The catch copy differs between the 事業部 and service pages (「確かな品質の建物づくりをワンストップで」 vs 「想いをかたちにする、確かな建物づくり」).","意図的なら可。そうでなければ1本に統一。|Fine if intentional; otherwise use one line on both pages.","クライアント|Client"],
+ [2,"表紙・版|Cover / version","表紙は2026年9月 第2版、ファイル日付は2026-12-10。|The cover says 2026年9月 第2版, but the file is dated 2026-12-10.","デザイン着手前に、これが最新の確定版か確認。|Confirm this is the latest approved version before design starts.","クライアント|Client"],
+ [3,"トップメッセージ|トップメッセージ","ご挨拶に署名がなく、沿革は3項目のみ。|The greeting isn't signed, and the 沿革 has only 3 entries.","署名(代表取締役 関根 弘貴)と写真を追加。許可取得や初期案件などを沿革に追記。|Add a signature line (代表取締役 関根 弘貴) with a portrait. Add any milestones to the 沿革 (licences, first projects).","クライアント|Client"],
+ [3,"会社概要|会社概要","地図・最寄駅・アクセス情報がない。|There's no map, nearest station or access information.","アクセス文と地図画像またはリンクを追加(静的)。|Add an access line and a map image or link (both static).","制作|Web"],
+ [3,"サービスページ|Service pages","Q&Aの価格目安は有用だが、いずれ古くなる。|The price ranges in the Q&A are useful, but they will go out of date.","「税込/税別」と「20XX年X月時点の目安」を明記し、年1回見直す。|Add 「税込/税別」 and a 「20XX年X月時点の目安」 note, and review them every year.","クライアント|Client"],
+ [3,"お問合せフォーム|Contact form","すべての問合せが1つのフォームに集まる。|Every enquiry type goes to one form.","各サービスページのCTAから問合せ種類を自動選択し、担当部門の受信箱へ振り分ける。|Pre-select the enquiry type from each service page's call to action, and send the enquiry to the right team's inbox.","制作|Web"]
+];
+let n=0;
+$('red').innerHTML=red.map(r=>`<tr class="${r[0]==2?'m':r[0]==3?'k':''}"><td class="n">${++n}</td><td><span class="sev ${S[r[0]][0]}">${L(S[r[0]][1],S[r[0]][2])}</span></td><td>${sp(r[1])}</td><td>${sp(r[2])}</td><td>${sp(r[3])}</td><td class="who">${sp(r[4])}</td></tr>`).join('');
+
+/* templates */
+const wire=[
+ ["hero","メインビジュアル+キャッチコピー|Main visual + catch copy","写真|photo"],
+ ["","パンくず・ページ内ナビ(Policy / Menu / Works / Flow / Q&A)|Breadcrumb · in-page nav (Policy / Menu / Works / Flow / Q&A)","追従|sticky"],
+ ["","Our Policy:「A < B」見出し+本文3〜4段落|Our Policy: “A < B” headline + 3–4 paragraphs","写真|photo"],
+ ["","Service Concept:一文+リード|Service Concept: quoted line + lead",""],
+ ["","Members With a Mission|Members With a Mission","写真|photo"],
+ ["","サービスメニュー:6〜7項目のカード|サービスメニュー: 6–7 item cards",""],
+ ["","対応分野/ご利用場面:タグ一覧|対応分野 / 利用場面: tag list",""],
+ ["","Project Work:CASE 01〜03|Project Work: CASE 01–03","写真|photo"],
+ ["","Service Flow:6〜7ステップ|Service Flow: 6–7 numbered steps","写真|photo"],
+ ["","Q&A:アコーディオン6件+FAQPage構造化データ|Q&A: 6 accordions + FAQPage schema",""],
+ ["","Expert Voice:コメント2件|Expert Voice: 2 quotes","写真|photos"],
+ ["","関連サービス(他の4事業)|Related services (other 4)",""],
+ ["cta","CTA帯:電話/お問合せフォーム(種類を自動選択)|CTA band: TEL / contact form (type preset)","共通|shared"]
+];
+const esc=s=>s.replace(/</g,'&lt;');
+$('wire').innerHTML=wire.map(w=>`<div class="${w[0]}">${sp(esc(w[1]))}<em>${w[2]?sp(w[2]):''}</em></div>`).join('');
+const tl=[
+ ["A","ホーム|Home","MV・キャッチコピー、Who We Are、5サービスカード、企業情報リンク、採用・お問合せ帯。可能な限りテンプレートCの部品を流用。|Main visual and catch copy, Who We Are, five service cards, company links, recruit and contact bands. Built from template C's blocks where possible."],
+ ["B","一覧|Index / list","サービス一覧(/company/ を追加する場合はそれも):見出し、リード、要約付きリンクカード。|サービス一覧 (and the /company/ landing page if added): page heading, lead text and linked cards with a short summary."],
+ ["C","サービス詳細 ×5|Service detail ×5","左のワイヤーフレーム。各セクションを再利用部品とし、サービスごとのデータファイル1つで5ページを生成。|The wireframe at left. Each section is a reusable block driven by one data file per service, so the five pages share one codebase."],
+ ["D","企業コンテンツ|Corporate content","事業部、トップメッセージ、会社概要、採用情報:見出し、本文、項目表、署名またはエントリー帯。|事業部, トップメッセージ, 会社概要, 採用情報: page heading, text sections, key-value tables and the signature or entry band."],
+ ["E","フォーム|Form","お問合せと送信完了ページ:9項目、リンク元から種類を自動選択、同意チェック、入力検証、スパム対策、自動返信。|お問合せ form and its thanks page: 9 fields, the enquiry type pre-selected from the link, consent checkbox, validation, spam protection and an auto-reply."],
+ ["F","規約文|Legal text","プライバシーポリシー(保険事業の勧誘方針も):番号付き条文、読みやすい行長、改定日。|プライバシーポリシー (plus 勧誘方針 for the insurance business): numbered articles, readable line length, revision date."]
+];
+$('tlist').innerHTML=tl.map(t=>`<div>${tag(t[0])} <b>${sp(t[1])}</b><p>${sp(t[2])}</p></div>`).join('');
+
+/* design cards */
+const dc=[
+ ["3つの動詞、3つの色|Three verbs, three colours",true,["建てる:建築・測量。構造を感じる深い青。|建てる: construction and survey. A structural deep blue.","彩る:造園・資材。植物の緑。|彩る: landscape and materials. A planted green.","支える:保険・アフターサポート。温かみのある土色。|支える: insurance and after-sales support. A warm earth tone.","ベースはニュートラルにし、各色は担当事業の領域でのみ使用。配色はデザイナーが調整する前提の案です。|Use a neutral base, with each colour reserved for its service area. This palette is a proposal for the designer to refine."]],
+ ["書体と文章|Type and copy",false,["本文は和文ゴシック(Noto Sans JP、またはどのサイズでも読みやすいBIZ UDPゴシック)、キャッチコピーには力強い見出し書体。|Japanese gothic for the text (e.g. Noto Sans JP or BIZ UDPGothic, which is easy to read at every size), with a stronger display face for the catch copy.","英語のセクション名(Our Policy、Project Work など)は原稿どおり小さな補助ラベルとして残す。|English section labels (Our Policy, Project Work…) stay as small secondary labels, as in the manuscript.","本文は16px以上、PCで1行35〜40字程度。|Body text at 16px or larger, with roughly 35–40 full-width characters per line on desktop."]],
+ ["写真(52枠)|Photography (52 slots)",false,["代表者ポートレート、オフィス、働くスタッフ、竣工物件は可能な限り実写で撮影。|Shoot real sites and people where possible: the representative's portrait, the office, staff at work and finished projects.","素材写真は抽象的な枠(MVコラージュ、フロー画像)のみに使用。|Stock photos only for the abstract slots (main-visual collage, flow images).","社員コメント10件は顔写真と書面での掲載同意が必要。難しければイラストにする。|The 10 staff quotes need face photos and written consent, or illustrations instead.","自然光と実際の素材感で、サイト全体のトーンを統一。|One art direction across the whole site: natural light and real materials."]]
+];
+$('dcards').innerHTML=dc.map(([h,sw,l])=>`<div class="card"><h3>${sp(h)}</h3>${sw?`<div class="sw"><i style="background:#23466e">建てる</i><i style="background:#3f7a4a">彩る</i><i style="background:#b4682a">支える</i></div>`:''}<ul>${l.map(x=>`<li>${sp(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* tech */
+const tech=[
+ ["構成|Stack",["静的サイトジェネレーター(例:Astro)、共通コンポーネント+ページごとのデータファイル。|A static site generator (e.g. Astro) with shared components and one data file per page.","CMSなし:内容が安定しており、お知らせ欄も不要とのご指定。|No CMS: the content is stable and the client asked for no news section.","出力は素のHTML/CSSのため、国内レンタルサーバーを含めどこでも動作。|Output is plain HTML/CSS, so it runs on any host, including Japanese hosting companies."]],
+ ["お問合せフォーム|Contact form",["外部フォームサービスまたは小規模なサーバーレス関数。自動返信と、種類別の担当部門への振り分け。|A hosted form service or a small serverless function. It sends an auto-reply and routes each enquiry to the right team by type.","スパム対策(Turnstile または reCAPTCHA)と、ブラウザ・サーバー両方での入力検証。|Spam protection (Turnstile or reCAPTCHA) and validation on both browser and server.","送信完了ページにも「3営業日以内」の案内を表示。|The thanks page repeats the 「3営業日以内」 note."]],
+ ["SEO・構造化データ|SEO & structured data",["ページごとに固有のtitle・description(キャッチコピーから作成)。|A unique title and description for each page (draft them from the catch copy).","Schema.org:Organization、LocalBusiness/GeneralContractor(麻布台の住所)、30件のQ&AにFAQPage、BreadcrumbList。|Schema.org markup: Organization, LocalBusiness/GeneralContractor (with the 麻布台 address), FAQPage for the 30 Q&As, and BreadcrumbList.","sitemap.xml、OGP画像、canonical URL。|sitemap.xml, social-share (OGP) images and canonical URLs."]],
+ ["アクセシビリティ|Accessibility",["JIS X 8341-3 / WCAG 2.2 AA準拠を目標。|Target JIS X 8341-3 / WCAG 2.2 AA.","Q&Aアコーディオンは正しいボタン要素、キーボード操作可能なナビ、十分なコントラスト、写真52点すべてに代替テキスト。|Q&A accordions as real buttons, keyboard-friendly navigation, sufficient colour contrast and alt text for all 52 photos."]],
+ ["表示速度|Performance",["WebPのレスポンシブ画像、サイズ指定あり。MVを優先し、それ以外は遅延読み込み。|Responsive images in WebP with explicit sizes. The main visual loads first; everything else loads lazily.","和文フォントは自前配信・使用文字のみにサブセット化、font-display: swap。|Self-hosted Japanese fonts, trimmed to the characters used, with font-display: swap."]],
+ ["アクセス解析・Cookie|Analytics & cookies",["GA4、またはCookieを使わない解析ツール。プライバシーポリシー第7条で解析ツールの利用は想定済み。|GA4, or a cookie-free alternative. Privacy policy article 7 already allows for an analytics tool.","GA4を使う場合は簡易なCookie通知を表示。|A simple cookie notice if GA4 is used."]]
+];
+$('tech-cards').innerHTML=tech.map(([h,l])=>`<div class="card"><h3>${sp(h)}</h3><ul>${l.map(x=>`<li>${sp(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* schedule */
+const start=new Date(2026,11,7),end=new Date(2027,2,7),span=end-start;
+const ph=[
+ ["0・キックオフ/確認|0 · Kickoff & confirmations","確認事項、許認可、保険会社審査|Client checklist, licences, insurer review",[2026,11,10],[2026,11,25],"c"],
+ ["1・情報設計/ワイヤー|1 · IA & wireframes","テンプレートA〜F、/company/ の要否|Templates A–F, the /company/ decision",[2026,11,14],[2027,0,8],""],
+ ["2・デザイン|2 · Visual design","ホーム+サービス詳細 → 残りのページ|Home + service page designs, then the rest",[2027,0,6],[2027,0,29],""],
+ ["写真撮影|Photo shoot","オフィス、スタッフ、竣工物件|Office, staff, finished projects",[2027,0,12],[2027,0,29],"c"],
+ ["3・実装|3 · Build","コンポーネント、13ページ、フォーム|Components, 13 pages, form",[2027,0,25],[2027,1,12],""],
+ ["保険会社審査|Insurer review","保険ページの文面|Text of the insurance page",[2027,0,25],[2027,1,12],"c"],
+ ["4・検証/修正|4 · QA & fixes","実機、アクセシビリティ、フォーム、最終承認|Devices, accessibility, form tests, client sign-off",[2027,1,12],[2027,1,22],""],
+ ["公開|Launch","DNS切替、Search Console|DNS switch, Search Console",[2027,1,24],[2027,1,26],"l"]
+];
+const pct=d=>((new Date(...d)-start)/span*100);
+const fmt=d=>`${d[1]+1}/${d[2]}`;
+$('tl').innerHTML=ph.map(([a,b,s,e,c])=>`<div class="tlrow"><b>${sp(a)}<small>${sp(b)}</small></b><div class="track"><div class="bar ${c}" style="left:${pct(s).toFixed(1)}%;width:${Math.max(3,pct(e)-pct(s)).toFixed(1)}%">${fmt(s)}–${fmt(e)}</div></div></div>`).join('');
+$('ticks').innerHTML=[["12月","Dec"],["1月","Jan"],["2月","Feb"],["3月","Mar"]].map(m=>`<span>${L(...m)}</span>`).join('');
+
+/* checklist */
+const chk=["正式な電話番号と受付時間(平日のみか)|The real phone number and confirmed office hours (weekdays only?)","建設業許可:許可行政庁・番号・業種|建設業許可: authority, number, licensed trades","建築士事務所登録番号(または提携事務所)|建築士事務所登録 number (or the partner office)","保険:取扱保険会社、乗合/専属、代理店登録情報、勧誘方針の文面|Insurance: the 取扱保険会社, 乗合/専属 status, 代理店登録 details and a 勧誘方針 text","保険ページの文面・保険料目安に対する保険会社の承認|Insurer approval of the insurance page text and premium figures","医療機器:実際の取扱区分と届出/許可の状況|医療機器: the product category actually sold and the 届出/許可 status","事例15件が実在案件であることの確認、または「事例イメージ」表記への同意|Confirmation that the 15 case studies are real, or agreement to label them as examples","コメント掲載社員10名の同意と顔写真(またはイラスト化の判断)|Consent and face photos for the 10 quoted staff (or a decision to use illustrations)","採用:給与レンジ、休日、試用期間、社会保険、変更の範囲|Recruitment: salary ranges, holidays, trial period, insurance, scope of change","改正個人情報保護法に基づくプライバシーポリシーの追記事項|Privacy policy additions under the amended 個人情報保護法","代表者のポートレートと署名|Portrait of the representative and the signature line","写真素材、または撮影と素材購入予算のご承認|Photo assets, or approval for a photo shoot and stock budget","ロゴデータ(ベクター)と既存のブランドカラー|Logo data (vector) and any existing brand colours","ドメイン、現在のサーバー、DNSの管理者|Domain, current hosting and who will manage DNS","問合せ種類ごとの受信メールアドレス|Email addresses to receive each enquiry type","v2(2026-12-10)が最終原稿であることの確認|Confirmation that v2 (2026-12-10) is the final manuscript"];
+$('chk').innerHTML=chk.map(c=>`<li>${sp(c)}</li>`).join('');
+}
+</script>
+</body>
+</html>
