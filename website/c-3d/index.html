@@ -167,7 +167,7 @@ main, footer, .cta { position: relative; z-index: 2; }
 [data-r] { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d, 0) * 90ms); }
 [data-r].in { opacity: 1; transform: none; }
 
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--kon); margin-top: 40px; background: #fff; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); border: 1.5px solid var(--kon); margin-top: 40px; background: #fff; }
 .facts > div { padding: 22px 22px 20px; border-left: 1px solid var(--line); }
 .facts > div:first-child { border-left: 0; }
 .facts dt { font-size: 12.5px; color: var(--mute); }
@@ -180,7 +180,7 @@ main, footer, .cta { position: relative; z-index: 2; }
 .cred dt { font: 700 14px/1.4 var(--head); }
 .cred dd { margin: 4px 0 0; font-size: 13px; color: var(--mute); }
 .ch { font-size: 18px; margin: 44px 0 0; }
-@media (max-width: 860px) { .facts, .cred { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .facts > div:nth-child(3), .cred > div:nth-child(3) { border-left: 0; } .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 860px) { .facts, .cred { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .facts > div:nth-child(3) { grid-column: 1 / -1; } .facts > div:nth-child(3), .cred > div:nth-child(3) { border-left: 0; } .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
 
 .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; perspective: 1000px; }
 .case { display: grid; gap: 10px; text-decoration: none; transform-style: preserve-3d; transition: transform .25s ease-out; }
@@ -311,7 +311,6 @@ main, footer, .cta { position: relative; z-index: 2; }
       <dl class="facts" data-r style="--d:3">
         <div><dt>設立</dt><dd><span data-count="2016">2016</span><small>年5月11日</small></dd></div>
         <div><dt>資本金</dt><dd><span data-count="500">500</span><small>万円</small></dd></div>
-        <div><dt>代表取締役</dt><dd>関根 弘貴</dd></div>
         <div><dt>本社</dt><dd class="adr">東京都港区麻布台三丁目5番5号<br>飯倉ヒルズ608号室</dd></div>
       </dl>
       <h3 class="ch" data-r>確認できる許認可・登録</h3>
@@ -322,7 +321,7 @@ main, footer, .cta { position: relative; z-index: 2; }
       </dl>
       <div class="cs">
         <a href="#co" data-r><h3><span>事業部</span><span>→</span></h3><p>5つの事業部と担当者。</p></a>
-        <a href="#co" data-r style="--d:1"><h3><span>トップメッセージ</span><span>→</span></h3><p>代表取締役 関根 弘貴より。</p></a>
+        <a href="#co" data-r style="--d:1"><h3><span>トップメッセージ</span><span>→</span></h3><p>代表取締役からのご挨拶。</p></a>
         <a href="#co" data-r style="--d:2"><h3><span>会社概要</span><span>→</span></h3><p>2016年設立、東京・麻布台。</p></a>
       </div>
     </div>

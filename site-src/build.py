@@ -220,7 +220,7 @@ def cred():
     return (f'<dl class="cred"><div><dt>建設業許可</dt><dd>{CO["licence"]}</dd></div>'
             f'<div><dt>建築士事務所登録</dt><dd>{CO["arch"]}</dd></div>'
             f'<div><dt>保険代理店</dt><dd>{CO["ins"]}</dd></div>'
-            f'<div><dt>代表者</dt><dd>{CO["rep"]}</dd></div></dl>')
+            '</dl>')
 
 
 def cta(pg, type_=None, h2='まずは、ひとつの窓口にご相談ください。', p='土地のこと、建物のこと、庭や設備、保険のこと。どの相談も同じ窓口がお受けします。', en='Contact'):
@@ -411,7 +411,7 @@ def service(s):
 def company():
     pg = Page('company/')
     cards = [('事業部', 'company/division/', '5つの事業部と、それぞれの専門性。', '社員の集合写真や現場・オフィスの風景', 'R-team'),
-             ('トップメッセージ', 'company/message/', '代表取締役 関根 弘貴からのご挨拶と沿革。', '代表取締役', None),
+             ('トップメッセージ', 'company/message/', '代表取締役からのご挨拶と沿革。', '代表取締役', None),
              ('会社概要', 'company/overview/', '会社概要、許認可、所在地。2016年設立、東京・麻布台。', '本社所在地周辺またはオフィスビル外観', 'R-office')]
     lis = ''.join(f'<li><a href="{pg.u(p)}">{ph(ph_, img=im, sizes="(min-width: 1040px) 360px, 100vw")}<h3><span>{n}</span></h3><p>{d}</p></a></li>' for n, p, d, ph_, im in cards)
     body = (page_head(pg, [('企業情報', 'company/')], 'Company', '企業情報', '当社の企業情報についてご紹介します。トップメッセージや会社概要など、当社のことをより深くご理解いただける情報をご覧いただけます。',
@@ -440,10 +440,10 @@ def message():
     hist = ''.join(f'<li><time datetime="{d}">{j}</time><span>{t}</span></li>' for d, j, t in HISTORY)
     body = (page_head(pg, ci, 'Top Message', 'トップメッセージ') +
             sec(f'''<div class="split"><div>{head2('Greetings', 'ご挨拶', 'g-h')}<div class="prose">{''.join(f'<p>{p}</p>' for p in GREETING)}</div>
-              <p class="sign"><small>{CO['legal']}</small><span style="font-size:14px">代表取締役</span> <b>関根 弘貴</b></p></div>
-              <div class="sticky">{ph('代表取締役 関根 弘貴', 'tall')}</div></div>''', label='g-h') +
+              <p class="sign"><small>{CO['legal']}</small><span style="font-size:14px">代表取締役</span></p></div>
+              <div class="sticky">{ph('代表取締役', 'tall')}</div></div>''', label='g-h') +
             sec(f'{head2("History", "沿革", "h-h")}<ol class="history">{hist}</ol>', n=True, label='h-h') + cta(pg))
-    return pg, doc(pg, 'トップメッセージ|白川総合企画', '代表取締役 関根 弘貴からのご挨拶。「暮らしのすべてに、責任を持つ」。白川総合企画の考え方と沿革。', body, 'company/', [crumb_ld(pg, ci)])
+    return pg, doc(pg, 'トップメッセージ|白川総合企画', '代表取締役からのご挨拶。「暮らしのすべてに、責任を持つ」。白川総合企画の考え方と沿革。', body, 'company/', [crumb_ld(pg, ci)])
 
 
 def overview():
