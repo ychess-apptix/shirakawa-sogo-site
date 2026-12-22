@@ -41,6 +41,22 @@ PHOTO = {
                         "documents and a house floor plan; the customer is visible only as hands holding a pen. A calm, bright meeting room.", CARD_SPACE),
     'R-benefit': ('4:3', "On-the-job training: an experienced craftsman's hands guiding a younger worker's hands as they use a hand plane on a timber "
                   "board, both in navy sleeves, wood shavings curling, a workshop bench.", CARD_SPACE),
+    # Service leads as photos (marketability review, 22 Dec): the first view of each service page, also used on the
+    # service list and 事業部. Places and things only, no people, so nothing reads as a staff or customer portrait.
+    'R-lead-construction': ('16:9', "A newly completed modern two-storey Japanese timber house seen from the street at a slight three-quarter angle: "
+                            "a simple gabled roof in dark grey metal, off-white plaster walls with vertical natural-timber cladding around the entrance, "
+                            "large windows, a clean concrete approach and one young tree by the door. A quiet suburban Tokyo street softly behind. No people.", LEAD_SPACE),
+    'R-lead-landscape': ('16:9', "The finished front garden and approach of a Japanese detached house: a gently curving path of large flat stepping stones "
+                         "through fine gravel and low ground cover, a slim Japanese maple as the symbol tree beside the entrance, low shrubs and a low "
+                         "horizontal-slat timber fence, warm late-afternoon light on the leaves. The house wall and door only partly in frame. No people.", LEAD_SPACE),
+    'R-lead-survey': ('16:9', "An empty, levelled residential plot in a quiet Japanese neighbourhood in early morning light: bare brown soil, white boundary "
+                      "stakes with blue tops at the corners joined by a taut string line, and a survey total station on a tripod in the middle of the plot. "
+                      "Neighbouring houses softly out of focus. No people.", LEAD_SPACE),
+    'R-lead-products': ('16:9', "A bright, orderly building-materials showroom: neat stacks of pale timber boards, a wall of tile and wood-flooring samples, "
+                        "a modern white kitchen unit on display and a timber table with material swatches under a pendant lamp. Clean natural light. "
+                        "No people, no brand names.", LEAD_SPACE),
+    'R-lead-insurance': ('16:9', "A Japanese two-storey family house on a quiet residential street just after rain, the wet paving reflecting soft early-evening "
+                         "light, a warm light on in one window, a small tidy front garden and a bicycle by the door. A calm, safe, looked-after mood. No people.", LEAD_SPACE),
 }
 
 

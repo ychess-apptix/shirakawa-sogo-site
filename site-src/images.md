@@ -88,3 +88,25 @@ Tuning after the first test: "the subject fills about a third of the frame" was 
 Every photo carries the 写真はイメージ label. No logo is painted in (no mark is approved yet).
 Not generated on purpose: the representative's portrait and the map. They stay as placeholders.
 Replace each stand-in with a real photo as soon as one exists.
+
+## Marketability review (22 Dec 2026): service leads become photos
+
+The lead image is the first thing a visitor sees on each service page, and it is reused on the service list rows, the 事業部 blocks and the service-list strip. A drawing there reads as "concept"; a photo of a finished house, garden or showroom reads as "this company does real work". So the five leads switched to photoreal stand-ins, labelled 写真はイメージ like the other R-* photos.
+
+| Id | Subject (places and things only, no people) | Pick |
+|---|---|---|
+| R-lead-survey | Levelled plot, blue-topped boundary stakes, string line, total station, early morning | ChatGPT |
+| R-lead-construction | Finished two-storey timber house from the street, gabled metal roof, cedar cladding | ChatGPT |
+| R-lead-landscape | Stepping-stone approach through gravel, Japanese maple, slat fence, late-afternoon light | ChatGPT |
+| R-lead-products | Materials showroom: timber stacks, tile and flooring samples, white kitchen, swatch table | ChatGPT |
+| R-lead-insurance | Family house after rain, warm window, wet paving, early evening | ChatGPT |
+| R-lead-all | The five leads as tall slices in life order (made by make.py, not generated) | — |
+
+Same prompt to both tools (`PHOTO` in prompts.py). ChatGPT won all five: brighter, finished and inviting, with the lower right calm for the title block. Gemini's were overcast, with power lines and clutter, and added a person to the house shot despite "no people". All candidates are in raw-photo/ (Gemini's survey, showroom and insurance were judged on screen and not downloaded).
+
+**Kept as drawings on purpose:**
+- **Cases (C-*)**: a photoreal invented project would look like real past work (景品表示法 risk). They stay 事例イメージ drawings until real project photos arrive.
+- **Policy (P-*) and flow (F-*)**: they explain an idea or a sequence, which a drawing does better.
+- **Expert Voice line art and the 3D front page**: part of the brand's drawing-set language.
+
+The L-* drawings stay in raw/ and web/; `lead()` in build.py falls back to them if a photo is removed. Replace each R-lead with a real site photo when one exists.

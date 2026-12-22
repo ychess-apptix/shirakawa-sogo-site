@@ -59,6 +59,12 @@ ALT = {
     'L-products': '木材・瓦・キッチン・給湯器・照明・椅子などの建築資材と住宅設備のイラスト',
     'L-insurance': '点線の円に包まれた住宅と、書類ファイル・工具箱のイラスト',
     'L-all': '測量、建築、造園、資材販売、保険の5事業を並べたイラスト',
+    'R-lead-survey': '境界杭と水糸が張られ、中央に測量機器を据えた造成済みの住宅用地',
+    'R-lead-construction': '道路側から見た、木の外壁と切妻屋根の新築二階建て住宅',
+    'R-lead-landscape': '飛び石のアプローチと砂利、シンボルツリーのモミジがある住宅の前庭',
+    'R-lead-products': '木材の束、床材やタイルの見本、キッチンが並ぶ明るい建材ショールーム',
+    'R-lead-insurance': '雨上がりの静かな住宅街に建つ、窓に明かりの灯る二階建ての家',
+    'R-lead-all': '測量、建築、造園、資材販売、保険の5事業の写真を並べたもの',
     'P-survey': '土質サンプルから測量図、基礎伏図へとつながる流れのイラスト',
     'P-construction': '骨組みの状態から、明かりの灯る完成した住まいへと変わる住宅のイラスト',
     'P-landscape': '住まいと庭と街並みが一体となり、木が年月とともに育つ様子のイラスト',
@@ -105,6 +111,11 @@ def img_info(img):
     from PIL import Image
     with Image.open(IMG_DIR / f'{img}-{ws[1]}.webp') as im:
         return ws[1], ws[0], im.height / im.width
+
+
+def lead(slug):
+    """The lead image of a service: its stand-in photo once made (marketability review, 22 Dec), else the drawing."""
+    return f'R-lead-{slug}' if (IMG_DIR / f'R-lead-{slug}-800.webp').exists() else f'L-{slug}'
 
 
 def ph(label, cls='', tag=None, img=None, sizes='(min-width: 1040px) 560px, 100vw'):
@@ -309,11 +320,11 @@ def strip(s):
 # =====================================================================================
 def service_index():
     pg = Page('service/')
-    rows = ''.join(f'''<li class="svc-row verb-{s['verb']}">{ph(s['div_ph'], img='L-' + s['slug'], sizes='(min-width: 1040px) 360px, 100vw')}<div><span class="vt">{s['stage']} · {s['stage_en'].upper()}</span>
+    rows = ''.join(f'''<li class="svc-row verb-{s['verb']}">{ph(s['div_ph'], img=lead(s['slug']), sizes='(min-width: 1040px) 360px, 100vw')}<div><span class="vt">{s['stage']} · {s['stage_en'].upper()}</span>
       <h2>{s['name']}</h2><span class="en">{s['en']}</span><p>{s['summary']}</p><a class="lk" href="{pg.u('service/' + s['slug'] + '/')}">{s['name']}を見る</a></div></li>''' for s in SERVICES)
     body = (page_head(pg, [('サービス一覧', 'service/')], 'Service', 'サービス一覧',
                       '当社が提供するサービスをご紹介します。「建てる、彩る、支える」を合言葉に、住まいと暮らしにかかわる5つの事業を展開しています。各事業は独立した専門性を持ちながら、互いに連携することで、土地探しの後の調査から建物の完成、その後の暮らしまでを一貫してサポートします。',
-                      photo=('5事業のコラージュ', [('図番', 'S-00'), ('件名', 'サービス一覧'), ('窓口', 'ひとつ')], 'L-all')) +
+                      photo=('5事業のコラージュ', [('図番', 'S-00'), ('件名', 'サービス一覧'), ('窓口', 'ひとつ')], lead('all'))) +
             f'<div class="w" style="padding-top:8px">{life_links(pg, None, "住まいの一生:5つの事業")}</div>' +
             sec(f'{head2("Five Services", "土地を知ることから、引き渡しの後まで。", "svc-h")}<ul class="svc-list">{rows}</ul>', label='svc-h') +
             cta(pg))
@@ -330,7 +341,7 @@ def service(s):
     a, aj, b, bj = s['policy']
     crumb_items = [('サービス一覧', 'service/'), (s['name'], pg.path)]
     head = page_head(pg, crumb_items, s['en'], s['name'], s['summary'], catch=s['catch'], vt=f"{s['stage']} · {s['stage_en'].upper()}",
-                     photo=(s['mv_ph'], [('図番', s['sheet']), ('件名', s['name']), ('責任者', CO['name'])], 'L-' + s['slug']), cls=f'verb-{v}')
+                     photo=(s['mv_ph'], [('図番', s['sheet']), ('件名', s['name']), ('責任者', CO['name'])], lead(s['slug'])), cls=f'verb-{v}')
     inpage = ('<nav class="inpage" aria-label="ページ内"><div class="w"><ul>' + ''.join(
         f'<li><a href="#{i}">{t}</a></li>' for i, t in [('policy', 'Policy'), ('menu', 'Menu'), ('works', 'Works'), ('flow', 'Flow'), ('faq', 'Q&amp;A')]) + '</ul></div></nav>')
 
@@ -413,7 +424,7 @@ def company():
 def division():
     pg = Page('company/division/')
     ci = [('企業情報', 'company/'), ('事業部', pg.path)]
-    blocks = ''.join(f'''<article class="div-block verb-{s['verb']}" aria-labelledby="d-{s['slug']}">{ph(s['div_ph'], img='L-' + s['slug'], sizes='(min-width: 1040px) 420px, 100vw')}<div>
+    blocks = ''.join(f'''<article class="div-block verb-{s['verb']}" aria-labelledby="d-{s['slug']}">{ph(s['div_ph'], img=lead(s['slug']), sizes='(min-width: 1040px) 420px, 100vw')}<div>
         <span class="vt">{s['stage']} · {s['stage_en'].upper()}</span><h2 id="d-{s['slug']}">{s['name']}部</h2><span class="en">{s['div_en']}</span>
         <p class="catch">「{s['div_catch']}」</p><p>{s['div_text']}</p>
         <a class="lk" href="{pg.u('service/' + s['slug'] + '/')}">{s['name']}のサービスを見る</a></div></article>''' for s in SERVICES)
