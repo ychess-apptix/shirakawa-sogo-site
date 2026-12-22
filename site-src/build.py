@@ -647,7 +647,7 @@ def home3d():
                 ('採用情報', 'recruit/'), ('お問合せ', 'contact/'), ('プライバシーポリシー', 'privacy/')]))
 
     rep('<main id="top">', '<main id="main">')
-    rep('<body>', '<body>\n<a class="skip" href="#main">本文へ移動</a>')
+    rep('<body>', '<body id="top">\n<a class="skip" href="#main">本文へ移動</a>')
     # menu script, and structured data
     rep('const hd = document.getElementById(\'hd\');',
         "const hd = document.getElementById('hd'), mb = document.getElementById('menu-btn'), dr = document.getElementById('drawer');\n"
