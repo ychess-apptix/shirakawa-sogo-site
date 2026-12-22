@@ -58,7 +58,7 @@
     const msgs = {
       type: 'お問合せ種類を選んでください。',
       name: 'お名前を入力してください。',
-      tel: '電話番号を入力してください。数字とハイフンで入力できます(例:03-1234-5678)。',
+      tel: '電話番号を入力してください。数字とハイフンで入力できます（例：03-1234-5678）。',
       email: 'メールアドレスを「name@example.jp」の形で入力してください。',
       body: 'お問合せ内容を入力してください。',
       agree: '個人情報の取り扱いに同意いただくと送信できます。'
@@ -83,7 +83,7 @@
       const bad = names.filter(n => !check(n));
       if (bad.length) {
         st.hidden = false; st.className = 'form-status bad';
-        st.textContent = `入力内容を確認してください(${bad.length}件)。`;
+        st.textContent = `入力内容を確認してください（${bad.length}件）。`;
         $(`[name=${bad[0]}]`, f).focus();
         return;
       }

@@ -132,8 +132,39 @@ def frame(label, cells, cls='wide', img=None):
     return f'<div class="frame">{p}{tb(cells)}</div>'
 
 
+def sentences(text, limit):
+    """Whole sentences from text, as many as fit in limit characters (at least one)."""
+    out = ''
+    for part in re.findall(r'[^。]+。?', text):
+        if out and len(out) + len(part) > limit:
+            break
+        out += part
+    return out
+
+
+JP = r'[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]'
+
+
+def jp_punct(html, js=False):
+    """Full-width （）：？！ next to Japanese text, as Japanese corporate copy is set. Styles are left alone."""
+    def fix(t):
+        t = re.sub(rf'(?<={JP})\(|\((?={JP})', '（', t)
+        t = re.sub(r'（([^()（）<>]{0,40}?)\)', r'（\1）', t)
+        t = re.sub(rf'(?<={JP}):(?!//)', '：', t)
+        t = re.sub(rf'(?<={JP})\?', '？', t)
+        return re.sub(rf'(?<={JP})!', '！', t)
+    def code(t):  # in scripts, only quoted strings change, never regexes or code
+        return re.sub(r"'[^'\n]*'|`[^`]*`", lambda m: fix(m.group()), t)
+    if js:
+        return code(html)
+    parts = re.split(r'(<style\b.*?</style>|<script\b.*?</script>)', html, flags=re.S)
+    return ''.join(p if p.startswith('<style') else code(p) if p.startswith('<script') else fix(p) for p in parts)
+
+
 def tel_html():
-    return CO['tel']
+    if CO.get('tel_tbc'):
+        return CO['tel']
+    return f'<a href="tel:{CO["tel"].replace("-", "")}">{CO["tel"]}</a>'
 
 
 def crumbs(pg, items):
@@ -360,7 +391,7 @@ def service(s):
     body = head + inpage + policy + concept + menu + works + flow + faq + voice + agency + related + credsec + cta(pg, s['type'])
     faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip(ans)}} for q, ans, _ in s['faq']]}
-    return pg, doc(pg, f"{s['name']}|白川総合企画", f"{s['catch']} {s['summary'][:70]}", body, 'service/', [crumb_ld(pg, crumb_items), faq_ld], f'verb-{v}')
+    return pg, doc(pg, f"{s['name']}|白川総合企画", s['catch'] + sentences(s['summary'], 110 - len(s['catch'])), body, 'service/', [crumb_ld(pg, crumb_items), faq_ld], f'verb-{v}')
 
 
 # =====================================================================================
@@ -374,7 +405,7 @@ def company():
     lis = ''.join(f'<li><a href="{pg.u(p)}">{ph(ph_, img=im, sizes="(min-width: 1040px) 360px, 100vw")}<h3><span>{n}</span></h3><p>{d}</p></a></li>' for n, p, d, ph_, im in cards)
     body = (page_head(pg, [('企業情報', 'company/')], 'Company', '企業情報', '当社の企業情報についてご紹介します。トップメッセージや会社概要など、当社のことをより深くご理解いただける情報をご覧いただけます。',
                       photo=('社屋外観またはオフィス風景', [('図番', 'C-00'), ('件名', '企業情報'), ('責任者', CO['name'])], 'R-office')) +
-            sec(f'<ul class="cards cs">{lis}</ul>') +
+            sec(f'<h2 class="vh">企業情報のページ</h2><ul class="cards cs">{lis}</ul>') +
             sec(f'{head2("Credentials", "確認できる許認可・登録", "cr-h")}{cred()}', n=True, label='cr-h') + cta(pg))
     return pg, doc(pg, '企業情報|白川総合企画', '白川総合企画の企業情報。事業部、トップメッセージ、会社概要をご覧いただけます。', body, 'company/', [crumb_ld(pg, [('企業情報', 'company/')])])
 
@@ -604,6 +635,8 @@ def home3d():
            col([('企業情報', 'company/'), ('事業部', 'company/division/'), ('トップメッセージ', 'company/message/'), ('会社概要', 'company/overview/'),
                 ('採用情報', 'recruit/'), ('お問合せ', 'contact/'), ('プライバシーポリシー', 'privacy/')]))
 
+    rep('<main id="top">', '<main id="main">')
+    rep('<body>', '<body>\n<a class="skip" href="#main">本文へ移動</a>')
     # menu script, and structured data
     rep('const hd = document.getElementById(\'hd\');',
         "const hd = document.getElementById('hd'), mb = document.getElementById('menu-btn'), dr = document.getElementById('drawer');\n"
@@ -627,7 +660,10 @@ def main():
     (OUT / 'assets').mkdir()
     shutil.copytree(IMG_DIR, OUT / 'img')
     for f in (SRC / 'assets').iterdir():
-        shutil.copy2(f, OUT / 'assets' / f.name)
+        if f.suffix == '.js':
+            (OUT / 'assets' / f.name).write_text(jp_punct(f.read_text(encoding='utf-8'), js=True), encoding='utf-8')
+        else:
+            shutil.copy2(f, OUT / 'assets' / f.name)
     for f in ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'maskable-512.png']:
         shutil.copy2(LOGO_DIR / f, OUT / f)
     mf = json.loads((LOGO_DIR / 'site.webmanifest').read_text(encoding='utf-8'))
@@ -641,7 +677,7 @@ def main():
     for pg, html in pages:
         p = OUT / pg.path / 'index.html'
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(html, encoding='utf-8')
+        p.write_text(jp_punct(html), encoding='utf-8')
     print(f'built {len(pages)} pages -> {OUT}')
 
 

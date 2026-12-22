@@ -382,6 +382,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ft ul a:hover { text-decoration: underline; }
 .ft .cp { grid-column: 1 / -1; border-top: 1px solid #2d3a49; padding-top: 18px; color: #a9b3bf; font-size: 12px; display: grid; gap: 4px; }
 .ft :focus-visible { outline-color: var(--ai-l); }
+.ft .tbc { color: #c9d1da; }
 @media (max-width: 900px) {
   .split, .before, .cards, .cards.c2, .cs, .rec, .cta .w, .svc-row, .div-block, .page-h, .benefit { grid-template-columns: minmax(0, 1fr); }
   .split.r > :first-child { order: 0; }

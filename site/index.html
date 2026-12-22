@@ -64,13 +64,13 @@ main, footer, .cta { position: relative; z-index: 2; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 0, rgba(244,247,251,.85) 30%, rgba(244,247,251,0) 58%); pointer-events: none; }
 .hero .w { position: relative; width: 100%; }
 .hero h1 { font-size: clamp(46px, 7.4vw, 104px); font-weight: 900; color: var(--kon); line-height: 1.08; letter-spacing: .04em; margin: 6px 0 22px; }
-.hero h1 .c { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(6deg); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + .25s); }
+.hero h1 .c { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(6deg); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 35ms + .05s); }
 .hero h1 .c.p { color: var(--ai); }
 @keyframes rise { to { opacity: 1; transform: none; } }
-.hero .sub { font: 700 clamp(19px, 2.2vw, 28px)/1.5 var(--head); color: var(--ink); opacity: 0; animation: fade .9s 1.2s forwards; }
-.hero .lede { max-width: 30em; margin-top: 14px; color: var(--mute); opacity: 0; animation: fade .9s 1.4s forwards; }
+.hero .sub { font: 700 clamp(19px, 2.2vw, 28px)/1.5 var(--head); color: var(--ink); opacity: 0; animation: fade .6s .45s forwards; }
+.hero .lede { max-width: 30em; margin-top: 14px; color: var(--mute); opacity: 0; animation: fade .6s .55s forwards; }
 @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.verbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; list-style: none; padding: 0; opacity: 0; animation: fade .9s 1.6s forwards; }
+.verbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; list-style: none; padding: 0; opacity: 0; animation: fade .6s .65s forwards; }
 .verbs li { font: 700 14px/1 var(--head); padding: 10px 14px; border: 1.5px solid var(--line); background: rgba(255,255,255,.8); color: var(--mute); transition: all .4s; }
 .verbs li.on { border-color: var(--vc); color: #fff; background: var(--vc); }
 .verbs li.ar { border: 0; background: none; padding: 10px 0; }
@@ -86,7 +86,10 @@ main, footer, .cta { position: relative; z-index: 2; }
 @keyframes cue { to { top: 100%; } }
 @media (max-width: 800px) {
   .hero { align-items: start; padding-top: 104px; }
-  .hero::before { background: linear-gradient(180deg, var(--paper) 0, rgba(244,247,251,.9) 45%, rgba(244,247,251,0) 70%); }
+  .hero::before { background: linear-gradient(180deg, var(--paper) 0, rgba(244,247,251,.92) 60%, rgba(244,247,251,0) 80%); }
+  .verbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .verbs li { padding: 11px 0; text-align: center; font-size: 13px; }
+  .verbs li.ar { display: none; }
   .tb { grid-template-columns: auto auto auto; left: 20px; right: 20px; }
   .tb > :nth-child(n+4) { display: none; }
   .cue { display: none; }
@@ -108,7 +111,8 @@ main, footer, .cta { position: relative; z-index: 2; }
 .card ul { margin: 12px 0 14px; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.75; }
 .card li { padding-left: 18px; position: relative; }
 .card li::before { content: ""; position: absolute; left: 0; top: .78em; width: 9px; height: 1.5px; background: var(--v); }
-.card .lk { color: var(--v); font: 700 14px/1 var(--head); text-decoration: none; }
+.card .lk { color: var(--v); font: 700 14px/1 var(--head); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.one > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .card .sw > * { animation: swap .6s cubic-bezier(.2,.8,.2,1) both; }
 .card .sw > :nth-child(2) { animation-delay: .05s; } .card .sw > :nth-child(3) { animation-delay: .1s; } .card .sw > :nth-child(4) { animation-delay: .15s; } .card .sw > :nth-child(5) { animation-delay: .2s; }
 @keyframes swap { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
@@ -230,6 +234,8 @@ main, footer, .cta { position: relative; z-index: 2; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   [data-r] { opacity: 1; transform: none; }
 }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--kon); color: #fff; padding: 10px 16px; text-decoration: none; }
+.skip:focus { top: 8px; }
 .menu-btn { display: none; }
 @media (max-width: 960px) { .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--kon); border-radius: 2px; background: #fff; color: var(--kon); cursor: pointer; } .hd > .w > .btn { display: none; } }
 .drawer { background: #fff; border-top: 1px solid var(--line); max-height: calc(100svh - 72px); overflow: auto; }
@@ -245,6 +251,7 @@ main, footer, .cta { position: relative; z-index: 2; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "GeneralContractor", "name": "株式会社白川総合企画", "alternateName": "Shirakawa Sogo Kikaku Co., Ltd.", "slogan": "建てる、彩る、支える", "foundingDate": "2016-05-11", "address": {"@type": "PostalAddress", "postalCode": "106-0041", "addressRegion": "東京都", "addressLocality": "港区", "streetAddress": "麻布台三丁目5番5号 飯倉ヒルズ608号室", "addressCountry": "JP"}}</script>
 </head>
 <body>
+<a class="skip" href="#main">本文へ移動</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="labels" aria-hidden="true"></div>
 
@@ -255,14 +262,14 @@ main, footer, .cta { position: relative; z-index: 2; }
       <span><b>白川総合企画</b><small>SHIRAKAWA SOGO KIKAKU</small></span>
     </a>
     <nav class="nav" aria-label="グローバル"><a href="company/index.html">企業情報</a><a href="service/index.html">サービス</a><a href="recruit/index.html">採用情報</a><a href="contact/index.html">お問合せ</a></nav>
-    <div class="tel"><b>00-0000-0000</b><small>平日 9:00–18:00(番号は仮)</small></div>
+    <div class="tel"><b>00-0000-0000</b><small>平日 9:00–18:00（番号は仮）</small></div>
     <a class="btn" href="contact/index.html">お問合せ</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="sr">メニュー</span></button>
   </div>
-  <div class="drawer" id="drawer" hidden><div class="w"><ul><li><a href="company/index.html">企業情報</a><ul class="sub"><li><a href="company/division/index.html">事業部</a></li><li><a href="company/message/index.html">トップメッセージ</a></li><li><a href="company/overview/index.html">会社概要</a></li></ul></li><li><a href="service/index.html">サービス</a><ul class="sub"><li><a href="service/construction/index.html">建築・土木事業</a></li><li><a href="service/landscape/index.html">造園・外構事業</a></li><li><a href="service/survey/index.html">測量・地質調査事業</a></li><li><a href="service/products/index.html">建築資材・住宅関連商品販売事業</a></li><li><a href="service/insurance/index.html">保険代理店事業</a></li></ul></li><li><a href="recruit/index.html">採用情報</a></li><li><a href="contact/index.html">お問合せ</a></li></ul><p class="call"><b>00-0000-0000</b><small>平日 9:00–18:00(番号は仮)</small></p></div></div>
+  <div class="drawer" id="drawer" hidden><div class="w"><ul><li><a href="company/index.html">企業情報</a><ul class="sub"><li><a href="company/division/index.html">事業部</a></li><li><a href="company/message/index.html">トップメッセージ</a></li><li><a href="company/overview/index.html">会社概要</a></li></ul></li><li><a href="service/index.html">サービス</a><ul class="sub"><li><a href="service/construction/index.html">建築・土木事業</a></li><li><a href="service/landscape/index.html">造園・外構事業</a></li><li><a href="service/survey/index.html">測量・地質調査事業</a></li><li><a href="service/products/index.html">建築資材・住宅関連商品販売事業</a></li><li><a href="service/insurance/index.html">保険代理店事業</a></li></ul></li><li><a href="recruit/index.html">採用情報</a></li><li><a href="contact/index.html">お問合せ</a></li></ul><p class="call"><b>00-0000-0000</b><small>平日 9:00–18:00（番号は仮）</small></p></div></div>
 </header>
 
-<main id="top">
+<main id="main">
   <section class="hero" id="hero" aria-labelledby="h1">
     <div class="w">
       <span class="en">One company for the whole life of a home</span>
@@ -322,9 +329,9 @@ main, footer, .cta { position: relative; z-index: 2; }
       </dl>
       <h3 class="ch" data-r>確認できる許認可・登録</h3>
       <dl class="cred" data-r style="--d:1">
-        <div><dt>建設業許可</dt><dd>許可番号:確認中</dd></div>
-        <div><dt>建築士事務所登録</dt><dd>登録番号:確認中</dd></div>
-        <div><dt>保険代理店</dt><dd>取扱保険会社・登録番号:確認中</dd></div>
+        <div><dt>建設業許可</dt><dd>許可番号：確認中</dd></div>
+        <div><dt>建築士事務所登録</dt><dd>登録番号：確認中</dd></div>
+        <div><dt>保険代理店</dt><dd>取扱保険会社・登録番号：確認中</dd></div>
       </dl>
       <div class="cs">
         <a href="company/division/index.html" data-r><h3><span>事業部</span><span>→</span></h3><p>5つの事業部と担当者。</p></a>
@@ -375,11 +382,11 @@ main, footer, .cta { position: relative; z-index: 2; }
   <div class="w">
     <div>
       <a class="brand" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true" width="40" height="40"><rect x="40" y="40" width="48" height="176" fill="#8aafc1" opacity=".7"/><rect x="104" y="40" width="48" height="176" fill="#8aafc1"/><rect x="168" y="40" width="48" height="176" fill="#fff"/><path d="M36 124C96 104 160 144 220 124V148C160 168 96 128 36 148Z" fill="#0f1620"/></svg><span><b>白川総合企画</b><small>SHIRAKAWA SOGO KIKAKU</small></span></a>
-      <p style="margin-top:16px">株式会社白川総合企画<br>東京都港区麻布台三丁目5番5号 飯倉ヒルズ608号室<br>TEL 00-0000-0000(仮)</p>
+      <p style="margin-top:16px">株式会社白川総合企画<br>東京都港区麻布台三丁目5番5号 飯倉ヒルズ608号室<br>TEL 00-0000-0000（仮）</p>
     </div>
     <ul><li><a href="service/index.html">サービス一覧</a></li><li><a href="service/construction/index.html">建築・土木事業</a></li><li><a href="service/landscape/index.html">造園・外構事業</a></li><li><a href="service/survey/index.html">測量・地質調査事業</a></li><li><a href="service/products/index.html">建築資材・住宅関連商品販売事業</a></li><li><a href="service/insurance/index.html">保険代理店事業</a></li></ul>
     <ul><li><a href="company/index.html">企業情報</a></li><li><a href="company/division/index.html">事業部</a></li><li><a href="company/message/index.html">トップメッセージ</a></li><li><a href="company/overview/index.html">会社概要</a></li><li><a href="recruit/index.html">採用情報</a></li><li><a href="contact/index.html">お問合せ</a></li><li><a href="privacy/index.html">プライバシーポリシー</a></li></ul>
-    <p class="cp">建設業許可:確認中 · 建築士事務所登録:確認中 · 保険代理店登録:確認中 · © 白川総合企画</p>
+    <p class="cp">建設業許可：確認中 · 建築士事務所登録：確認中 · 保険代理店登録：確認中 · © 白川総合企画</p>
   </div>
 </footer>
 
@@ -387,7 +394,7 @@ main, footer, .cta { position: relative; z-index: 2; }
 /* ---------- page content (no 3D) ---------- */
 const VC = { b: '#1f4e8c', e: '#2f7a55', s: '#a35f32' };
 const S = [
-  ['b', '知', '知る', 'Know', '測量・地質調査事業', '土地の形と地盤を知る', ['境界・現況測量', '地盤調査(ボーリング・SWS)', '調査データを基礎設計へ']],
+  ['b', '知', '知る', 'Know', '測量・地質調査事業', '土地の形と地盤を知る', ['境界・現況測量', '地盤調査（ボーリング・SWS）', '調査データを基礎設計へ']],
   ['b', '建', '建てる', 'Build', '建築・土木事業', '設計・施工・監理を一貫で', ['戸建の新築・リフォーム', '店舗・事務所の改修', '耐震補強・外構土木']],
   ['e', '彩', '彩る', 'Finish', '造園・外構事業', '庭と外まわりで仕上げる', ['庭・植栽の計画と施工', 'アプローチ・駐車場・塀', '季節ごとの手入れ']],
   ['e', '選', '選ぶ', 'Supply', '建築資材・住宅関連商品販売事業', '資材から設備・家具まで届ける', ['建築資材の販売・卸', '住宅設備・家具・家電', '工務店さまへの供給']],
@@ -478,6 +485,8 @@ addEventListener('scroll', () => hd.classList.toggle('s', scrollY > 40 || hd.cla
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// Let the headline paint and start moving before the scene is built: building it holds the page for a moment.
+await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 900))));
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = document.getElementById('gl');

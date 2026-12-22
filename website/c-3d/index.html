@@ -64,13 +64,13 @@ main, footer, .cta { position: relative; z-index: 2; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 0, rgba(244,247,251,.85) 30%, rgba(244,247,251,0) 58%); pointer-events: none; }
 .hero .w { position: relative; width: 100%; }
 .hero h1 { font-size: clamp(46px, 7.4vw, 104px); font-weight: 900; color: var(--kon); line-height: 1.08; letter-spacing: .04em; margin: 6px 0 22px; }
-.hero h1 .c { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(6deg); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + .25s); }
+.hero h1 .c { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(6deg); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 35ms + .05s); }
 .hero h1 .c.p { color: var(--ai); }
 @keyframes rise { to { opacity: 1; transform: none; } }
-.hero .sub { font: 700 clamp(19px, 2.2vw, 28px)/1.5 var(--head); color: var(--ink); opacity: 0; animation: fade .9s 1.2s forwards; }
-.hero .lede { max-width: 30em; margin-top: 14px; color: var(--mute); opacity: 0; animation: fade .9s 1.4s forwards; }
+.hero .sub { font: 700 clamp(19px, 2.2vw, 28px)/1.5 var(--head); color: var(--ink); opacity: 0; animation: fade .6s .45s forwards; }
+.hero .lede { max-width: 30em; margin-top: 14px; color: var(--mute); opacity: 0; animation: fade .6s .55s forwards; }
 @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.verbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; list-style: none; padding: 0; opacity: 0; animation: fade .9s 1.6s forwards; }
+.verbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 30px; list-style: none; padding: 0; opacity: 0; animation: fade .6s .65s forwards; }
 .verbs li { font: 700 14px/1 var(--head); padding: 10px 14px; border: 1.5px solid var(--line); background: rgba(255,255,255,.8); color: var(--mute); transition: all .4s; }
 .verbs li.on { border-color: var(--vc); color: #fff; background: var(--vc); }
 .verbs li.ar { border: 0; background: none; padding: 10px 0; }
@@ -86,7 +86,10 @@ main, footer, .cta { position: relative; z-index: 2; }
 @keyframes cue { to { top: 100%; } }
 @media (max-width: 800px) {
   .hero { align-items: start; padding-top: 104px; }
-  .hero::before { background: linear-gradient(180deg, var(--paper) 0, rgba(244,247,251,.9) 45%, rgba(244,247,251,0) 70%); }
+  .hero::before { background: linear-gradient(180deg, var(--paper) 0, rgba(244,247,251,.92) 60%, rgba(244,247,251,0) 80%); }
+  .verbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .verbs li { padding: 11px 0; text-align: center; font-size: 13px; }
+  .verbs li.ar { display: none; }
   .tb { grid-template-columns: auto auto auto; left: 20px; right: 20px; }
   .tb > :nth-child(n+4) { display: none; }
   .cue { display: none; }
@@ -108,7 +111,8 @@ main, footer, .cta { position: relative; z-index: 2; }
 .card ul { margin: 12px 0 14px; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.75; }
 .card li { padding-left: 18px; position: relative; }
 .card li::before { content: ""; position: absolute; left: 0; top: .78em; width: 9px; height: 1.5px; background: var(--v); }
-.card .lk { color: var(--v); font: 700 14px/1 var(--head); text-decoration: none; }
+.card .lk { color: var(--v); font: 700 14px/1 var(--head); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.one > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .card .sw > * { animation: swap .6s cubic-bezier(.2,.8,.2,1) both; }
 .card .sw > :nth-child(2) { animation-delay: .05s; } .card .sw > :nth-child(3) { animation-delay: .1s; } .card .sw > :nth-child(4) { animation-delay: .15s; } .card .sw > :nth-child(5) { animation-delay: .2s; }
 @keyframes swap { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
@@ -230,6 +234,8 @@ main, footer, .cta { position: relative; z-index: 2; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   [data-r] { opacity: 1; transform: none; }
 }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--kon); color: #fff; padding: 10px 16px; text-decoration: none; }
+.skip:focus { top: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
@@ -461,6 +467,8 @@ addEventListener('scroll', () => hd.classList.toggle('s', scrollY > 40), { passi
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// Let the headline paint and start moving before the scene is built: building it holds the page for a moment.
+await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 900))));
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = document.getElementById('gl');

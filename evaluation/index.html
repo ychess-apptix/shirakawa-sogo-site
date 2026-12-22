@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shirakawa site evaluation</title>
+<meta name="claude:search" content="An evaluation report of a Japanese corporate website before launch, scored 1 to 10 for copy, visual design, consistency, usability on PC and mobile, accessibility, performance and search. It lists the automated test results, the defects that were fixed, and the issues still open, with before and after screenshots. Indigo and white, like an architect's drawing set; a website audit or UX scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1622);--ink:light-dark(#16202b,#e8edf3);--mute:light-dark(#56616d,#a9b3bf);--kon:light-dark(#223a70,#9fb6e6);--band:light-dark(#223a70,#16233f);--pale:light-dark(#eef3fa,#172235);--line:light-dark(#d5dce3,#2b3a4f);--good:light-dark(#2e7d4f,#6fcf97);--warn:light-dark(#b4561f,#f0a066);--bad:light-dark(#b3261e,#ff8a80);--before:light-dark(#b9c6d8,#3b4c66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,3vw,32px);color:var(--kon);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--kon)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+header.band{background:var(--band);color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+header h1{font-size:clamp(34px,4.6vw,52px);font-weight:900;line-height:1.05;margin:10px 0 16px}
+header .kicker{font-size:14px;color:#c9d6ee}
+header p{color:#dfe7f4}
+.big{display:flex;align-items:baseline;gap:14px;margin:18px 0 8px;flex-wrap:wrap}
+.big b{font:900 clamp(64px,9vw,104px)/.9 "Zen Kaku Gothic New",sans-serif}
+.big span{font-size:15px;color:#c9d6ee}
+.mini{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#c9d6ee}
+.mini b{display:block;font-size:22px;color:#fff}
+.card{background:#fff;color:#16202b;padding:20px clamp(16px,2.4vw,28px);border-top:4px solid #8fb0e8}
+.card h2{font-size:18px;color:#223a70;margin-bottom:12px}
+.bars{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.bars li{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.bars .t{position:relative;height:16px;background:#eef3fa}
+.bars .t i{position:absolute;left:0;top:0;bottom:0;background:#b9c6d8}
+.bars .t em{position:absolute;left:0;top:4px;bottom:4px;background:#223a70}
+.bars .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;font-size:13px;color:#56616d;margin-top:12px;flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;padding:10px 12px;text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover{background:var(--pale)}
+:focus-visible{outline:3px solid #4f86d9;outline-offset:2px}
+.pale{background:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.exp{border-top:2px solid var(--kon);padding-top:12px}
+.exp .s{font:900 30px/1 "Zen Kaku Gothic New",sans-serif;color:var(--kon)}
+.exp .r{font-size:13px;color:var(--mute);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border:1.5px solid currentColor;white-space:nowrap}
+.ok{color:var(--good)}.hi{color:var(--bad)}.md{color:var(--warn)}.lo{color:var(--mute)}
+.shots{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+ol.fix{padding-left:1.4em;margin:0;display:grid;gap:10px}
+ol.fix li{max-width:80ch}
+.note{font-size:13px;color:var(--mute)}
+footer.band{border-top:4px solid var(--kon)}
+@media(max-width:860px){header .w,.shots{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots figure:first-child{grid-column:1/-1}}
+@media(max-width:600px){.bars li{grid-template-columns:7.2em minmax(0,1fr) 3.8em;font-size:13px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="w">
+    <div>
+      <div class="kicker">白川総合企画 corporate site · review build · tested 22 December 2026</div>
+      <h1>Good to launch on design. Not yet on content.</h1>
+      <p>All 15 pages were tested on PC (1366px) and mobile (375px) and reviewed from five expert angles. Eleven defects were found and fixed today. What still stops a 12/29 launch is client data: the phone number, licence numbers, job terms and a working contact form.</p>
+      <div class="big"><b>7.9</b><span>/ 10 overall after fixes<br>was 7.1 before · about 8.5 expected once client data and real photos are in</span></div>
+      <div class="mini"><div><b>30 / 30</b>page checks passed</div><div><b>11</b>defects fixed</div><div><b>5</b>launch blockers (client)</div><div><b>8</b>recommendations</div></div>
+    </div>
+    <div class="card" aria-labelledby="sc-h">
+      <h2 id="sc-h">Scores by area, 1–10</h2>
+      <ul class="bars" id="bars"></ul>
+      <div class="key"><span><i style="background:#b9c6d8"></i>Before fixes</span><span><i style="background:#223a70"></i>After fixes (today)</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#experts">Expert views</a><a href="#pages">By page</a><a href="#tests">Tests run</a><a href="#fixed">Fixed today</a><a href="#open">Still open</a><a href="#shots">Screenshots</a><a href="#method">Method</a>
+</nav>
+
+<section class="band" id="experts">
+  <div class="w">
+    <h2>Five expert views</h2>
+    <p class="note">Each view is a review written from that discipline's checklist by Claude. These are not opinions from named people. Scores are after today's fixes.</p>
+    <div class="grid" id="exp"></div>
+  </div>
+</section>
+
+<section class="band pale" id="pages">
+  <div class="w">
+    <h2>Scores by page, PC and mobile</h2>
+    <div class="scroll">
+      <table class="stack"><thead><tr><th>Page</th><th>PC</th><th>Mobile</th><th>What holds it back</th></tr></thead><tbody id="pg"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tests">
+  <div class="w">
+    <h2>Automated tests: every page passed</h2>
+    <p>Run on all 15 pages at 1366px and 375px (30 page loads), after the fixes.</p>
+    <div class="scroll">
+      <table class="stack"><thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead><tbody id="tt"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="fixed">
+  <div class="w">
+    <h2>Fixed today: 11 defects</h2>
+    <p>Rebuilt with <code>python site-src/build.py</code> and re-tested. Not yet on the GitHub Pages review copy or committed.</p>
+    <ol class="fix" id="fx"></ol>
+  </div>
+</section>
+
+<section class="band" id="open">
+  <div class="w">
+    <h2>Still open: blockers first</h2>
+    <p>Blockers need the client's data or a decision. Recommendations are improvements we can make, with Ando's agreement where they change approved copy or layout.</p>
+    <div class="scroll">
+      <table class="stack"><thead><tr><th>Priority</th><th>Issue</th><th>Where</th><th>Next step</th><th>Owner</th></tr></thead><tbody id="op"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="shots">
+  <div class="w">
+    <h2>What the fixes changed</h2>
+    <div class="shots">
+      <figure><img src="pc-home.jpg" alt="Front page on PC: the headline 建てる、彩る、支える on the left and the 3D house on the right" width="704" height="412"><figcaption>PC front page, 1366px. Strongest page of the site.</figcaption></figure>
+      <figure><img src="mobile-before.jpg" alt="Front page on a phone before the fix: intro text overlaps the 3D house and the stage chips wrap onto two lines with a stray arrow" width="225" height="487"><figcaption>Mobile before: text over the house, chips wrap with a stray arrow.</figcaption></figure>
+      <figure><img src="mobile-after.jpg" alt="Front page on a phone after the fix: intro text on a light backdrop and all five stage chips on one row" width="225" height="487"><figcaption>Mobile after: readable intro, five chips on one row.</figcaption></figure>
+      <figure><img src="mobile-service.jpg" alt="Service page on a phone with the sticky section tabs POLICY MENU WORKS FLOW Q&amp;A above a case illustration" width="225" height="487"><figcaption>Mobile service page: tabs are English, headings Japanese (R2).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="w">
+    <h2>How it was tested</h2>
+    <p>Local build served at port 8767. Each page was loaded at 1366×800 and 375×812, and a script measured sideways scroll, image loading, alt text, headings, duplicate ids, tap target sizes, text below 12px, colour contrast (WCAG AA), dead in-page links, form labels, landmarks and script errors. The contact form was submitted empty to check its error messages, and the pre-selected enquiry type was checked from a service link. Page weight was read from the browser's resource timing. First paint was measured in a foreground Chrome tab: 0.4 seconds on the front page. Copy was scanned for punctuation, wording and meta descriptions. Visual review used screenshots at both widths.</p>
+    <p class="note">Not covered: real phones and Safari, screen readers, Lighthouse scores on the live domain, and the WordPress build, which will need its own test on staging.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="w note">白川総合企画 corporate site evaluation · 22 December 2026 · review copy: ychess-apptix.github.io/shirakawa-sogo-site</div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const areas = [
+  ['Copy (文章)', 6.5, 7.5],
+  ['Design, PC', 8.5, 8.5],
+  ['Design, mobile', 7.5, 8.5],
+  ['Consistency (一貫性)', 7.5, 8],
+  ['Usability, PC', 8, 8.5],
+  ['Usability, mobile', 7, 8],
+  ['Accessibility', 7, 8.5],
+  ['Performance', 6.5, 7.5],
+  ['Search & sharing', 6.5, 7],
+  ['Launch readiness', 4, 4]
+];
+document.getElementById('bars').innerHTML = areas.map(([n, b, a]) =>
+  `<li><span>${esc(n)}</span><span class="t" role="img" aria-label="${esc(n)}: ${b} before, ${a} after"><i style="width:${b * 10}%"></i><em style="width:${a * 10}%"></em></span><span class="n">${a}${a !== b ? ` <span class="lo" style="font-weight:400">${b}</span>` : ''}</span></li>`).join('');
+
+const experts = [
+  ['UI/UX designer', 8.5, 'The drawing-set identity is distinctive and carried through every page: title blocks, line illustrations, one colour per service. The 3D front page makes the five stages of a home easy to grasp. Navigation, breadcrumbs, sticky section tabs and the pre-filled contact form are well judged.', 'Service pages run to about 13,000px on a phone with no persistent way to call or ask (R1).'],
+  ['Japanese copy editor', 7.5, 'The v2 manuscript is complete and consistent: お問合せ everywhere, clear service intros and FAQ answers. Brackets, colons and question marks are now full-width (（）：？).', 'Katakana headings such as プロジェクトワーク and エキスパートの声 read as jargon to homeowners (R3). The 確認中 placeholders appear 94 times.'],
+  ['Accessibility specialist', 8.5, 'One h1 per page, alt text on every image, visible focus, keyboard dropdowns, a skip link on all 15 pages, reduced-motion support and form errors linked to their fields.', 'Some labels are 9.5–11px (R5). Footer links are 32px tall, which passes AA but is below the 44px advised for touch (R6).'],
+  ['Front-end / performance engineer', 7.5, 'Images are WebP in two sizes and lazy-loaded. First paint is 0.4s, and the 3D house now builds after the headline animation, leaving one 128ms task.', 'Each page pulls about 100 font files, roughly 1.7 MB, from Google Fonts (R4). The front page also loads three.js, about 200 KB.'],
+  ['SEO / marketing', 7, 'Titles, descriptions, Open Graph text, breadcrumbs and FAQ structured data are on every page. Service descriptions now end on whole sentences.', 'There is no share image, canonical URL or sitemap until the domain is live. The review copy is noindex, so this must be removed at launch.']
+];
+document.getElementById('exp').innerHTML = experts.map(([r, s, g, w]) =>
+  `<div class="exp"><div class="r">${esc(r)}</div><div class="s">${s}</div><p><b>Works:</b> ${esc(g)}</p><p><b>Weak:</b> ${esc(w)}</p></div>`).join('');
+
+const pages = [
+  ['Front page (3D)', 9, 8, 'Placeholder phone; three.js weight on older phones'],
+  ['Service list', 8.5, 8, 'Licence numbers 確認中'],
+  ['5 service pages', 8.5, 7.5, 'Very long on mobile with no persistent call or form button; English section tabs'],
+  ['企業情報 · 事業部 · 会社概要', 8, 8, 'Stand-in photos; map placeholder; licence numbers'],
+  ['トップメッセージ', 7.5, 7.5, 'No portrait of the representative yet'],
+  ['採用情報', 7, 7, '18 確認中 fields in the job terms'],
+  ['お問合せ', 8, 8, 'Form validates well but sends nowhere yet'],
+  ['送信完了 · プライバシーポリシー', 7.5, 7.5, 'Privacy contact and 勧誘方針 text 確認中']
+];
+document.getElementById('pg').innerHTML = pages.map(([p, a, b, w]) => `<tr><td>${esc(p)}</td><td class="num">${a}</td><td class="num">${b}</td><td>${esc(w)}</td></tr>`).join('');
+
+const tests = [
+  ['No sideways scroll', 'Pass 30/30', 'Every page fits 375px and 1366px'],
+  ['Images load, with alt text', 'Pass', '74 image files; no broken or unlabelled images'],
+  ['Headings', 'Pass 15/15', 'One h1 per page; no skipped levels (fixed on 企業情報)'],
+  ['Skip link and main landmark', 'Pass 15/15', 'Added to the front page'],
+  ['Colour contrast, WCAG AA', 'Pass', 'Footer 確認中 text raised from 2.6:1 to about 10:1'],
+  ['Script errors', 'Pass', 'No console errors on any page'],
+  ['Duplicate ids, dead in-page links', 'Pass', 'None found'],
+  ['Form', 'Pass', 'All fields labelled; empty submit shows 5 inline errors and moves focus to the first; ?type= pre-selects the service'],
+  ['Tap targets', 'Pass with note', 'Front-page links raised to 44px; footer links 32px (AA minimum is 24px)'],
+  ['First paint, front page', '0.4 s', 'Foreground Chrome tab, local server'],
+  ['Page weight', 'About 2 MB', 'Mostly Japanese web fonts (about 100 files per page)']
+];
+document.getElementById('tt').innerHTML = tests.map(([c, r, d]) => `<tr><td>${esc(c)}</td><td><span class="tag ${/About|note|s$/.test(r) && !/^Pass$/.test(r) ? 'md' : 'ok'}">${esc(r)}</span></td><td>${esc(d)}</td></tr>`).join('');
+
+const fixed = [
+  ['Front-page headline appeared late.', 'Building the 3D house held the page while the headline animated. The house now builds after the headline, and the intro animation takes about 1 second instead of 2.5.'],
+  ['Mobile intro text sat on top of the house.', 'A stronger light backdrop now runs behind the text on phones.'],
+  ['Mobile stage chips wrapped, leaving a stray arrow.', 'The five chips (知る → 支える) now sit on one row.'],
+  ['Two front-page links were 13–20px tall.', '「この事業を見る」 and 「フォームで相談」 are now 44px tall.'],
+  ['Footer placeholders were hard to read.', 'The 確認中 text on the dark footer went from 2.6:1 to about 10:1 contrast.'],
+  ['The front page had no skip link.', 'It now has 本文へ移動, like the other 14 pages.'],
+  ['企業情報 skipped a heading level.', 'A hidden h2 now sits between the h1 and the card titles. Nothing visible changed.'],
+  ['Service descriptions were cut mid-sentence.', 'Search descriptions on the five service pages now end on a whole sentence, without the stray space.'],
+  ['Brackets, colons and ? were half-width in Japanese text.', 'They are now full-width （）：？ on all pages and in the form messages. Times such as 9:00 and the phone-number check are unchanged.'],
+  ['The phone number could not be tapped.', 'The number becomes a tap-to-call link automatically once the real number replaces 00-0000-0000 in content.py.'],
+  ['The form error said 「数字とハイフンで入力できます(例:…)」.', 'It now uses full-width punctuation like the rest of the copy.']
+];
+document.getElementById('fx').innerHTML = fixed.map(([t, d]) => `<li><b>${esc(t)}</b> ${esc(d)}</li>`).join('');
+
+const open = [
+  ['Blocker', 'hi', 'Phone number is a placeholder (00-0000-0000)', 'Header, footer and contact bands on every page', 'Client data, due 12/23', 'Ando'],
+  ['Blocker', 'hi', '確認中 placeholders: licence and registration numbers, insurance details, job terms, privacy contact', '94 places; 18 on 採用情報', 'Client data, due 12/23', 'Ando'],
+  ['Blocker', 'hi', 'Contact form sends nowhere, yet promises a reply within 3 business days', 'お問合せ', 'Choose the form plugin and receiving email address for WordPress', 'Chess, Chikuma'],
+  ['Blocker', 'hi', 'Stand-in photos (写真はイメージ); no portrait or map', '企業情報, 採用, service staff sections; トップメッセージ; 会社概要', 'Shoot list in site-src/images.md; portrait by 12/24', 'Client'],
+  ['Blocker', 'hi', 'No share image, canonical URL or sitemap; review copy is noindex', 'All pages', 'Add once the domain is live; remove noindex at launch', 'Chess'],
+  ['R1', 'md', 'No persistent call or form button on long mobile pages', 'Service pages, about 13,000px tall on mobile', 'Add a slim bottom bar (電話 / フォームで相談) on phones', 'Chess, with Ando'],
+  ['R2', 'md', 'Section tabs are English (POLICY, MENU, WORKS, FLOW, Q&A) while headings are Japanese', '5 service pages', 'Use Japanese tab labels: 方針, メニュー, 事例, 流れ, よくある質問', 'Chess, with Ando'],
+  ['R3', 'md', 'Katakana headings read as jargon: ポリシー, プロジェクトワーク, サービスフロー, エキスパートの声', '5 service pages', 'Suggest 私たちの考え方, 施工事例, ご依頼の流れ, スタッフの声 (changes the manuscript)', 'Ando'],
+  ['R4', 'md', 'About 100 font files, roughly 1.7 MB, per page', 'All pages', 'Self-host subset fonts in the WordPress theme; use fewer weights', 'Chess'],
+  ['R5', 'lo', 'Labels at 9.5–11px (romaji under the logo, title-block labels, copyright)', 'All pages', 'Raise to at least 12px', 'Chess'],
+  ['R6', 'lo', 'Footer links are 32px tall', 'All pages', 'Raise to 44px on phones', 'Chess'],
+  ['R7', 'lo', 'Front page has its own header and footer code (18 vs 28 menu links)', 'Front page', 'Unify in the WordPress theme', 'Chess'],
+  ['R8', 'lo', 'Ranges mix – (9:00–18:00) and 〜', 'Various', 'Pick one style for ranges', 'Chess']
+];
+document.getElementById('op').innerHTML = open.map(([p, c, i, w, n, o]) => `<tr><td><span class="tag ${c}">${esc(p)}</span></td><td>${esc(i)}</td><td>${esc(w)}</td><td>${esc(n)}</td><td>${esc(o)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
